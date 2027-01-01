@@ -791,16 +791,24 @@ async function conectarLive(sala, usuarioInput) {
     conn.on(WebcastEvent.LIKE, (data) => {
       const usuario = obterNomeUsuario(data, 'Espectador');
       const avatar = obterAvatarUsuario(data);
-      const deltaLikes = Math.max(1, Number(data.likeCount ?? 1));
+      const deltaLikes = Math.max(
+        1,
+        Number(data.likeCount ?? data.count ?? data.likes ?? 1) || 1
+      );
       const total = Number(data.totalLikeCount ?? data.total ?? 0);
+
       if (total > 0) {
         sala.statsLive.likes = total;
       } else {
         sala.statsLive.likes += deltaLikes;
       }
+
+      console.log(`[LIKE][${sala.id}] ${usuario} +${deltaLikes} (total live: ${sala.statsLive.likes})`);
+
       registrarTopCurtida(sala, usuario, avatar, deltaLikes);
       enviarStats(sala);
       enviarTops(sala);
+      enviarParaSala(sala, { tipo: 'curtida', usuario, avatar, quantidade: deltaLikes });
       agendarSaveSala(sala, 1200);
     });
 
