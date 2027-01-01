@@ -35,6 +35,7 @@ const caminhoOverlay = path.join(pastaRaiz, 'app', 'overlays', 'overlay-teste.ht
 const caminhoTopLikes = path.join(pastaRaiz, 'app', 'overlays', 'top-likes.html');
 const caminhoTopCoins = path.join(pastaRaiz, 'app', 'overlays', 'top-coins.html');
 const caminhoTopCombo = path.join(pastaRaiz, 'app', 'overlays', 'top-combo.html');
+const caminhoTopGift = path.join(pastaRaiz, 'app', 'overlays', 'top-gift.html');
 
 const TEMPO_PADRAO_SEGUNDOS = 60;
 
@@ -436,6 +437,21 @@ function registrarTopCombo(sala, comboId, usuario, avatar, presente, icone, stre
     .sort((a, b) => (Number(b.streak) || 0) - (Number(a.streak) || 0) || (Number(b.atualizadoEm) || 0) - (Number(a.atualizadoEm) || 0))
     .slice(0, 15);
 }
+function registrarTopGift(sala, usuario, avatar, presente, icone, moedasUnit) {
+  const valor = Math.max(0, Number(moedasUnit) || 0);
+  if (valor <= 0) return;
+  const atual = Number(sala.tops.maiorPresente?.moedas) || 0;
+  if (valor > atual) {
+    sala.tops.maiorPresente = {
+      usuario: String(usuario || 'Anônimo'),
+      avatar: avatar || '',
+      presente: String(presente || 'Presente'),
+      icone: icone || '',
+      moedas: valor,
+      atualizadoEm: Date.now()
+    };
+  }
+}
 
 function obterSala(salaId) {
   const id = String(salaId || 'padrao').trim() || 'padrao';
@@ -468,7 +484,8 @@ function obterSala(salaId) {
       tops: {
         curtidas: Array.isArray(salvo?.tops?.curtidas) ? salvo.tops.curtidas : [],
         presentes: Array.isArray(salvo?.tops?.presentes) ? salvo.tops.presentes : [],
-        combos: Array.isArray(salvo?.tops?.combos) ? salvo.tops.combos : []
+        combos: Array.isArray(salvo?.tops?.combos) ? salvo.tops.combos : [],
+        maiorPresente: salvo?.tops?.maiorPresente || null
       },
       ultimoSaveEm: salvo?.atualizadoEm || null,
       combosAtivos: new Map(),
@@ -828,6 +845,7 @@ function processarEventoGift(sala, data) {
   sala.statsLive.presentes += quantidade;
   sala.statsLive.diamantes += diamantesTotal;
   registrarTopPresente(sala, usuario, avatar, diamantesTotal, quantidade);
+  registrarTopGift(sala, usuario, avatar, nomeExibicao, iconeLocal || '', baseMoedas);
 
   const comboTotal = temControleCombo ? repeatCount : quantidade;
 
@@ -882,6 +900,7 @@ function processarEventoGift(sala, data) {
     quantidade,
     combo: comboTotal,
     moedas: diamantesTotal,
+    moedasUnit: baseMoedas,
     segundos: segundosAdicionados,
     semIconeBase: !iconeLocal,
     prioridadeReal: true,
@@ -910,7 +929,7 @@ async function conectarLive(sala, usuarioInput) {
   await desconectarLive(sala);
   giftsCache = carregarGifts();
   sala.statsLive = criarStatsVazio();
-  sala.tops = { curtidas: [], presentes: [], combos: [] };
+  sala.tops = { curtidas: [], presentes: [], combos: [], maiorPresente: null };
   sala.chatHistorico = [];
   sala.combosAtivos.clear();
   sala.msgsVistas.clear();
@@ -1163,6 +1182,9 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === 'GET' && (rota === '/overlay-top-combo' || rota === '/overlays/top-combo.html')) {
     return servirArquivoHtml(res, caminhoTopCombo);
+  }
+  if (req.method === 'GET' && (rota === '/overlay-top-gift' || rota === '/overlays/top-gift.html')) {
+    return servirArquivoHtml(res, caminhoTopGift);
   }
 
   if (req.method === 'GET' && rota === '/api/atalho') {
@@ -1454,7 +1476,7 @@ wss.on('connection', (ws, req) => {
       }
 
       if (dados.tipo === 'reset_tops') {
-        sala.tops = { curtidas: [], presentes: [], combos: [] };
+        sala.tops = { curtidas: [], presentes: [], combos: [], maiorPresente: null };
         sala.combosAtivos.clear();
         enviarTops(sala);
         agendarSaveSala(sala, 100);
@@ -1488,6 +1510,14 @@ wss.on('connection', (ws, req) => {
         agendarSaveSala(sala, 100);
         enviarParaSala(sala, { tipo: 'reset_top_combo' });
         console.log(`[TOPS][${sala.id}] Top Combo zerado.`);
+        return;
+      }
+      if (dados.tipo === 'reset_top_gift') {
+        sala.tops.maiorPresente = null;
+        enviarTops(sala);
+        agendarSaveSala(sala, 100);
+        enviarParaSala(sala, { tipo: 'reset_top_gift' });
+        console.log(`[TOPS][${sala.id}] Top Gift zerado.`);
         return;
       }
 
@@ -1600,6 +1630,10 @@ wss.on('connection', (ws, req) => {
         sala.statsLive.presentes += qtd;
         sala.statsLive.diamantes += moedas;
         registrarTopPresente(sala, dados.usuario || 'Alguém', dados.avatar || '', moedas, qtd);
+        const moedasUnit = qtd > 0 ? moedas / qtd : moedas;
+        const iconeTopGift = normalizarIconeLocal(dados.icone);
+        registrarTopGift(sala, dados.usuario || 'Alguém', dados.avatar || '', dados.presente || 'Presente', iconeTopGift || '', moedasUnit);
+        dados.moedasUnit = moedasUnit;
         if (qtd >= 2) {
           const iconeNorm = normalizarIconeLocal(dados.icone);
           registrarTopCombo(
@@ -1685,6 +1719,7 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`- Top Likes: /overlay-top-likes?sala=seila-admin`);
   console.log(`- Top Coins: /overlay-top-coins?sala=seila-admin`);
   console.log(`- Top Combo: /overlay-top-combo?sala=seila-admin`);
+  console.log(`- Top Gift:  /overlay-top-gift?sala=seila-admin`);
   console.log(`- Health:    /health`);
   console.log(`- Estado:    /api/estado?sala=seila-admin`);
 });

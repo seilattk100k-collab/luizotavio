@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>SL Infinite — Top Gift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --aura-cor: #fbbf24;
+      --aura-opacidade: 0.22;
+      --raios-opacidade: 0.14;
+      --raios-velocidade: 16s;
+      --estrelas-opacidade: 0.45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Fredoka', 'Outfit', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .gift-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 300px;
+      padding: 12px 10px 14px;
+      opacity: 1;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .gift-stage.oculto {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+
+    .gift-titulo {
+      position: relative;
+      z-index: 5;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fde047;
+      margin-bottom: 10px;
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.92),
+        0 -1px 0 rgba(0, 0, 0, 0.8),
+        1px 0 0 rgba(0, 0, 0, 0.8),
+        -1px 0 0 rgba(0, 0, 0, 0.8),
+        0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .visual-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .aura-glow {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--aura-cor) 0%, transparent 68%);
+      opacity: var(--aura-opacidade);
+      pointer-events: none;
+      z-index: 1;
+      animation: glowRespirar 2.8s ease-in-out infinite alternate;
+      transition: background 0.35s ease, opacity 0.35s ease;
+    }
+
+    @keyframes glowRespirar {
+      0% { transform: scale(0.92); }
+      100% { transform: scale(1.06); }
+    }
+
+    .aura-raios {
+      position: absolute;
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0) 0deg 22deg,
+        var(--aura-cor) 22deg 25deg,
+        rgba(255, 255, 255, 0) 25deg 45deg
+      );
+      -webkit-mask-image: radial-gradient(circle, transparent 18%, black 38%, transparent 72%);
+      mask-image: radial-gradient(circle, transparent 18%, black 38%, transparent 72%);
+      opacity: var(--raios-opacidade);
+      pointer-events: none;
+      z-index: 1;
+      animation: girarRaios var(--raios-velocidade) linear infinite;
+      transition: opacity 0.35s ease;
+    }
+
+    @keyframes girarRaios {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .particulas {
+      position: absolute;
+      inset: -12px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .estrela {
+      position: absolute;
+      bottom: 18px;
+      width: 6px;
+      height: 6px;
+      opacity: 0;
+      animation: subirEstrela linear forwards;
+    }
+
+    .estrela::before,
+    .estrela::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: var(--aura-cor);
+      transform: translate(-50%, -50%);
+      border-radius: 2px;
+      filter: brightness(1.35);
+    }
+
+    .estrela::before { width: 100%; height: 2px; }
+    .estrela::after { width: 2px; height: 100%; }
+
+    @keyframes subirEstrela {
+      0% { transform: translateY(0) scale(0.4) rotate(0deg); opacity: 0; }
+      22% { opacity: var(--estrelas-opacidade); }
+      75% { opacity: var(--estrelas-opacidade); }
+      100% { transform: translateY(-96px) scale(1) rotate(55deg); opacity: 0; }
+    }
+
+    .flip-pop {
+      position: relative;
+      z-index: 3;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-pop.salto {
+      animation: saltoVirada 0.56s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes saltoVirada {
+      0%   { transform: translateY(0) scale(1); }
+      35%  { transform: translateY(-16px) scale(1.1); }
+      68%  { transform: translateY(2px) scale(0.97); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .flip-card {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.mostrar-foto {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .face-presente {
+      background: transparent;
+      border: none;
+    }
+
+    .face-presente img {
+      width: 102px;
+      height: 102px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72));
+    }
+
+    .presente-fallback {
+      font-size: 64px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72));
+    }
+
+    .face-foto {
+      transform: rotateY(180deg);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      background: #0f172a;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.65),
+        0 0 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .face-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-inicial {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 800;
+      color: #f8fafc;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+    }
+
+    .gift-valor {
+      position: relative;
+      z-index: 5;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Outfit', 'Fredoka', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.95),
+        0 -1px 0 rgba(0, 0, 0, 0.85),
+        2px 0 0 rgba(0, 0, 0, 0.85),
+        -2px 0 0 rgba(0, 0, 0, 0.85),
+        0 0 12px var(--aura-cor);
+      transition: text-shadow 0.3s ease;
+    }
+
+    .gift-valor .moeda-tag {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .gift-valor.pulso {
+      animation: pulsoNumero 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes pulsoNumero {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .gift-usuario {
+      position: relative;
+      z-index: 5;
+      margin-top: 5px;
+      max-width: 260px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 16px;
+      font-weight: 700;
+      color: #dbe7f3;
+      letter-spacing: 0.2px;
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.9),
+        1px 0 0 rgba(0, 0, 0, 0.72),
+        -1px 0 0 rgba(0, 0, 0, 0.72),
+        0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div id="gift-stage" class="gift-stage">
+    <div class="gift-titulo">TOP GIFT</div>
+
+    <div class="visual-wrap">
+      <div class="aura-glow"></div>
+      <div class="aura-raios"></div>
+      <div id="particulas" class="particulas"></div>
+
+      <div id="flip-pop" class="flip-pop">
+        <div id="flip-card" class="flip-card">
+          <div class="face face-presente">
+            <img id="img-presente" src="" alt="Presente" style="display:none;" />
+            <span id="fallback-presente" class="presente-fallback">🌹</span>
+          </div>
+          <div class="face face-foto">
+            <img id="img-avatar" src="" alt="Usuário" style="display:none;" />
+            <div id="avatar-inicial" class="avatar-inicial">?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gift-valor" class="gift-valor"><span id="gift-valor-num">0</span><span class="moeda-tag">🪙</span></div>
+    <div id="gift-usuario" class="gift-usuario">Aguardando presente...</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const salaId = params.get('sala') || 'seila-admin';
+    const isPreview = params.get('preview') === '1';
+
+    const stageEl = document.getElementById('gift-stage');
+    const flipPopEl = document.getElementById('flip-pop');
+    const flipCardEl = document.getElementById('flip-card');
+    const imgPresenteEl = document.getElementById('img-presente');
+    const fallbackPresenteEl = document.getElementById('fallback-presente');
+    const imgAvatarEl = document.getElementById('img-avatar');
+    const avatarInicialEl = document.getElementById('avatar-inicial');
+    const giftValorEl = document.getElementById('gift-valor');
+    const giftValorNumEl = document.getElementById('gift-valor-num');
+    const giftUsuarioEl = document.getElementById('gift-usuario');
+    const particulasEl = document.getElementById('particulas');
+
+    let iconeRosaPadrao = '';
+    let topGiftAtual = {
+      usuario: '',
+      avatar: '',
+      presente: '',
+      icone: '',
+      moedas: 0
+    };
+    let mostrandoFoto = false;
+    let timerFlip = null;
+    let timerEstrelas = null;
+    let timerTeste = null;
+
+    function normalizarIcone(raw) {
+      let s = String(raw || '').trim().replace(/\\/g, '/');
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      if (s.startsWith('./')) s = s.slice(2);
+      if (s.startsWith('/assets/')) return s;
+      if (s.startsWith('assets/')) return `/${s}`;
+      if (s.startsWith('/icons/')) return `/assets${s}`;
+      if (s.startsWith('icons/')) return `/assets/${s}`;
+      if (s.startsWith('/')) return s;
+      return `/assets/icons/${s}`;
+    }
+
+    function encontrarIconeRosa(presentesObj) {
+      if (!presentesObj || typeof presentesObj !== 'object') return '';
+      const lista = Array.isArray(presentesObj) ? presentesObj : Object.values(presentesObj);
+
+      const porNome = lista.find((g) => {
+        if (!g) return false;
+        const nome = String(g.nome || '').toLowerCase().trim();
+        return nome === 'rosa' || nome === 'rose';
+      });
+      if (porNome && porNome.icone) return normalizarIcone(porNome.icone);
+
+      const porParcial = lista.find((g) => {
+        if (!g) return false;
+        const nome = String(g.nome || '').toLowerCase();
+        return nome.includes('rosa') || nome.includes('rose');
+      });
+      if (porParcial && porParcial.icone) return normalizarIcone(porParcial.icone);
+
+      const porId = lista.find((g) => g && Number(g.id ?? g.giftId ?? g.gift_id) === 5655);
+      if (porId && porId.icone) return normalizarIcone(porId.icone);
+
+      return '';
+    }
+
+    function aplicarAuraPorValor(moedas) {
+      const m = Number(moedas) || 0;
+      let cor = '#fbbf24';
+      let glowOp = 0.16;
+      let raiosOp = 0.09;
+      let raiosVel = '18s';
+      let estrelasOp = 0.35;
+
+      if (m >= 10000) {
+        cor = '#e0f2fe';
+        glowOp = 0.32;
+        raiosOp = 0.22;
+        raiosVel = '9s';
+        estrelasOp = 0.65;
+      } else if (m >= 5000) {
+        cor = '#c084fc';
+        glowOp = 0.29;
+        raiosOp = 0.20;
+        raiosVel = '10s';
+        estrelasOp = 0.6;
+      } else if (m >= 1000) {
+        cor = '#f87171';
+        glowOp = 0.27;
+        raiosOp = 0.18;
+        raiosVel = '11.5s';
+        estrelasOp = 0.55;
+      } else if (m >= 300) {
+        cor = '#fb923c';
+        glowOp = 0.24;
+        raiosOp = 0.16;
+        raiosVel = '13s';
+        estrelasOp = 0.5;
+      } else if (m >= 50) {
+        cor = '#facc15';
+        glowOp = 0.21;
+        raiosOp = 0.13;
+        raiosVel = '15s';
+        estrelasOp = 0.45;
+      } else if (m >= 1) {
+        cor = '#4ade80';
+        glowOp = 0.18;
+        raiosOp = 0.11;
+        raiosVel = '17s';
+        estrelasOp = 0.38;
+      }
+
+      const root = document.documentElement.style;
+      root.setProperty('--aura-cor', cor);
+      root.setProperty('--aura-opacidade', String(glowOp));
+      root.setProperty('--raios-opacidade', String(raiosOp));
+      root.setProperty('--raios-velocidade', raiosVel);
+      root.setProperty('--estrelas-opacidade', String(estrelasOp));
+    }
+
+    function criarEstrela() {
+      if (particulasEl.childElementCount > 10) return;
+      const el = document.createElement('span');
+      el.className = 'estrela';
+      const tam = 5 + Math.random() * 5;
+      el.style.width = `${tam}px`;
+      el.style.height = `${tam}px`;
+      el.style.left = `${14 + Math.random() * 72}%`;
+      el.style.animationDuration = `${1.9 + Math.random() * 1.4}s`;
+      particulasEl.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function iniciarEstrelas() {
+      if (timerEstrelas) clearInterval(timerEstrelas);
+      timerEstrelas = setInterval(() => {
+        if (topGiftAtual.moedas > 0 || isPreview) criarEstrela();
+      }, 650);
+    }
+
+    function atualizarImagemPresente(src) {
+      const urlFinal = src || iconeRosaPadrao || '';
+      if (!urlFinal) {
+        imgPresenteEl.style.display = 'none';
+        fallbackPresenteEl.style.display = 'inline';
+        return;
+      }
+      imgPresenteEl.onerror = () => {
+        if (iconeRosaPadrao && urlFinal !== iconeRosaPadrao) {
+          imgPresenteEl.src = iconeRosaPadrao;
+        } else {
+          imgPresenteEl.style.display = 'none';
+          fallbackPresenteEl.style.display = 'inline';
+        }
+      };
+      imgPresenteEl.onload = () => {
+        imgPresenteEl.style.display = 'block';
+        fallbackPresenteEl.style.display = 'none';
+      };
+      imgPresenteEl.src = urlFinal;
+    }
+
+    function atualizarAvatar(avatar, usuario) {
+      const inicial = String(usuario || '?').trim().charAt(0).toUpperCase() || '?';
+      avatarInicialEl.textContent = inicial;
+
+      if (!avatar) {
+        imgAvatarEl.style.display = 'none';
+        avatarInicialEl.style.display = 'flex';
+        return;
+      }
+
+      imgAvatarEl.onerror = () => {
+        imgAvatarEl.style.display = 'none';
+        avatarInicialEl.style.display = 'flex';
+      };
+      imgAvatarEl.onload = () => {
+        imgAvatarEl.style.display = 'block';
+        avatarInicialEl.style.display = 'none';
+      };
+      imgAvatarEl.src = avatar;
+    }
+
+    function dispararSaltoEVirada() {
+      if (topGiftAtual.moedas <= 0 && !isPreview) return;
+      mostrandoFoto = !mostrandoFoto;
+
+      flipPopEl.classList.remove('salto');
+      void flipPopEl.offsetWidth;
+      flipPopEl.classList.add('salto');
+
+      flipCardEl.classList.toggle('mostrar-foto', mostrandoFoto);
+    }
+
+    function iniciarCicloFlip() {
+      if (timerFlip) clearInterval(timerFlip);
+      timerFlip = setInterval(dispararSaltoEVirada, 3200);
+    }
+
+    function renderizarTopGift(dados, animar = false) {
+      const moedas = Math.max(0, Number(dados?.moedas) || 0);
+      const usuario = String(dados?.usuario || '').trim();
+      const presente = String(dados?.presente || '').trim();
+      const icone = normalizarIcone(dados?.icone || '');
+      const avatar = String(dados?.avatar || '').trim();
+
+      topGiftAtual = { usuario, avatar, presente, icone, moedas };
+
+      if (moedas <= 0) {
+        stageEl.classList.toggle('oculto', !isPreview);
+        mostrandoFoto = false;
+        flipCardEl.classList.remove('mostrar-foto');
+        giftValorNumEl.textContent = '0';
+        giftUsuarioEl.textContent = isPreview ? 'Aguardando presente...' : '';
+        atualizarImagemPresente(iconeRosaPadrao);
+        atualizarAvatar('', 'P');
+        aplicarAuraPorValor(0);
+        return;
+      }
+
+      stageEl.classList.remove('oculto');
+      giftValorNumEl.textContent = moedas.toLocaleString('pt-BR');
+      giftUsuarioEl.textContent = usuario || 'Anônimo';
+      atualizarImagemPresente(icone || iconeRosaPadrao);
+      atualizarAvatar(avatar, usuario);
+      aplicarAuraPorValor(moedas);
+
+      if (animar) {
+        giftValorEl.classList.remove('pulso');
+        void giftValorEl.offsetWidth;
+        giftValorEl.classList.add('pulso');
+      }
+    }
+
+    function processarTopGift(gift) {
+      if (!gift || Number(gift.moedas) <= 0) {
+        renderizarTopGift({ moedas: 0 });
+        return;
+      }
+      const subiu = Number(gift.moedas) > Number(topGiftAtual.moedas);
+      renderizarTopGift(gift, subiu);
+    }
+
+    function executarTesteAnimacao() {
+      if (timerTeste) clearInterval(timerTeste);
+      const sequencia = [
+        { usuario: 'Pablo', moedas: 1 },
+        { usuario: 'Pablo', moedas: 30 },
+        { usuario: 'Pablo', moedas: 100 },
+        { usuario: 'Pablo', moedas: 500 },
+        { usuario: 'Pablo', moedas: 1000 },
+        { usuario: 'Pablo', moedas: 5000 }
+      ];
+      let i = 0;
+      renderizarTopGift({ ...sequencia[0], icone: iconeRosaPadrao }, true);
+
+      timerTeste = setInterval(() => {
+        i += 1;
+        if (i >= sequencia.length) {
+          clearInterval(timerTeste);
+          timerTeste = null;
+          dispararSaltoEVirada();
+          return;
+        }
+        renderizarTopGift({ ...sequencia[i], icone: iconeRosaPadrao }, true);
+      }, 480);
+    }
+
+    window.addEventListener('message', (event) => {
+      const dados = event.data || {};
+      if (dados.tipo === 'reset_top_gift' || dados.tipo === 'reset_tops') {
+        renderizarTopGift({ moedas: 0 });
+      } else if (dados.tipo === 'testar_tops') {
+        executarTesteAnimacao();
+      }
+    });
+
+    const isFile = window.location.protocol === 'file:';
+    const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
+    const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
+
+    let ws = null;
+    let timerReconexao = null;
+
+    function conectarWs() {
+      if (timerReconexao) clearTimeout(timerReconexao);
+      ws = new WebSocket(urlWs);
+
+      ws.onmessage = (event) => {
+        try {
+          const dados = JSON.parse(event.data);
+          if (dados.tipo === 'lista_presentes') {
+            const achou = encontrarIconeRosa(dados.presentes);
+            if (achou) {
+              iconeRosaPadrao = achou;
+              if (!topGiftAtual.icone) atualizarImagemPresente(iconeRosaPadrao);
+            }
+          } else if (dados.tipo === 'estado_tops' && dados.tops) {
+            processarTopGift(dados.tops.maiorPresente);
+          } else if (dados.tipo === 'presente') {
+            const qtd = Math.max(1, Number(dados.quantidade) || 1);
+            const moedasUnit = Number(dados.moedasUnit ?? ((Number(dados.moedas) || 0) / qtd)) || 0;
+            if (moedasUnit > topGiftAtual.moedas) {
+              renderizarTopGift({
+                usuario: dados.usuario,
+                avatar: dados.avatar || '',
+                presente: dados.presente || '',
+                icone: dados.icone || '',
+                moedas: moedasUnit
+              }, true);
+            }
+          } else if (dados.tipo === 'reset_top_gift' || dados.tipo === 'reset_tops') {
+            renderizarTopGift({ moedas: 0 });
+          } else if (dados.tipo === 'testar_tops') {
+            executarTesteAnimacao();
+          }
+        } catch (err) {}
+      };
+
+      ws.onclose = () => {
+        timerReconexao = setTimeout(conectarWs, 3000);
+      };
+    }
+
+    renderizarTopGift({ moedas: 0 });
+    iniciarCicloFlip();
+    iniciarEstrelas();
+    conectarWs();
+  </script>
+</body>
+</html>

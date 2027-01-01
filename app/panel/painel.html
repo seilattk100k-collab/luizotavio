@@ -89,6 +89,7 @@
     .top-widget-titulo-likes { color: #f9a8d4; }
     .top-widget-titulo-coins { color: #fde047; }
     .top-widget-titulo-combo { color: #fb923c; }
+    .top-widget-titulo-gift { color: #fde047; }
     .top-id-badge {
       display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
       letter-spacing: 0.25px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(148, 163, 184, 0.26); color: #cbd5e1; user-select: all;
@@ -494,9 +495,9 @@
           <button type="button" class="acao vermelho" onclick="resetarTopLikes()">Zerar Likes</button>
           <button type="button" class="acao vermelho" onclick="resetarTopCoins()">Zerar Coins</button>
           <button type="button" class="acao vermelho" onclick="resetarTopCombo()">Zerar Combo</button>
+          <button type="button" class="acao vermelho" onclick="resetarTopGift()">Zerar Top Gift</button>
         </div>
       </div>
-
       <div class="card tops-editor-card">
         <div class="tops-editor-topo">
           <div class="tops-alvo-tabs">
@@ -685,7 +686,28 @@
             <button type="button" class="acao" onclick="copiarUrlTop('combo')">Copiar link</button>
             <button type="button" class="acao cinza" onclick="abrirOverlayTop('combo')">Abrir</button>
           </div>
-          <p class="dica" id="aviso-copia-combo" style="color:#4ade80; min-height:18px; margin-top:4px;"></p>
+         <p class="dica" id="aviso-copia-combo" style="color:#4ade80; min-height:18px; margin-top:4px;"></p>
+        </div>
+      </div>
+
+      <div class="card top-widget-card top-combo-section">
+        <div class="top-widget-header">
+          <h3 class="top-widget-titulo-gift">Top Gift (Maior Presente)</h3>
+          <span class="top-id-badge" id="badge-id-top-gift">ID: top-gift-1</span>
+        </div>
+
+        <div class="top-preview-box top-combo-preview-box">
+          <iframe id="preview-top-gift" class="top-preview-iframe" src="about:blank" title="Prévia Top Gift"></iframe>
+        </div>
+
+        <div class="top-link-bloco">
+          <p class="dica">Link do overlay <strong>Top Gift</strong> (sem fundo, fixa o presente de maior valor em moedas):</p>
+          <div class="box-url">
+            <input type="text" id="url-top-gift" value="" readonly />
+            <button type="button" class="acao" onclick="copiarUrlTop('gift')">Copiar link</button>
+            <button type="button" class="acao cinza" onclick="abrirOverlayTop('gift')">Abrir</button>
+          </div>
+          <p class="dica" id="aviso-copia-gift" style="color:#4ade80; min-height:18px; margin-top:4px;"></p>
         </div>
       </div>
     </section>
@@ -732,8 +754,7 @@
     const timersAvisoCopia = {};
     let timerAvisoTema = null;
     let timerEnvioConfigTops = null;
-    const testePendenteTops = { likes: false, coins: false, combo: false };
-
+    const testePendenteTops = { likes: false, coins: false, combo: false, gift: false };
     function mostrarAvisoTemporario(id, texto, ms = 2000) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1177,11 +1198,14 @@
     const widgetIdTopLikes = `top-likes-${salaId}`;
     const widgetIdTopCoins = `top-coins-${salaId}`;
     const widgetIdTopCombo = `top-combo-${salaId}`;
+    const widgetIdTopGift = `top-gift-${salaId}`;
     const baseHttpOrigem = isFile ? 'http://localhost:8080' : window.location.origin;
 
     const urlTopLikes = `${baseHttpOrigem}/overlay-top-likes?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}`;
     const urlTopCoins = `${baseHttpOrigem}/overlay-top-coins?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCoins)}`;
     const urlTopCombo = `${baseHttpOrigem}/overlay-top-combo?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCombo)}`;
+    const urlTopGift = `${baseHttpOrigem}/overlay-top-gift?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopGift)}`;
+  
 
     const urlPreviewTopLikes = isFile
       ? `../overlays/top-likes.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}&preview=1`
@@ -1194,22 +1218,30 @@
     const urlPreviewTopCombo = isFile
       ? `../overlays/top-combo.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCombo)}&preview=1`
       : `${urlTopCombo}&preview=1`;
-
+      const urlPreviewTopGift = isFile
+      ? `../overlays/top-gift.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopGift)}&preview=1`
+      : `${urlTopGift}&preview=1`;
+    
     document.getElementById('badge-id-top-likes').textContent = `ID: ${widgetIdTopLikes}`;
     document.getElementById('badge-id-top-coins').textContent = `ID: ${widgetIdTopCoins}`;
     document.getElementById('badge-id-top-combo').textContent = `ID: ${widgetIdTopCombo}`;
     document.getElementById('url-top-likes').value = urlTopLikes;
     document.getElementById('url-top-coins').value = urlTopCoins;
     document.getElementById('url-top-combo').value = urlTopCombo;
+    document.getElementById('badge-id-top-gift').textContent = `ID: ${widgetIdTopGift}`;
+    document.getElementById('url-top-gift').value = urlTopGift;
 
     let previewsTopsCarregadas = false;
 
-    function obterIframeTop(tipo) {
-      return document.getElementById(tipo === 'coins' ? 'preview-top-coins' : (tipo === 'combo' ? 'preview-top-combo' : 'preview-top-likes'));
+  function obterIframeTop(tipo) {
+      if (tipo === 'coins') return document.getElementById('preview-top-coins');
+      if (tipo === 'combo') return document.getElementById('preview-top-combo');
+      if (tipo === 'gift') return document.getElementById('preview-top-gift');
+      return document.getElementById('preview-top-likes');
     }
 
     function enviarConfigTopsParaFrame(tipo) {
-      if (tipo === 'combo') return;
+      if (tipo === 'combo' || tipo === 'gift') return;
       const frame = obterIframeTop(tipo);
       if (!frame || !frame.contentWindow) return;
       frame.contentWindow.postMessage({ tipo: 'config_tops', config: configTops[tipo] }, '*');
@@ -1233,6 +1265,7 @@
       carregarFrameTop('likes', urlPreviewTopLikes, false);
       carregarFrameTop('coins', urlPreviewTopCoins, false);
       carregarFrameTop('combo', urlPreviewTopCombo, false);
+      carregarFrameTop('gift', urlPreviewTopGift, false);
       previewsTopsCarregadas = true;
     }
 
@@ -1240,18 +1273,19 @@
       carregarFrameTop('likes', urlPreviewTopLikes, true);
       carregarFrameTop('coins', urlPreviewTopCoins, true);
       carregarFrameTop('combo', urlPreviewTopCombo, true);
+      carregarFrameTop('gift', urlPreviewTopGift, true);
       previewsTopsCarregadas = true;
-      registrarLog('Prévias dos Tops (Likes, Coins e Combo) recarregadas.');
+      registrarLog('Prévias dos Tops (Likes, Coins, Combo e Top Gift) recarregadas.');
     }
 
     function copiarUrlTop(tipo) {
-      const mapInput = { coins: 'url-top-coins', combo: 'url-top-combo', likes: 'url-top-likes' };
-      const mapAviso = { coins: 'aviso-copia-coins', combo: 'aviso-copia-combo', likes: 'aviso-copia-likes' };
+      const mapInput = { coins: 'url-top-coins', combo: 'url-top-combo', gift: 'url-top-gift', likes: 'url-top-likes' };
+      const mapAviso = { coins: 'aviso-copia-coins', combo: 'aviso-copia-combo', gift: 'aviso-copia-gift', likes: 'aviso-copia-likes' };
       copiarTextoParaClipboard(mapInput[tipo] || 'url-top-likes', mapAviso[tipo] || 'aviso-copia-likes');
     }
 
     function abrirOverlayTop(tipo) {
-      const url = tipo === 'coins' ? urlTopCoins : (tipo === 'combo' ? urlTopCombo : urlTopLikes);
+      const url = tipo === 'coins' ? urlTopCoins : (tipo === 'combo' ? urlTopCombo : (tipo === 'gift' ? urlTopGift : urlTopLikes));
       window.open(url, '_blank');
     }
 
@@ -1277,7 +1311,11 @@
       postarParaPreviewTop('combo', { tipo: 'reset_top_combo' });
       registrarLog('Comando enviado: Zerar Top Combo.');
     }
-
+function resetarTopGift() {
+      enviarEvento({ tipo: 'reset_top_gift' });
+      postarParaPreviewTop('gift', { tipo: 'reset_top_gift' });
+      registrarLog('Comando enviado: Zerar Top Gift.');
+    }
     const CHAVE_CFG_TOPS = `sl_infinite_cfg_tops_${salaId}`;
     const CFG_TOPS_PADRAO = {
       likes: {
@@ -1448,23 +1486,24 @@
       registrarLog('Configuração visual dos Tops restaurada para o padrão.');
     }
 
-    function testarAmbosTops() {
+   function testarAmbosTops() {
       const acabouDeCarregar = !previewsTopsCarregadas;
       if (acabouDeCarregar) {
         testePendenteTops.likes = true;
         testePendenteTops.coins = true;
         testePendenteTops.combo = true;
+        testePendenteTops.gift = true;
       }
       garantirPreviewsTops();
       if (!acabouDeCarregar) {
         postarParaPreviewTop('likes', { tipo: 'testar_tops' });
         postarParaPreviewTop('coins', { tipo: 'testar_tops' });
         postarParaPreviewTop('combo', { tipo: 'testar_tops' });
+        postarParaPreviewTop('gift', { tipo: 'testar_tops' });
       }
       enviarEvento({ tipo: 'testar_tops' });
-      registrarLog('Teste de animação disparado nos overlays (Curtidas, Coins e Combo).');
+      registrarLog('Teste de animação disparado nos overlays (Curtidas, Coins, Combo e Top Gift).');
     }
-
     preencherControlesConfigTops();
 
     const previewIframe = document.getElementById('preview-iframe');
