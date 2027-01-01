@@ -645,15 +645,21 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      z-index: 3;
-      padding: 4px 10px;
+      z-index: 5;
+      padding: 5px 12px;
       border-radius: 999px;
+      font-family: inherit;
       font-size: 11px;
       font-weight: 800;
-      background: rgba(9, 10, 16, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(9, 10, 16, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       color: #e2e8f0;
-      pointer-events: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .preview-badge-mudo:hover {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: var(--accent);
     }
 
     .preview-pausada-overlay {
@@ -832,11 +838,11 @@
             <h3>Visão ao Vivo (Prévia do Overlay — Sem Áudio)</h3>
             <div class="preview-personalizar-grid">
               <div class="preview-container">
-                <span class="preview-badge-mudo">PREVIEW MUDO</span>
+                <button type="button" id="btn-ocultar-badge-mudo" class="preview-badge-mudo" onclick="ocultarBadgeMudo()">Prévia sem som · Ocultar</button>
                 <iframe id="preview-iframe" class="preview-iframe" src="about:blank"></iframe>
                 <div id="preview-pausada-overlay" class="preview-pausada-overlay">
                   <div class="preview-pausada-titulo">Prévia pausada — Overlay aberto em outra janela</div>
-                  <div class="preview-pausada-desc">A visualização interna foi desligada para economizar CPU e evitar conflito durante a transmissão.</div>
+                  <div class="preview-pausada-desc">A visualização interna foi desligada para economizar recursos durante a transmissão.</div>
                   <button type="button" class="acao cinza" onclick="reativarPreviewManual()">Reativar prévia</button>
                 </div>
               </div>
@@ -1415,7 +1421,7 @@
       }
     }
 
-    /* --- URL DO OVERLAY + PRÉVIA MUDA + PAUSA AO ABRIR OVERLAY --- */
+    /* --- URL DO OVERLAY + PRÉVIA MUDA (PT-BR) + PAUSA AO ABRIR OVERLAY --- */
     const paramsUrl = new URLSearchParams(window.location.search);
     const salaId = paramsUrl.get('sala') || 'seila-admin';
     const isFile = window.location.protocol === 'file:';
@@ -1436,12 +1442,22 @@
 
     const previewIframe = document.getElementById('preview-iframe');
     const CHAVE_OVERLAY_ABERTO = `sl_infinite_overlay_aberto_${salaId}`;
+    const CHAVE_BADGE_MUDO_OCULTO = 'sl_infinite_badge_mudo_oculto';
     let janelaOverlayRef = null;
     let previewBloqueadaPorOverlay = false;
+    let badgeMudoOculto = false;
+    try { badgeMudoOculto = localStorage.getItem(CHAVE_BADGE_MUDO_OCULTO) === '1'; } catch (e) {}
+
+    function ocultarBadgeMudo() {
+      badgeMudoOculto = true;
+      try { localStorage.setItem(CHAVE_BADGE_MUDO_OCULTO, '1'); } catch (e) {}
+      const badge = document.getElementById('btn-ocultar-badge-mudo');
+      if (badge) badge.style.display = 'none';
+    }
 
     function setarEstadoPreview(pausada) {
       previewBloqueadaPorOverlay = pausada;
-      const badge = document.querySelector('.preview-badge-mudo');
+      const badge = document.getElementById('btn-ocultar-badge-mudo');
       const aviso = document.getElementById('preview-pausada-overlay');
 
       if (pausada) {
@@ -1450,7 +1466,7 @@
         if (aviso) aviso.style.display = 'flex';
       } else {
         if (aviso) aviso.style.display = 'none';
-        if (badge) badge.style.display = '';
+        if (badge) badge.style.display = badgeMudoOculto ? 'none' : '';
         if (previewIframe && previewIframe.src === 'about:blank') previewIframe.src = urlPreviewMuda;
       }
     }
@@ -1474,7 +1490,10 @@
       let jaEstavaAberto = false;
       try { jaEstavaAberto = Boolean(localStorage.getItem(CHAVE_OVERLAY_ABERTO)); } catch (e) {}
       if (jaEstavaAberto) setarEstadoPreview(true);
-      else previewIframe.src = urlPreviewMuda;
+      else {
+        setarEstadoPreview(false);
+        previewIframe.src = urlPreviewMuda;
+      }
     }
 
     setInterval(() => {

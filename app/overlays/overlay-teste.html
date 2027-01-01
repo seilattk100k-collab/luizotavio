@@ -82,26 +82,16 @@
     @keyframes shakeForte { 0% { transform: translateX(-50%) translateY(-5px) scale(1.1); } 25% { transform: translateX(calc(-50% - 7px)) rotate(-1deg) scale(1.05); } 55% { transform: translateX(calc(-50% + 7px)) rotate(1deg) scale(1.03); } 100% { transform: translateX(-50%) scale(1); } }
     @keyframes shakeGalaxia { 0% { transform: translateX(-50%) scale(1.14); } 22% { transform: translateX(calc(-50% - 9px)) rotate(-1.4deg) scale(1.08); } 48% { transform: translateX(calc(-50% + 9px)) rotate(1.4deg) scale(1.06); } 76% { transform: translateX(calc(-50% - 4px)) rotate(-0.6deg) scale(1.02); } 100% { transform: translateX(-50%) scale(1); } }
 
-    .fx-dot, .fx-star, .fx-anel-end { position: absolute; pointer-events: none; }
-    .fx-dot { bottom: -6px; border-radius: 50%; opacity: 0; animation: dotSubir var(--dur, 0.9s) ease-out forwards; }
-    @keyframes dotSubir { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 25% { opacity: 0.72; } 100% { opacity: 0; transform: translate(var(--dx, 0px), -125px) scale(1.05); } }
-    .fx-star { border-radius: 50%; opacity: 0; animation: starPiscar var(--dur, 1.5s) ease-in-out forwards; }
-    @keyframes starPiscar { 0% { opacity: 0; transform: scale(0.4); } 35% { opacity: 0.85; transform: scale(1.05); } 100% { opacity: 0; transform: scale(0.35); } }
-    .fx-anel-end { left: 50%; top: 50%; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--cor-anel, #a855f7); transform: translate(-50%, -50%) scale(0.3); opacity: 0; animation: anelEnd 1.05s ease-out forwards; }
-    @keyframes anelEnd { 0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.3); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(5.4); } }
-
     #area-alerta {
-      position: absolute; top: 245px; left: 50%; transform: translateX(-50%) scale(0.88);
+      position: absolute; top: 245px; left: 50%; transform: translateX(-50%) scale(0.92);
       z-index: 8; display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none;
     }
     #area-alerta.visivel { opacity: 1; transform: translateX(-50%) scale(1); }
-    #area-alerta.entrada-bonita { animation: entradaBonita 0.28s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
-    #area-alerta.entrada-rapida { animation: entradaBonita 0.18s cubic-bezier(0.22, 1.2, 0.36, 1) forwards; }
-    #area-alerta.saida-moderna { animation: saidaModerna 0.24s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-    #area-alerta.saida-rapida { animation: saidaModerna 0.16s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    #area-alerta.entrada-bonita { animation: entradaBonita 0.26s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
+    #area-alerta.saida-moderna { animation: saidaModerna 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
     @keyframes entradaBonita {
-      0% { opacity: 0; transform: translateX(-50%) translateY(18px) scale(0.75); }
+      0% { opacity: 0; transform: translateX(-50%) translateY(18px) scale(0.78); }
       65% { opacity: 1; transform: translateX(-50%) translateY(-3px) scale(1.03); }
       100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
@@ -114,15 +104,11 @@
     .aura-bg, .aura-fogo-layer { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; z-index: 0; }
     .aura-bg { inset: -20px; filter: blur(22px); }
     .avatar-wrap.modo-presente .aura-bg { opacity: 0.45; background: radial-gradient(circle, rgba(250, 204, 21, 0.4) 0%, transparent 78%); }
-    .aura-fogo-layer { inset: -30px; --fogo-core: #ecfccb; --fogo-mid: #22c55e; --fogo-outer: #15803d; --fogo-scale: 1; }
-    .avatar-wrap.fogo-verde .aura-fogo-layer { opacity: 0.55; --fogo-core: #dcfce7; --fogo-mid: #4ade80; --fogo-outer: #16a34a; --fogo-scale: 0.88; }
-    .avatar-wrap.fogo-laranja .aura-fogo-layer { opacity: 0.62; --fogo-core: #fef08a; --fogo-mid: #fb923c; --fogo-outer: #dc2626; --fogo-scale: 1.02; }
-    .avatar-wrap.fogo-azul .aura-fogo-layer { opacity: 0.65; --fogo-core: #e0f2fe; --fogo-mid: #38bdf8; --fogo-outer: #2563eb; --fogo-scale: 1.14; }
-    .avatar-wrap.fogo-roxo .aura-fogo-layer { opacity: 0.7; --fogo-core: #fae8ff; --fogo-mid: #c084fc; --fogo-outer: #7e22ce; --fogo-scale: 1.26; }
+    .aura-fogo-layer { inset: -30px; --fogo-core: #ecfccb; --fogo-mid: #22c55e; --fogo-outer: #15803d; }
+    .avatar-wrap.fogo-verde .aura-fogo-layer { opacity: 0.55; --fogo-core: #dcfce7; --fogo-mid: #4ade80; --fogo-outer: #16a34a; }
 
     .chama { position: absolute; bottom: 18px; left: 50%; border-radius: 50% 50% 42% 42%; filter: blur(11px); mix-blend-mode: screen; opacity: 0; }
     .avatar-wrap.em-fogo .chama.c1 { width: 92px; height: 122px; margin-left: -46px; background: radial-gradient(ellipse at 50% 78%, var(--fogo-core) 0%, var(--fogo-mid) 40%, var(--fogo-outer) 78%, transparent 100%); animation: chamaCentro 0.72s ease-in-out infinite alternate; }
-    .fagulha { position: absolute; bottom: 34px; width: 6px; height: 6px; border-radius: 50%; background: var(--fogo-core); opacity: 0; }
     @keyframes chamaCentro { 0% { opacity: 0.45; transform: translateY(4px) scale(0.92); } 100% { opacity: 0.72; transform: translateY(-20px) scale(1.08); } }
 
     .avatar-wrap.pulso-combo { animation: pulsoCombo 0.22s ease-out; }
@@ -141,14 +127,10 @@
     #alerta-nome.seguidor { color: #bfdbfe; }
     #alerta-detalhe { margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; padding: 2px 8px; border-radius: 999px; font-size: 23px; font-weight: 600; color: #cbd5e1; }
     #alerta-detalhe:empty { display: none; }
-    #alerta-detalhe.em-combo { margin-top: 8px; padding: 6px 20px; background: rgba(15, 23, 42, 0.84); }
+    #alerta-detalhe.em-combo { margin-top: 8px; padding: 6px 20px; background: rgba(15, 23, 42, 0.84); border: 2px solid rgba(74, 222, 128, 0.85); color: #bbf7d0; }
     #alerta-detalhe .qtd-badge { font-weight: 800; }
-    #alerta-detalhe.nivel-1 { border: 2px solid rgba(74, 222, 128, 0.85); color: #bbf7d0; }
-    #alerta-detalhe.nivel-2 { border: 2px solid rgba(251, 146, 60, 0.9); color: #fed7aa; }
-    #alerta-detalhe.nivel-3 { border: 2px solid rgba(56, 189, 248, 0.9); color: #bae6fd; }
-    #alerta-detalhe.nivel-4 { border: 2px solid rgba(192, 132, 252, 0.95); color: #f3e8ff; }
 
-    .tempo-flutuante { position: absolute; top: -18px; z-index: 3; font-size: 38px; font-weight: 800; color: #4ade80; white-space: nowrap; pointer-events: none; animation: subirEvaporar 1.05s ease-out forwards; }
+    .tempo-flutuante { position: absolute; top: -22px; z-index: 9; font-size: 38px; font-weight: 800; color: #4ade80; white-space: nowrap; pointer-events: none; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85); animation: subirEvaporar 1.05s ease-out forwards; }
     @keyframes subirEvaporar { 0% { opacity: 1; transform: translateY(0) scale(0.92); } 100% { opacity: 0; transform: translateY(-66px) scale(1.04); } }
   </style>
 </head>
@@ -162,10 +144,7 @@
   <div id="area-alerta">
     <div class="avatar-wrap" id="alerta-avatar-wrap">
       <div class="aura-bg" id="alerta-aura-bg"></div>
-      <div class="aura-fogo-layer" aria-hidden="true">
-        <div class="chama c1"></div>
-        <div class="fagulha f1"></div>
-      </div>
+      <div class="aura-fogo-layer" aria-hidden="true"><div class="chama c1"></div></div>
       <div class="avatar" id="alerta-avatar">A</div>
     </div>
     <div id="alerta-nome"></div>
@@ -181,7 +160,6 @@
 
     const cronometroEl = document.getElementById('cronometro');
     const cronometroTextoEl = document.getElementById('cronometro-texto');
-    const timerParticlesEl = document.getElementById('timer-particles');
     const areaAlerta = document.getElementById('area-alerta');
     const alertaAvatarWrap = document.getElementById('alerta-avatar-wrap');
     const alertaAvatar = document.getElementById('alerta-avatar');
@@ -190,7 +168,7 @@
 
     const DURACAO_PRESENTES_MS = IS_PREVIEW_MUDO
       ? { pequeno: 450, medio: 700, grande: 900, galaxia: 1200 }
-      : { pequeno: 650, medio: 1100, grande: 1400, galaxia: 2000 };
+      : { pequeno: 700, medio: 1150, grande: 1450, galaxia: 2000 };
 
     let tempoRestante = 60;
     let pausadoManual = false;
@@ -209,7 +187,7 @@
     }
 
     const eventosVistos = new Map();
-    function ehDuplicado(chave, janelaMs = 600) {
+    function ehDuplicado(chave, janelaMs = 450) {
       const agora = Date.now();
       for (const [k, ts] of eventosVistos.entries()) {
         if (agora - ts > 2500) eventosVistos.delete(k);
@@ -218,59 +196,6 @@
       if (ultimo && agora - ultimo < janelaMs) return true;
       eventosVistos.set(chave, agora);
       return false;
-    }
-
-    const NOMES_RESGATE = ['Lucas_MC', 'PedroPlays', 'Ana_Craft', 'Gabriel_BR', 'Matheus_XP', 'Sofia_Gamer', 'Rafael_PVP', 'Julia_Mine'];
-    let indiceNomeResgate = 0;
-    function proximoNomeResgate() { return NOMES_RESGATE[(indiceNomeResgate++) % NOMES_RESGATE.length]; }
-    function sortearGatilho() { return Math.floor(Math.random() * 3) + 1; }
-    function sortearAlvoResgate() { return 21 + Math.floor(Math.random() * 3); }
-
-    let gatilhoResgate = sortearGatilho();
-    let alvoResgate = sortearAlvoResgate();
-    let emSubidaInfinita = false;
-    let timerPassoResgate = null;
-
-    function encerrarSubidaInfinita() {
-      emSubidaInfinita = false;
-      clearTimeout(timerPassoResgate);
-      timerPassoResgate = null;
-      gatilhoResgate = sortearGatilho();
-      alvoResgate = sortearAlvoResgate();
-    }
-
-    function executarPassoResgate() {
-      if (IS_PREVIEW_MUDO || !emSubidaInfinita || !modoInfinito || estaPausado()) {
-        encerrarSubidaInfinita();
-        return;
-      }
-      garantirTempoValido();
-      const falta = alvoResgate - Math.floor(tempoRestante);
-      if (falta <= 0) { encerrarSubidaInfinita(); return; }
-
-      const salto = Math.min(falta, [1, 2, 3, 4][Math.floor(Math.random() * 4)]);
-      somarTempoAgora(salto);
-      tocarSeguidorSom();
-
-      const novoItem = {
-        tipo: 'seguidor', usuario: proximoNomeResgate(), avatar: '',
-        segundos: 0, adicionouTempo: false, simuladoResgate: true, prioridade: 2, ordem: contadorOrdem++
-      };
-      if (!alertaAtual) exibirAlerta(novoItem);
-      else if (alertaAtual.tipo === 'seguidor' && alertaAtual.simuladoResgate) {
-        clearTimeout(alertaTimer); clearTimeout(saidaTimer); exibirAlerta(novoItem);
-      } else { filaAlertas.push(novoItem); ordenarFila(); }
-
-      if (Math.floor(tempoRestante) >= alvoResgate) { encerrarSubidaInfinita(); return; }
-      timerPassoResgate = setTimeout(executarPassoResgate, 520 + Math.floor(Math.random() * 280));
-    }
-
-    function iniciarSubidaInfinita() {
-      if (IS_PREVIEW_MUDO || emSubidaInfinita) return;
-      emSubidaInfinita = true;
-      alvoResgate = sortearAlvoResgate();
-      clearTimeout(timerPassoResgate);
-      timerPassoResgate = setTimeout(executarPassoResgate, 260);
     }
 
     function hexParaRgba(hex, opacidadePercent) {
@@ -316,6 +241,73 @@
       return resto > 0 ? `+${min}m ${formatarDecimalCurto(resto)}s` : `+${min}m`;
     }
 
+    let volumeSom = IS_PREVIEW_MUDO ? 0 : 0.55;
+    let somAtivo = !IS_PREVIEW_MUDO;
+    let audioCtx = null;
+    let ultimoSomEm = 0;
+
+    function garantirAudio() {
+      if (IS_PREVIEW_MUDO || !somAtivo || volumeSom <= 0) return null;
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return null;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function podeTocarSom(cooldown = 280) {
+      if (IS_PREVIEW_MUDO) return false;
+      const agora = Date.now();
+      if (agora - ultimoSomEm < cooldown) return false;
+      ultimoSomEm = agora;
+      return true;
+    }
+
+    if (!IS_PREVIEW_MUDO) {
+      window.addEventListener('pointerdown', () => { garantirAudio(); }, { once: true });
+    }
+
+    function tocarTom(ctx, tipo, freqIni, freqFim, duracao, ganhoMax) {
+      if (IS_PREVIEW_MUDO) return;
+      const agora = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = tipo;
+      osc.frequency.setValueAtTime(freqIni, agora);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqFim), agora + duracao);
+      gain.gain.setValueAtTime(0.0001, agora);
+      gain.gain.linearRampToValueAtTime(ganhoMax * volumeSom, agora + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, agora + duracao);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(agora);
+      osc.stop(agora + duracao + 0.02);
+    }
+
+    function tocarBipFinal(zerou = false) {
+      const ctx = garantirAudio();
+      if (!ctx) return;
+      if (zerou) tocarTom(ctx, 'sawtooth', 260, 110, 0.45, 0.18);
+      else tocarTom(ctx, 'sine', 920, 740, 0.11, 0.16);
+    }
+
+    function tocarSeguidorSom() {
+      const ctx = garantirAudio();
+      if (!ctx || !podeTocarSom(240)) return;
+      tocarTom(ctx, 'sine', 520, 780, 0.14, 0.16);
+    }
+
+    function tocarImpactoSom(nivel) {
+      const ctx = garantirAudio();
+      if (!ctx || !podeTocarSom(nivel >= 8 ? 600 : 280)) return;
+      if (nivel >= 8) tocarTom(ctx, 'sine', 220, 520, 0.35, 0.14);
+      else if (nivel >= 6) tocarTom(ctx, 'triangle', 400, 160, 0.24, 0.13);
+      else if (nivel >= 4) tocarTom(ctx, 'triangle', 540, 260, 0.16, 0.12);
+      else tocarTom(ctx, 'sine', 780, 1160, 0.08, 0.1);
+    }
+
     function atualizarEstadoVisualFinal() {
       garantirTempoValido();
       const segsVisivel = Math.floor(tempoRestante);
@@ -346,7 +338,6 @@
     }
 
     function travarNoZero() {
-      encerrarSubidaInfinita();
       tempoRestante = 0;
       ultimoSegundoBip = -1;
       if (modoInfinito) { cronometroTravado = false; pausadoPorZero = true; }
@@ -378,15 +369,9 @@
         garantirTempoValido();
         if (!estaPausado() && (modoInfinito || !cronometroTravado)) {
           if (modoInfinito) {
-            if (emSubidaInfinita) proximoDelay = 400;
-            else {
-              if (tempoRestante > 1) tempoRestante = Math.max(1, Number((tempoRestante - 1).toFixed(2)));
-              atualizarCronometro();
-              if (!IS_PREVIEW_MUDO && Math.floor(tempoRestante) <= gatilhoResgate) {
-                iniciarSubidaInfinita();
-                proximoDelay = 400;
-              } else proximoDelay = tempoRestante <= 10 ? 1300 : 1000;
-            }
+            if (tempoRestante > 1) tempoRestante = Math.max(1, Number((tempoRestante - 1).toFixed(2)));
+            atualizarCronometro();
+            proximoDelay = tempoRestante <= 10 ? 1300 : 1000;
           } else if (tempoRestante > 0) {
             tempoRestante = Math.max(0, Number((tempoRestante - 1).toFixed(2)));
             if (tempoRestante === 0) travarNoZero();
@@ -399,91 +384,11 @@
     }
     cicloCronometro();
 
-    /* --- ÁUDIO: BLOQUEADO NO PREVIEW, ATIVO NO OVERLAY DE TRANSMISSÃO --- */
-    let volumeSom = IS_PREVIEW_MUDO ? 0 : 0.55;
-    let somAtivo = !IS_PREVIEW_MUDO;
-    let audioCtx = null;
-    let ultimoSomEm = 0;
-
-    function garantirAudio() {
-      if (IS_PREVIEW_MUDO || !somAtivo || volumeSom <= 0) return null;
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return null;
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-      return audioCtx;
-    }
-
-    function podeTocarSom(cooldown = 320) {
-      if (IS_PREVIEW_MUDO) return false;
-      const agora = Date.now();
-      if (agora - ultimoSomEm < cooldown) return false;
-      ultimoSomEm = agora;
-      return true;
-    }
-
-    if (!IS_PREVIEW_MUDO) {
-      window.addEventListener('pointerdown', () => { garantirAudio(); }, { once: true });
-    }
-
-    function tocarTom(ctx, tipo, freqIni, freqFim, duracao, ganhoMax, atraso = 0) {
-      if (IS_PREVIEW_MUDO) return;
-      const agora = ctx.currentTime + atraso;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = tipo;
-      osc.frequency.setValueAtTime(freqIni, agora);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqFim), agora + duracao);
-      gain.gain.setValueAtTime(0.0001, agora);
-      gain.gain.linearRampToValueAtTime(ganhoMax * volumeSom, agora + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, agora + duracao);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(agora);
-      osc.stop(agora + duracao + 0.02);
-    }
-
-    function tocarBipFinal(zerou = false) {
-      const ctx = garantirAudio();
-      if (!ctx) return;
-      if (zerou) tocarTom(ctx, 'sawtooth', 260, 110, 0.45, 0.18);
-      else tocarTom(ctx, 'sine', 920, 740, 0.11, 0.16);
-    }
-
-    function tocarSeguidorSom() {
-      const ctx = garantirAudio();
-      if (!ctx || !podeTocarSom(260)) return;
-      tocarTom(ctx, 'sine', 520, 780, 0.14, 0.16);
-    }
-
-    function tocarImpactoSom(nivel) {
-      const ctx = garantirAudio();
-      if (!ctx) return;
-      if (!podeTocarSom(nivel >= 8 ? 650 : 300)) return;
-      if (nivel >= 8) tocarTom(ctx, 'sine', 220, 520, 0.35, 0.14);
-      else if (nivel >= 6) tocarTom(ctx, 'triangle', 400, 160, 0.24, 0.13);
-      else if (nivel >= 4) tocarTom(ctx, 'triangle', 540, 260, 0.16, 0.12);
-      else tocarTom(ctx, 'sine', 780, 1160, 0.08, 0.1);
-    }
-
-    function obterNivelTabela(valor) {
-      if (valor >= 1000) return 8;
-      if (valor >= 300) return 7;
-      if (valor >= 100) return 6;
-      if (valor >= 30) return 5;
-      if (valor >= 10) return 4;
-      if (valor >= 5) return 3;
-      if (valor >= 2) return 2;
-      return 1;
-    }
-
     const CLASSES_NIVEIS = ['nivel-1','nivel-2','nivel-3','nivel-4','nivel-5','nivel-6','nivel-7','nivel-8'];
-    function dispararImpactoCronometro(valor, silencioso = false) {
+    function dispararImpactoCronometro(valor) {
       if (!valor || valor <= 0) return;
-      const nivel = obterNivelTabela(valor);
-      if (!silencioso) tocarImpactoSom(nivel);
+      const nivel = valor >= 1000 ? 8 : valor >= 300 ? 7 : valor >= 100 ? 6 : valor >= 30 ? 5 : valor >= 10 ? 4 : valor >= 5 ? 3 : valor >= 2 ? 2 : 1;
+      tocarImpactoSom(nivel);
       cronometroEl.classList.remove(...CLASSES_NIVEIS);
       void cronometroEl.offsetWidth;
       const classe = `nivel-${nivel}`;
@@ -501,7 +406,9 @@
         if (classeExtra) img.className = classeExtra;
         img.onerror = () => { el.textContent = (usuario || '?').charAt(0).toUpperCase(); };
         el.appendChild(img);
-      } else el.textContent = (usuario || '?').charAt(0).toUpperCase();
+      } else {
+        el.textContent = (usuario || '?').charAt(0).toUpperCase();
+      }
     }
 
     function renderizarIconePresente(el, nomePresente, usuario, iconeUrl, avatarUrl) {
@@ -513,18 +420,24 @@
         img.className = 'icone-presente-emblema anim-padrao';
         img.onerror = () => renderizarEmblemaSeguidor(el, usuario, avatarUrl, 'avatar-presente-fallback');
         el.appendChild(img);
-      } else renderizarEmblemaSeguidor(el, usuario, avatarUrl, 'avatar-presente-fallback');
+      } else {
+        renderizarEmblemaSeguidor(el, usuario, avatarUrl, 'avatar-presente-fallback');
+      }
     }
 
     function animarTempoSubindo(texto) {
       const span = document.createElement('div');
       span.className = 'tempo-flutuante';
       span.textContent = texto;
-      alertaAvatarWrap.appendChild(span);
+      areaAlerta.appendChild(span);
       setTimeout(() => span.remove(), 1050);
     }
 
-    let alertaAtual = null, alertaTimer = null, saidaTimer = null, finalizandoCombo = false, contadorOrdem = 0;
+    let alertaAtual = null;
+    let alertaTimer = null;
+    let saidaTimer = null;
+    let finalizandoCombo = false;
+    let contadorOrdem = 0;
     const filaAlertas = [];
 
     function estimarMoedasPresente(dados, segsTotal) {
@@ -547,10 +460,15 @@
       filaAlertas.sort((a, b) => (b.prioridade !== a.prioridade ? b.prioridade - a.prioridade : a.ordem - b.ordem));
     }
 
+    function drenarFilaSeLivre() {
+      if (alertaAtual || finalizandoCombo || filaAlertas.length === 0) return;
+      ordenarFila();
+      exibirAlerta(filaAlertas.shift());
+    }
+
     function receberPresente(dados) {
       const idEv = dados.id || dados.msgId || dados.eventId;
-      if (idEv && ehDuplicado(`p-id:${idEv}`, 5000)) return;
-      if (emSubidaInfinita) encerrarSubidaInfinita();
+      if (idEv && ehDuplicado(`p-id:${idEv}`, 4000)) return;
 
       const qtd = Math.max(1, Number(dados.quantidade) || 1);
       const estaTravado = !modoInfinito && cronometroTravado;
@@ -567,13 +485,16 @@
       }
 
       if (mesmoComboAtivo) {
-        clearTimeout(saidaTimer); finalizandoCombo = false;
+        clearTimeout(saidaTimer);
+        finalizandoCombo = false;
         alertaAtual.quantidade += qtd;
         alertaAtual.segundosTotal = Number((alertaAtual.segundosTotal + segs).toFixed(2));
         alertaAtual.moedasTotal += moedas;
         alertaAtual.prioridade = 100 + alertaAtual.moedasTotal;
         atualizarTelaAlerta(false);
-        alertaAvatarWrap.classList.remove('pulso-combo'); void alertaAvatarWrap.offsetWidth; alertaAvatarWrap.classList.add('pulso-combo');
+        alertaAvatarWrap.classList.remove('pulso-combo');
+        void alertaAvatarWrap.offsetWidth;
+        alertaAvatarWrap.classList.add('pulso-combo');
         clearTimeout(alertaTimer);
         alertaTimer = setTimeout(finalizarAlerta, calcularDuracaoPresente(alertaAtual.moedasTotal, alertaAtual.presente));
         return;
@@ -583,11 +504,10 @@
         tipo: 'presente', usuario, presente, avatar: dados.avatar || '', icone: dados.icone || '',
         quantidade: qtd, segundosTotal: segs, moedasTotal: moedas, prioridade: 100 + moedas, ordem: contadorOrdem++
       };
-      if (!alertaAtual) exibirAlerta(novoItem);
+      if (!alertaAtual && !finalizandoCombo) exibirAlerta(novoItem);
       else {
         if (filaAlertas.length > 25) filaAlertas.splice(0, filaAlertas.length - 25);
         filaAlertas.push(novoItem);
-        ordenarFila();
       }
     }
 
@@ -601,23 +521,28 @@
 
       const novoItem = {
         tipo: 'seguidor', usuario, avatar: dados.avatar || '', segundos: segsSeguro,
-        adicionouTempo: adicionou, simuladoResgate: false, prioridade: 1, ordem: contadorOrdem++
+        adicionouTempo: adicionou, prioridade: 1, ordem: contadorOrdem++
       };
-      if (!alertaAtual) exibirAlerta(novoItem);
+      if (!alertaAtual && !finalizandoCombo) exibirAlerta(novoItem);
       else {
         if (filaAlertas.length > 20) filaAlertas.shift();
         filaAlertas.push(novoItem);
-        ordenarFila();
       }
     }
 
     function exibirAlerta(item) {
-      clearTimeout(saidaTimer); finalizandoCombo = false; alertaAtual = item;
+      clearTimeout(saidaTimer);
+      clearTimeout(alertaTimer);
+      finalizandoCombo = false;
+      alertaAtual = item;
       atualizarTelaAlerta(true);
       areaAlerta.classList.add('visivel');
-      if (item.tipo === 'seguidor' && item.adicionouTempo && item.segundos > 0) animarTempoSubindo(formatarTempoGanho(item.segundos));
-      clearTimeout(alertaTimer);
-      const duracao = item.tipo === 'seguidor' ? (filaAlertas.length >= 2 ? 420 : 820) : calcularDuracaoPresente(item.moedasTotal, item.presente);
+      if (item.tipo === 'seguidor' && item.adicionouTempo && item.segundos > 0) {
+        animarTempoSubindo(formatarTempoGanho(item.segundos));
+      }
+      const duracao = item.tipo === 'seguidor'
+        ? (filaAlertas.length >= 2 ? 550 : 1100)
+        : calcularDuracaoPresente(item.moedasTotal, item.presente);
       alertaTimer = setTimeout(finalizarAlerta, duracao);
     }
 
@@ -632,12 +557,12 @@
         alertaNome.textContent = `${alertaAtual.usuario} seguiu!`;
         alertaDetalhe.textContent = '';
       } else {
-        alertaAvatarWrap.classList.add('modo-presente', 'em-fogo');
+        alertaAvatarWrap.classList.add('modo-presente', 'em-fogo', 'fogo-verde');
         renderizarIconePresente(alertaAvatar, alertaAtual.presente, alertaAtual.usuario, alertaAtual.icone, alertaAtual.avatar);
         alertaNome.className = '';
         alertaNome.textContent = alertaAtual.usuario;
         alertaDetalhe.innerHTML = `<span class="qtd-badge">${alertaAtual.quantidade}x</span><span>${alertaAtual.presente}</span>`;
-        if (alertaAtual.quantidade >= 2) alertaDetalhe.classList.add('em-combo', 'nivel-1');
+        if (alertaAtual.quantidade >= 2) alertaDetalhe.classList.add('em-combo');
       }
       if (animarEntrada) {
         areaAlerta.classList.remove('saida-moderna', 'entrada-bonita');
@@ -658,9 +583,12 @@
         finalizandoCombo = false;
         alertaAtual = null;
         areaAlerta.classList.remove('visivel', 'saida-moderna');
-        if (filaAlertas.length > 0) { ordenarFila(); exibirAlerta(filaAlertas.shift()); }
-      }, IS_PREVIEW_MUDO ? 140 : 220);
+        drenarFilaSeLivre();
+      }, IS_PREVIEW_MUDO ? 150 : 220);
     }
+
+    // Watchdog de segurança: se houver item na fila e nada ativo por mais de 400ms, drena
+    setInterval(drenarFilaSeLivre, 400);
 
     const salaId = paramsUrl.get('sala') || 'seila-admin';
     const isFile = window.location.protocol === 'file:';
@@ -692,11 +620,9 @@
             regrasTempo.segundosPorSeguidor = Math.max(0, Number(dados.regras.segundosPorSeguidor ?? 1));
             return;
           }
-          if (dados.tipo === 'parar_resgate_infinito') return encerrarSubidaInfinita();
           if (dados.tipo === 'alternar_modo_infinito') {
             modoInfinito = Boolean(dados.ativo);
             if (modoInfinito) { cronometroTravado = false; if (tempoRestante > 0) pausadoPorZero = false; }
-            encerrarSubidaInfinita();
             return atualizarCronometro();
           }
           if (dados.tipo === 'estado_cronometro' && dados.cronometro) {
@@ -716,14 +642,13 @@
             if (dados.acao === 'ajustar') {
               tempoRestante = Math.max(0, Number((tempoRestante + (Number(dados.delta) || 0)).toFixed(2)));
               cronometroTravado = tempoRestante === 0 && !modoInfinito;
-              if (tempoRestante > 0) { pausadoPorZero = false; encerrarSubidaInfinita(); }
+              if (tempoRestante > 0) pausadoPorZero = false;
               atualizarCronometro();
             }
             if (dados.acao === 'redefinir') {
               tempoRestante = Math.max(0, Number(dados.segundos) || 0);
               cronometroTravado = tempoRestante === 0 && !modoInfinito;
               pausadoManual = false; pausadoPorZero = false; estadoInicialSincronizado = true;
-              encerrarSubidaInfinita();
               atualizarCronometro();
             }
             return;
