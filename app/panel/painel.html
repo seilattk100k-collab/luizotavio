@@ -873,10 +873,10 @@
       <div class="cronometro-grid">
         <div class="cronometro-coluna-esquerda">
           <div class="card">
-            <h3>Visão ao Vivo (Prévia do Overlay — Sem Áudio)</h3>
+            <h3>Visão ao Vivo (Prévia Seca — Sem Animação e Sem Áudio)</h3>
             <div class="preview-personalizar-grid">
               <div class="preview-container">
-                <button type="button" id="btn-ocultar-badge-mudo" class="preview-badge-mudo" onclick="ocultarBadgeMudo()">Prévia sem som · Ocultar</button>
+                <button type="button" id="btn-ocultar-badge-mudo" class="preview-badge-mudo" onclick="ocultarBadgeMudo()">Prévia seca · Ocultar</button>
                 <iframe id="preview-iframe" class="preview-iframe" src="about:blank"></iframe>
                 <div id="preview-pausada-overlay" class="preview-pausada-overlay">
                   <div class="preview-pausada-titulo">Prévia pausada — Overlay aberto em outra janela</div>
@@ -941,7 +941,7 @@
               </div>
             </div>
             <p class="dica">
-              A prévia usa <code>preview=1&amp;muted=1</code> e é pausada automaticamente assim que o overlay externo é aberto.
+              A prévia usa <code>preview=1&amp;muted=1&amp;noanim=1</code> para ficar seca no painel e é pausada automaticamente assim que o overlay externo é aberto.
             </p>
           </div>
 
@@ -1469,7 +1469,6 @@
       }
     }
 
-    /* --- URL DO OVERLAY + PRÉVIA MUDA (PT-BR) + PAUSA AO ABRIR OVERLAY --- */
     const paramsUrl = new URLSearchParams(window.location.search);
     const salaId = paramsUrl.get('sala') || 'seila-admin';
     const isFile = window.location.protocol === 'file:';
@@ -1481,9 +1480,9 @@
       ? `http://localhost:8080/overlay?sala=${encodeURIComponent(salaId)}`
       : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}`;
 
-    const urlPreviewMuda = isFile
-      ? `../overlays/overlay-teste.html?sala=${encodeURIComponent(salaId)}&preview=1&muted=1`
-      : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}&preview=1&muted=1`;
+    const urlPreviewSeca = isFile
+      ? `../overlays/overlay-teste.html?sala=${encodeURIComponent(salaId)}&preview=1&muted=1&noanim=1`
+      : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}&preview=1&muted=1&noanim=1`;
 
     const urlOverlayInput = document.getElementById('url-overlay');
     if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
@@ -1515,7 +1514,7 @@
       } else {
         if (aviso) aviso.style.display = 'none';
         if (badge) badge.style.display = badgeMudoOculto ? 'none' : '';
-        if (previewIframe && previewIframe.src === 'about:blank') previewIframe.src = urlPreviewMuda;
+        if (previewIframe && previewIframe.src === 'about:blank') previewIframe.src = urlPreviewSeca;
       }
     }
 
@@ -1540,7 +1539,7 @@
       if (jaEstavaAberto) setarEstadoPreview(true);
       else {
         setarEstadoPreview(false);
-        previewIframe.src = urlPreviewMuda;
+        previewIframe.src = urlPreviewSeca;
       }
     }
 
@@ -1587,6 +1586,14 @@
         try {
           const dados = JSON.parse(evento.data);
           if (dados.tipo === 'pong') return;
+          if (dados.tipo === 'save_status') {
+            registrarLog(
+              dados.ok && dados.salvoEm
+                ? `Save sincronizado (${new Date(dados.salvoEm).toLocaleTimeString('pt-BR')})`
+                : (dados.erro ? `Falha no save: ${dados.erro}` : 'Aguardando primeiro save.')
+            );
+            return;
+          }
           if (dados.tipo === 'lista_presentes') { todosPresentes = Object.values(dados.presentes || {}); atualizarContadoresAbas(); renderizarPresentes(); }
           if (dados.tipo === 'estilo_timer') aplicarEstiloNosControles(dados.estilo);
           if (dados.tipo === 'regras_tempo') aplicarRegrasNosControles(dados.regras);
