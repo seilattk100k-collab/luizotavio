@@ -389,14 +389,56 @@ function obterAvatarUsuario(data) {
   );
 }
 
-function buscarGiftLocal(nomeOuId) {
-  const lista = Object.values(giftsCache);
-  const porId = lista.find((g) => g.id && Number(g.id) === Number(nomeOuId.id));
-  if (porId) return porId;
+function normalizarTextoGift(valor) {
+  return String(valor || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
 
-  const nomeLower = String(nomeOuId.nome || '').toLowerCase().trim();
-  const porNome = lista.find((g) => String(g.nome).toLowerCase().trim() === nomeLower);
-  if (porNome) return porNome;
+function extrairDiamantesEvento(data) {
+  const candidatos = [
+    data?.diamondCount,
+    data?.diamond_count,
+    data?.gift?.diamondCount,
+    data?.gift?.diamond_count,
+    data?.extendedGiftInfo?.diamondCount,
+    data?.extendedGiftInfo?.diamond_count,
+    data?.coins
+  ];
+
+  for (const val of candidatos) {
+    const num = Number(val);
+    if (Number.isFinite(num) && num > 0) return num;
+  }
+  return 1;
+}
+
+function buscarGiftLocal(nomeOuId) {
+  if (!giftsCache || typeof giftsCache !== 'object') return null;
+
+  const idStr = String(nomeOuId?.id ?? '').trim();
+  if (idStr && giftsCache[idStr] && typeof giftsCache[idStr] === 'object') {
+    return giftsCache[idStr];
+  }
+
+  const lista = Array.isArray(giftsCache) ? giftsCache : Object.values(giftsCache);
+  const idNum = Number(nomeOuId?.id);
+
+  if (Number.isFinite(idNum) && idNum > 0) {
+    const porId = lista.find(
+      (g) => g && (Number(g.id) === idNum || Number(g.giftId) === idNum || Number(g.gift_id) === idNum)
+    );
+    if (porId) return porId;
+  }
+
+  const nomeNorm = normalizarTextoGift(nomeOuId?.nome);
+  if (nomeNorm) {
+    const porNome = lista.find((g) => g && normalizarTextoGift(g.nome) === nomeNorm);
+    if (porNome) return porNome;
+  }
 
   return null;
 }
@@ -438,7 +480,6 @@ function aplicarComandoCronometro(sala, dados) {
 function processarEventoGift(sala, data) {
   limparCacheCombos(sala);
 
-  // 1. Bloqueia pacote idêntico (mesmo msgId)
   const msgId = data.msgId || data.common?.msgId || '';
   if (msgId) {
     const chaveMsg = String(msgId);
@@ -448,16 +489,26 @@ function processarEventoGift(sala, data) {
 
   const usuario = obterNomeUsuario(data, 'Alguém');
   const avatar = obterAvatarUsuario(data);
-  const nomePresente = data.giftName || data.gift?.name || 'Presente';
-  const giftId = data.giftId || data.gift?.id || nomePresente;
-  const repeatCount = Math.max(1, Number(data.repeatCount) || 1);
-  const diamantesUnidade = Math.max(1, Number(data.diamondCount || data.gift?.diamondCount) || 1);
-  const groupId = data.groupId || data.common?.groupId || '';
-  const ehRepeatEnd = Boolean(data.repeatEnd) || data.repeatEnd === 1;
+  const nomePresente =
+    data.giftName ||
+    data.gift?.name ||
+    data.extendedGiftInfo?.name ||
+    `Presente #${data.giftId || data.gift?.id || 'desconhecido'}`;
+  const giftId =
+    data.giftId ||
+    data.gift?.id ||
+    data.gift?.gift_id ||
+    data.extendedGiftInfo?.id ||
+    nomePresente;
 
-  // 2. Trava universal de combo e duplicata (funciona mesmo sem giftType === 1)
+  const repeatCount = Math.max(1, Number(data.repeatCount ?? data.repeat_count) || 1);
+  const diamantesUnidade = extrairDiamantesEvento(data);
+  const groupId = data.groupId || data.common?.groupId || '';
+  const ehRepeatEnd = Boolean(data.repeatEnd ?? data.repeat_end) || data.repeatEnd === 1;
+
   let quantidade = repeatCount;
-  const temControleCombo = Boolean(groupId) || repeatCount > 1 || data.repeatEnd !== undefined;
+  const temControleCombo =
+    Boolean(groupId) || repeatCount > 1 || data.repeatEnd !== undefined || data.repeat_end !== undefined;
   const chaveComboLog = temControleCombo
     ? `${usuario}:${giftId}:${groupId || 'sem-grupo'}`
     : '';
@@ -479,17 +530,20 @@ function processarEventoGift(sala, data) {
       ts: agora
     });
 
-    // Ignora pacotes que apenas repetem o mesmo total (ex: 30x -> 30x, ou 1x -> 1x no repeatEnd)
     if (quantidade <= 0) return;
   }
 
-  // 3. Busca no gifts.json; se NÃO achar, manda ícone vazio para o overlay usar a foto de perfil
   const local = buscarGiftLocal({ id: giftId, nome: nomePresente });
   const nomeExibicao = local?.nome || nomePresente;
-  const icone = local ? (local.icone || '') : '';
+
+  // Se existir ícone na base local, usa ele; se não existir, cai na foto de perfil do usuário
+  const icone = (local && local.icone) ? local.icone : avatar;
 
   const multMoeda = Math.max(0, Number(sala.regrasTempo.segundosPorMoeda) || 0);
-  const baseMoedas = local ? Number(local.moedas ?? local.segundos ?? diamantesUnidade) : diamantesUnidade;
+  const baseMoedasLocal = local ? Number(local.moedas ?? local.segundos) : NaN;
+  const baseMoedas = Number.isFinite(baseMoedasLocal) && baseMoedasLocal > 0
+    ? baseMoedasLocal
+    : diamantesUnidade;
 
   const diamantesTotal = diamantesUnidade * quantidade;
   const estaTravado = sala.cronometro.travado && !sala.cronometro.modoInfinito;
@@ -508,7 +562,6 @@ function processarEventoGift(sala, data) {
   sala.statsLive.presentes += quantidade;
   sala.statsLive.diamantes += diamantesTotal;
 
-  // 4. Atualiza uma única linha no registro de recentes durante o combo
   if (chaveComboLog) {
     const segsTotalCombo = Number((baseMoedas * multMoeda * repeatCount).toFixed(2));
     registrarRecenteCombo(
@@ -526,16 +579,14 @@ function processarEventoGift(sala, data) {
 
   enviarStats(sala);
 
-  // 5. Log limpo no terminal: só imprime no final do combo (ou em presente único)
   if (!temControleCombo || ehRepeatEnd) {
     const qtdFinal = temControleCombo ? repeatCount : quantidade;
     const segsFinal = Number((baseMoedas * multMoeda * qtdFinal).toFixed(2));
     console.log(
-      `[GIFT][${sala.id}] ${usuario} -> ${qtdFinal}x ${nomeExibicao}${local ? '' : ' [FOTO PERFIL]'} (+${segsFinal}s)`
+      `[GIFT][${sala.id}] ${usuario} -> ${qtdFinal}x ${nomeExibicao} (${baseMoedas} moedas)${local ? '' : ' [FALLBACK AVATAR]'} (+${segsFinal}s)`
     );
   }
 
-  // 6. Dispara para o overlay em tempo real
   enviarParaSala(sala, {
     tipo: 'presente',
     usuario,
@@ -545,6 +596,7 @@ function processarEventoGift(sala, data) {
     quantidade,
     moedas: diamantesTotal,
     segundos: segundosAdicionados,
+    semIconeBase: !local || !local.icone,
     prioridadeReal: true,
     cronometroTravado: estaTravado
   });
@@ -781,7 +833,6 @@ const server = http.createServer(async (req, res) => {
     return servirArquivoHtml(res, caminhoOverlay);
   }
 
-  // ROTA DE ATALHOS GLOBAIS (funciona jogando Minecraft via AutoHotkey / macro)
   if (req.method === 'GET' && rota === '/api/atalho') {
     const salaId = url.searchParams.get('sala') || 'seila-admin';
     const acao = String(url.searchParams.get('acao') || '').toLowerCase().trim();
@@ -969,6 +1020,7 @@ wss.on('connection', (ws, req) => {
   } catch {}
   const sala = obterSala(salaId);
 
+  ws.isOverlay = false;
   sala.clientes.add(ws);
   console.log(`[WS][${sala.id}] Nova janela conectada (${sala.clientes.size} aberta(s)).`);
 
@@ -986,6 +1038,11 @@ wss.on('connection', (ws, req) => {
   ws.send(JSON.stringify({ tipo: 'regras_tempo', regras: sala.regrasTempo }));
   ws.send(JSON.stringify({ tipo: 'estado_cronometro', cronometro: sala.cronometro }));
 
+  const temOverlayAtivoInicial = Array.from(sala.clientes).some(
+    (c) => c.readyState === WebSocket.OPEN && c.isOverlay
+  );
+  ws.send(JSON.stringify({ tipo: 'estado_overlay_ativo', ativo: temOverlayAtivoInicial }));
+
   ws.on('message', (mensagem) => {
     const texto = mensagem.toString();
 
@@ -998,6 +1055,15 @@ wss.on('connection', (ws, req) => {
             ws.send(JSON.stringify({ tipo: 'pong' }));
           } catch (e) {}
         }
+        return;
+      }
+
+      if (dados.tipo === 'overlay_ativo') {
+        ws.isOverlay = Boolean(dados.ativo);
+        const temOverlayAtivo = Array.from(sala.clientes).some(
+          (c) => c.readyState === WebSocket.OPEN && c.isOverlay
+        );
+        enviarParaSala(sala, { tipo: 'estado_overlay_ativo', ativo: temOverlayAtivo });
         return;
       }
 
@@ -1149,8 +1215,15 @@ wss.on('connection', (ws, req) => {
   });
 
   ws.on('close', () => {
+    const eraOverlay = Boolean(ws.isOverlay);
     sala.clientes.delete(ws);
     console.log(`[WS][${sala.id}] Uma janela foi fechada (${sala.clientes.size} restante(s)).`);
+    if (eraOverlay) {
+      const aindaTemOverlay = Array.from(sala.clientes).some(
+        (c) => c.readyState === WebSocket.OPEN && c.isOverlay
+      );
+      enviarParaSala(sala, { tipo: 'estado_overlay_ativo', ativo: aindaTemOverlay });
+    }
   });
 });
 
