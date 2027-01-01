@@ -829,7 +829,9 @@ function processarEventoGift(sala, data) {
   sala.statsLive.diamantes += diamantesTotal;
   registrarTopPresente(sala, usuario, avatar, diamantesTotal, quantidade);
 
-  if (repeatCount >= 2) {
+  const comboTotal = temControleCombo ? repeatCount : quantidade;
+
+  if (comboTotal >= 2) {
     const chaveCombo = chaveComboLog || `${usuario}:${giftId}:combo`;
     registrarTopCombo(
       sala,
@@ -838,8 +840,8 @@ function processarEventoGift(sala, data) {
       avatar,
       nomeExibicao,
       iconeLocal || '',
-      repeatCount,
-      baseMoedas * repeatCount,
+      comboTotal,
+      baseMoedas * comboTotal,
       ehRepeatEnd
     );
   }
@@ -878,6 +880,7 @@ function processarEventoGift(sala, data) {
     icone,
     presente: nomeExibicao,
     quantidade,
+    combo: comboTotal,
     moedas: diamantesTotal,
     segundos: segundosAdicionados,
     semIconeBase: !iconeLocal,
@@ -1620,6 +1623,7 @@ wss.on('connection', (ws, req) => {
         }
         const iconeNormalizado = normalizarIconeLocal(dados.icone);
         dados.icone = iconeNormalizado || String(dados.avatar || '');
+        dados.combo = qtd;
         dados.semIconeBase = !iconeNormalizado;
         enviarStats(sala);
         enviarTops(sala);
