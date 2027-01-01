@@ -53,6 +53,7 @@
     /* Card compacto com borda e fundo gradiente translúcido */
     .item {
       position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-columns: 26px calc(var(--top-avatar) + 2px) minmax(0, 1fr) auto;
       align-items: center;
@@ -66,6 +67,11 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
+    .item > * {
+      position: relative;
+      z-index: 2;
+    }
+
     .item.top1 {
       grid-template-columns: 26px calc(var(--top-avatar-top1) + 2px) minmax(0, 1fr) auto;
       height: var(--top-altura-top1);
@@ -74,6 +80,7 @@
       border-color: var(--top-cor-top1);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
       z-index: 3;
+      overflow: visible;
     }
 
     .item.top2 {
@@ -84,6 +91,85 @@
     .item.top3 {
       background: linear-gradient(90deg, rgba(194, 101, 45, 0.38) 0%, rgba(24, 16, 12, 0.82) 100%);
       border-color: rgba(251, 146, 60, 0.72);
+    }
+
+    /* Camada de fundo do presente (atrás do avatar, nome e moedas) */
+    .sl-gift-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0 !important;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: blur(2px) saturate(1.35);
+      transform: scale(1.08);
+      transition: opacity 0.25s ease;
+    }
+
+    .sl-gift-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(9, 10, 16, 0.82) 0%,
+        rgba(9, 10, 16, 0.42) 55%,
+        rgba(9, 10, 16, 0.82) 100%
+      );
+    }
+
+    .item.sl-gift-fx-ativo {
+      border-color: var(--gift-cor, var(--top-cor-neon)) !important;
+      box-shadow:
+        0 0 0 1.5px var(--gift-cor, var(--top-cor-neon)),
+        0 0 20px color-mix(in srgb, var(--gift-cor, var(--top-cor-neon)) 65%, transparent) !important;
+    }
+
+    .item.sl-gift-fx-ativo .sl-gift-bg {
+      opacity: 0.48;
+    }
+
+    .item.sl-salto-tiktok { animation: slSaltoSuave 0.85s cubic-bezier(0.22, 1.35, 0.36, 1); }
+    .item.sl-salto-popular { animation: slSaltoPopular 1.05s cubic-bezier(0.22, 1.45, 0.36, 1); }
+    .item.sl-salto-epico { animation: slSaltoEpico 1.45s cubic-bezier(0.18, 1.5, 0.32, 1); }
+    .item.sl-fx-coracao { animation: slPulsoCoracao 1.15s ease-in-out 2; }
+    .item.sl-fx-rosa .sl-gift-bg { animation: slBuqueRosa 2.4s ease-out forwards; }
+    .item.sl-fx-galaxia .sl-gift-bg {
+      filter: blur(0.6px) contrast(1.2) saturate(1.65);
+      animation: slGiroGalaxia 3.1s ease-out forwards;
+    }
+
+    @keyframes slSaltoSuave {
+      0%   { transform: translateY(6px) scale(0.99); }
+      45%  { transform: translateY(-6px) scale(1.025); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes slSaltoPopular {
+      0%   { transform: translateY(9px) scale(0.97); }
+      40%  { transform: translateY(-12px) scale(1.05); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes slSaltoEpico {
+      0%   { transform: translateY(14px) scale(0.95); }
+      35%  { transform: translateY(-18px) scale(1.08); }
+      70%  { transform: translateY(-4px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes slBuqueRosa {
+      0%   { opacity: 0.72; transform: scale(0.86) translateY(6px); }
+      50%  { opacity: 0.55; transform: scale(1.16) translateY(-4px); }
+      100% { opacity: 0.25; transform: scale(1.04) translateY(0); }
+    }
+    @keyframes slPulsoCoracao {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.05); }
+    }
+    @keyframes slGiroGalaxia {
+      0%   { opacity: 0.88; transform: rotate(0deg) scale(1.25); }
+      100% { opacity: 0.32; transform: rotate(22deg) scale(1.05); }
     }
 
     .item.pulso-item {
@@ -177,7 +263,6 @@
       height: var(--top-avatar-top1);
     }
 
-    /* Aura dourada SOMENTE ao redor da foto de perfil do Top 1 (ativa por 6s) */
     .avatar-wrap.aura-ativa::before {
       content: '';
       position: absolute;
@@ -237,7 +322,6 @@
       display: block;
     }
 
-    /* Coroa animada em cima da foto do Top 1 */
     .coroa-topo {
       position: absolute;
       top: -15px;
@@ -256,7 +340,6 @@
       50%      { transform: translateX(-50%) translateY(-3px) rotate(5deg); }
     }
 
-    /* Selo numérico "1" no canto da foto do Top 1 */
     .badge-top1 {
       position: absolute;
       bottom: -3px;
@@ -303,7 +386,6 @@
       perspective: 220px;
     }
 
-    /* Moeda dourada estilo TikTok com brilho e giro 3D ao receber presente */
     .moeda-icone {
       display: inline-flex;
       align-items: center;
@@ -333,13 +415,8 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
-    .item.top1 .valor-num {
-      color: var(--top-cor-valor);
-    }
-
-    .item.pulso-item .valor-num {
-      animation: popNumero 0.35s ease;
-    }
+    .item.top1 .valor-num { color: var(--top-cor-valor); }
+    .item.pulso-item .valor-num { animation: popNumero 0.35s ease; }
 
     @keyframes popNumero {
       0%   { transform: scale(1); }
@@ -382,7 +459,8 @@
     body.no-anim .coroa-topo,
     body.no-anim .moeda-icone,
     body.no-anim .valor-num,
-    body.no-anim .delta-pop {
+    body.no-anim .delta-pop,
+    body.no-anim .sl-gift-bg {
       animation: none !important;
       transition: none !important;
     }
@@ -408,8 +486,10 @@
     const eventosVistos = new Map();
     const posicoesAnteriores = new Map();
     const neonSubidaAte = new Map();
+    const fxPendentePorUsuario = new Map();
 
     let limiteQuantidade = 10;
+    let animacaoPresenteAtiva = true;
     let usandoDemo = false;
     let ultimoAtualizadoKey = '';
     let ultimoDelta = 0;
@@ -417,6 +497,79 @@
     let top1AtualKey = '';
     let auraTop1Ate = 0;
     let timerFimAura = null;
+
+    const CATALOGO_PRESENTES = {
+      'rose':            { cor: '#fb7185', classe: 'sl-fx-rosa',    tier: 'popular' },
+      'rosa':            { cor: '#fb7185', classe: 'sl-fx-rosa',    tier: 'popular' },
+      'heart me':        { cor: '#f43f5e', classe: 'sl-fx-coracao', tier: 'popular' },
+      'hand heart':      { cor: '#fb7185', classe: 'sl-fx-coracao', tier: 'popular' },
+      'galaxy':          { cor: '#a855f7', classe: 'sl-fx-galaxia', tier: 'epico' },
+      'galaxia':         { cor: '#a855f7', classe: 'sl-fx-galaxia', tier: 'epico' },
+      'gg':              { cor: '#38bdf8', classe: 'sl-salto-popular', tier: 'popular' },
+      'doughnut':        { cor: '#f472b6', classe: 'sl-salto-popular', tier: 'popular' },
+      'perfume':         { cor: '#c084fc', classe: 'sl-salto-epico', tier: 'epico' },
+      'lion':            { cor: '#f59e0b', classe: 'sl-salto-epico', tier: 'epico' },
+      'tiktok universe': { cor: '#22d3ee', classe: 'sl-fx-galaxia', tier: 'epico' }
+    };
+
+    function corPorHash(texto) {
+      let h = 0;
+      const s = String(texto || 'tiktok');
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return `hsl(${h % 360} 85% 60%)`;
+    }
+
+    function resolverPerfilPresente(nome, moedas = 0, categoria = '') {
+      const chave = String(nome || '').trim().toLowerCase();
+      if (CATALOGO_PRESENTES[chave]) return CATALOGO_PRESENTES[chave];
+      const cat = String(categoria || '').toLowerCase();
+      if (cat === 'epico' || Number(moedas) >= 500) {
+        return { cor: '#c084fc', classe: 'sl-salto-epico', tier: 'epico' };
+      }
+      if (cat === 'popular' || Number(moedas) >= 20) {
+        return { cor: '#38bdf8', classe: 'sl-salto-popular', tier: 'popular' };
+      }
+      return { cor: corPorHash(chave), classe: 'sl-salto-tiktok', tier: 'tiktok' };
+    }
+
+    function aplicarFxNoCard(card, payload) {
+      if (!card || !payload || noAnim || !animacaoPresenteAtiva) return;
+      const perfil = resolverPerfilPresente(payload.presente, payload.moedas, payload.categoria);
+      let bg = card.querySelector('.sl-gift-bg');
+      if (!bg) {
+        bg = document.createElement('div');
+        bg.className = 'sl-gift-bg';
+        card.prepend(bg);
+      }
+
+      const iconeSeguro = urlAvatarSegura(payload.icone);
+      if (iconeSeguro) {
+        bg.style.backgroundImage = `url("${iconeSeguro.replace(/"/g, '')}")`;
+      }
+
+      card.style.setProperty('--gift-cor', perfil.cor);
+      card.classList.remove('sl-fx-rosa', 'sl-fx-coracao', 'sl-fx-galaxia', 'sl-salto-popular', 'sl-salto-epico', 'sl-salto-tiktok');
+      void card.offsetWidth;
+      card.classList.add('sl-gift-fx-ativo', perfil.classe);
+
+      clearTimeout(card._slFxTimer);
+      card._slFxTimer = setTimeout(() => {
+        card.classList.remove('sl-gift-fx-ativo', 'sl-fx-rosa', 'sl-fx-coracao', 'sl-fx-galaxia', 'sl-salto-popular', 'sl-salto-epico', 'sl-salto-tiktok');
+      }, perfil.tier === 'epico' ? 3200 : 2200);
+    }
+
+    function dispararPresenteNoTop(payload) {
+      if (!payload || !payload.usuario) return;
+      const chave = chaveUsuario(payload.usuario);
+      fxPendentePorUsuario.set(chave, {
+        presente: payload.presente || '',
+        icone: payload.icone || '',
+        moedas: payload.moedas || 0,
+        categoria: payload.categoria || ''
+      });
+      const card = listaEl.querySelector(`.item[data-chave="${CSS.escape(chave)}"]`);
+      if (card) aplicarFxNoCard(card, payload);
+    }
 
     function aplicarConfigVisual(cfg) {
       if (!cfg || typeof cfg !== 'object') return;
@@ -430,6 +583,9 @@
       const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY) || 0));
 
       limiteQuantidade = qtd;
+      if (typeof cfg.animacaoPresenteAtiva === 'boolean') {
+        animacaoPresenteAtiva = cfg.animacaoPresenteAtiva;
+      }
       root.setProperty('--top-largura', `${largura}px`);
       root.setProperty('--top-altura', `${altura}px`);
       root.setProperty('--top-altura-top1', `${altura + 6}px`);
@@ -459,6 +615,7 @@
         const segundo = lista[1];
         const salto = Math.max(150, (primeiro.total - segundo.total) + 200);
         registrarMoedas(segundo.usuario, salto, segundo.avatar || '');
+        dispararPresenteNoTop({ usuario: segundo.usuario, presente: 'Galaxy', moedas: salto, categoria: 'epico' });
       } else if (lista.length === 1) {
         registrarMoedas(lista[0].usuario, 200, lista[0].avatar || '');
       }
@@ -473,6 +630,7 @@
             const alvo = atual[2];
             const salto = Math.max(90, (alvo.total - subindo.total) + 50);
             registrarMoedas(subindo.usuario, salto, subindo.avatar || '');
+            dispararPresenteNoTop({ usuario: subindo.usuario, presente: 'Rose', moedas: salto, categoria: 'popular' });
           }
         }, 700);
       }
@@ -485,6 +643,8 @@
         aplicarConfigVisual(d.config.coins ? d.config.coins : d.config);
       } else if (d.tipo === 'testar_tops') {
         executarAnimacaoTeste();
+      } else if (d.tipo === 'presente_top') {
+        dispararPresenteNoTop(d);
       }
     });
 
@@ -548,7 +708,6 @@
       return svg;
     }
 
-    /* Moeda dourada estilo TikTok: círculo em relevo + aro interno + nota musical */
     function criarIconeMoedaTikTok() {
       const span = document.createElement('span');
       span.className = 'moeda-icone';
@@ -595,10 +754,7 @@
       inner.setAttribute('stroke-width', '1');
 
       const note = document.createElementNS(svgNS, 'path');
-      note.setAttribute(
-        'd',
-        'M13.3 6.8v6.2a2.4 2.4 0 1 1-1.7-2.3v1.6a.95.95 0 1 0 .2.6V6.8h1.5c.1 1 .8 1.8 1.9 2v1.5c-.8-.1-1.4-.4-1.9-.9z'
-      );
+      note.setAttribute('d', 'M13.3 6.8v6.2a2.4 2.4 0 1 1-1.7-2.3v1.6a.95.95 0 1 0 .2.6V6.8h1.5c.1 1 .8 1.8 1.9 2v1.5c-.8-.1-1.4-.4-1.9-.9z');
       note.setAttribute('fill', '#78350F');
 
       const brilho = document.createElementNS(svgNS, 'path');
@@ -647,13 +803,8 @@
       });
 
       posicoesAnteriores.clear();
-      for (const [k, r] of novasPosicoes.entries()) {
-        posicoesAnteriores.set(k, r);
-      }
-
-      for (const [k, fim] of neonSubidaAte.entries()) {
-        if (fim <= agora) neonSubidaAte.delete(k);
-      }
+      for (const [k, r] of novasPosicoes.entries()) posicoesAnteriores.set(k, r);
+      for (const [k, fim] of neonSubidaAte.entries()) { if (fim <= agora) neonSubidaAte.delete(k); }
 
       const novoTop1Key = top[0].chave;
       if (novoTop1Key && novoTop1Key !== top1AtualKey) {
@@ -668,6 +819,7 @@
         const rank = idx + 1;
         const item = document.createElement('div');
         item.className = 'item';
+        item.dataset.chave = u.chave;
         if (rank <= 3) item.classList.add(`top${rank}`);
 
         const subiu = !noAnim && u.chave === ultimoAtualizadoKey && ultimoDelta > 0;
@@ -705,9 +857,7 @@
           const img = document.createElement('img');
           img.src = urlSegura;
           img.alt = '';
-          img.onerror = () => {
-            avatar.textContent = inicial;
-          };
+          img.onerror = () => { avatar.textContent = inicial; };
           avatar.appendChild(img);
         } else {
           avatar.textContent = inicial;
@@ -743,6 +893,13 @@
         }
 
         item.append(pos, avatarWrap, nome, valorWrap);
+
+        const fxPend = fxPendentePorUsuario.get(u.chave);
+        if (fxPend) {
+          fxPendentePorUsuario.delete(u.chave);
+          aplicarFxNoCard(item, fxPend);
+        }
+
         frag.appendChild(item);
       });
 
@@ -762,9 +919,7 @@
 
     function aplicarListaSincronizada(lista) {
       const anteriores = new Map();
-      for (const [k, v] of rankingCoins.entries()) {
-        anteriores.set(k, v.total);
-      }
+      for (const [k, v] of rankingCoins.entries()) anteriores.set(k, v.total);
 
       limparDemoSeAtivo();
       rankingCoins.clear();
@@ -822,16 +977,8 @@
     function carregarDemoPreview() {
       usandoDemo = true;
       const demo = [
-        ['Rafael', 2850],
-        ['Camila', 1940],
-        ['Bruno', 1320],
-        ['Juliana', 980],
-        ['Diego', 750],
-        ['Fernanda', 540],
-        ['Mateus', 380],
-        ['Larissa', 250],
-        ['Tiago', 140],
-        ['Beatriz', 75]
+        ['Rafael', 2850], ['Camila', 1940], ['Bruno', 1320], ['Juliana', 980], ['Diego', 750],
+        ['Fernanda', 540], ['Mateus', 380], ['Larissa', 250], ['Tiago', 140], ['Beatriz', 75]
       ];
       demo.forEach(([usuario, total]) => {
         rankingCoins.set(chaveUsuario(usuario), { usuario, total, avatar: '' });
@@ -852,18 +999,14 @@
       if (timerReconexao) clearTimeout(timerReconexao);
       if (timerPing) clearInterval(timerPing);
 
-      try {
-        ws = new WebSocket(urlWs);
-      } catch (_) {
+      try { ws = new WebSocket(urlWs); } catch (_) {
         timerReconexao = setTimeout(conectarWebSocket, 3000);
         return;
       }
 
       ws.onopen = () => {
         timerPing = setInterval(() => {
-          if (ws && ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ tipo: 'ping' }));
-          }
+          if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' }));
         }, 25000);
       };
 
@@ -872,9 +1015,7 @@
         timerReconexao = setTimeout(conectarWebSocket, 3000);
       };
 
-      ws.onerror = () => {
-        try { ws.close(); } catch (_) {}
-      };
+      ws.onerror = () => { try { ws.close(); } catch (_) {} };
 
       ws.onmessage = (ev) => {
         try {
@@ -885,42 +1026,35 @@
             aplicarConfigVisual(d.config.coins ? d.config.coins : d.config);
             return;
           }
-
-          if (d.tipo === 'testar_tops') {
-            executarAnimacaoTeste();
-            return;
-          }
-
+          if (d.tipo === 'testar_tops') { executarAnimacaoTeste(); return; }
           if (d.tipo === 'estado_tops' && d.tops && Array.isArray(d.tops.presentes)) {
             aplicarListaSincronizada(d.tops.presentes);
             return;
           }
-
           if ((d.tipo === 'ranking_coins' || d.tipo === 'top_coins') && Array.isArray(d.lista || d.coins)) {
             aplicarListaSincronizada(d.lista || d.coins);
             return;
           }
-
           if (d.tipo === 'atualizar_tops' && Array.isArray(d.coins || d.topCoins)) {
             aplicarListaSincronizada(d.coins || d.topCoins);
             return;
           }
-
           if (d.tipo === 'presente' && !d._fake) {
             const idEv = d.id || d.msgId || d.eventId;
             if (idEv && ehDuplicado(`c-id:${idEv}`)) return;
             const coins = Number(d.moedas ?? d.coins ?? d.diamondCount ?? d.valor ?? 0);
             if (coins > 0) {
               registrarMoedas(d.usuario || d.nickname || d.uniqueId, coins, d.avatar || '');
+              dispararPresenteNoTop({ ...d, moedas: coins });
             }
             return;
           }
-
-          if (d.tipo === 'reset_tops' || d.tipo === 'limpar_tops' || d.tipo === 'resetar_tops') {
+          if (d.tipo === 'reset_tops' || d.tipo === 'reset_top_coins' || d.tipo === 'limpar_tops' || d.tipo === 'resetar_tops') {
             usandoDemo = false;
             rankingCoins.clear();
             posicoesAnteriores.clear();
             neonSubidaAte.clear();
+            fxPendentePorUsuario.clear();
             top1AtualKey = '';
             auraTop1Ate = 0;
             renderizar();

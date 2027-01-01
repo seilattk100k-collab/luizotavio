@@ -280,32 +280,10 @@
       align-items: start;
     }
 
-    .tops-editor-card {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .tops-editor-topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .tops-alvo-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tops-presets-bar {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .tops-editor-card { display: flex; flex-direction: column; gap: 14px; }
+    .tops-editor-topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .tops-alvo-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tops-presets-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     .tops-editor-grid {
       display: grid;
@@ -313,9 +291,21 @@
       gap: 12px 16px;
     }
 
-    .tops-cores-grid {
+    .tops-efeitos-card {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: minmax(220px, 1fr) auto auto;
+      gap: 12px 16px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tops-cores-grid,
+    .tops-quadradinhos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
       gap: 10px;
       padding-top: 8px;
       border-top: 1px solid var(--border-subtle);
@@ -331,29 +321,9 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    .top-widget-card {
-      margin-bottom: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .top-widget-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .top-widget-header h3 {
-      margin-bottom: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-    }
-
+    .top-widget-card { margin-bottom: 0; display: flex; flex-direction: column; gap: 12px; }
+    .top-widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .top-widget-header h3 { margin-bottom: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; }
     .top-widget-titulo-likes { color: #f9a8d4; }
     .top-widget-titulo-coins { color: #fde047; }
 
@@ -395,20 +365,10 @@
       pointer-events: none;
     }
 
-    .top-link-bloco {
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-    }
+    .top-link-bloco { padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+    .top-link-bloco .dica { margin-top: 0; margin-bottom: 6px; font-size: 12px; }
 
-    .top-link-bloco .dica {
-      margin-top: 0;
-      margin-bottom: 6px;
-      font-size: 12px;
-    }
-
-    @media (max-width: 1040px) {
-      .tops-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1040px) { .tops-grid { grid-template-columns: 1fr; } }
 
     #pagina-painel { max-width: 100%; }
 
@@ -439,11 +399,7 @@
       align-items: start;
     }
 
-    .cronometro-coluna-esquerda {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .cronometro-coluna-esquerda { display: flex; flex-direction: column; min-width: 0; }
 
     .simulador-card-lateral {
       position: sticky;
@@ -495,25 +451,10 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
       transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, border-radius 0.2s ease, background 0.25s ease;
     }
-    .card:hover {
-      border-color: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
-    }
+    .card:hover { border-color: rgba(255, 255, 255, 0.22); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38); }
+    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--text-main); letter-spacing: 0.1px; }
 
-    .card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text-main);
-      letter-spacing: 0.1px;
-    }
-
-    .linha {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .linha { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     input[type="text"],
     input[type="number"],
@@ -545,120 +486,35 @@
       padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
     }
-    .regra-item label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
+    .regra-item label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
     .regra-item input[type="number"] { width: 100%; }
 
-    .atalhos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .atalhos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
     .atalho-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: var(--bg-input); border: 1px solid var(--border-subtle);
     }
     .atalho-nome { font-size: 13px; font-weight: 700; color: var(--text-main); }
     .atalho-acoes { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .atalho-btn {
-      padding: 6px 10px;
-      min-width: 78px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 6px 10px; min-width: 78px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.06); color: var(--text-main); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .atalho-btn.gravando {
-      border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.22);
-      color: #fde68a;
-      animation: statusPulse 1s ease-in-out infinite;
-    }
-    .atalho-limpar {
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .atalho-btn.gravando { border-color: #f59e0b; background: rgba(245, 158, 11, 0.22); color: #fde68a; animation: statusPulse 1s ease-in-out infinite; }
+    .atalho-limpar { padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .controle-som-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-    }
+    .controle-som-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
 
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #fff;
-      box-shadow: 0 0 12px var(--accent);
-      cursor: pointer;
-    }
+    input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 12px var(--accent); cursor: pointer; }
     input[type="range"].slider-volume { flex: 1; min-width: 160px; max-width: 320px; }
 
-    .badge-volume {
-      min-width: 48px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 4px 8px;
-    }
+    .badge-volume { min-width: 48px; text-align: center; font-size: 13px; font-weight: 800; color: var(--text-main); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 4px 8px; }
 
     button.acao {
-      position: relative;
-      overflow: hidden;
-      padding: 10px 16px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      cursor: pointer;
-      color: white;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      position: relative; overflow: hidden; padding: 10px 16px; font-family: inherit; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.2px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; cursor: pointer; color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.22s ease, filter 0.2s ease;
     }
     button.acao:hover { transform: translateY(-2px) scale(1.025); filter: brightness(1.08); }
@@ -666,102 +522,33 @@
     button.acao.vermelho { background: linear-gradient(135deg, #dc2626, #e11d48); }
     button.acao.verde { background: linear-gradient(135deg, #16a34a, #059669); }
     button.acao.amarelo { background: linear-gradient(135deg, #d97706, #ea580c); }
-    button.acao.cinza {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(148, 163, 184, 0.22);
-      color: var(--text-main);
-    }
+    button.acao.cinza { background: rgba(255, 255, 255, 0.08); border-color: rgba(148, 163, 184, 0.22); color: var(--text-main); }
 
     .btn-pulso-clique { animation: btnPulsoClique 0.32s cubic-bezier(0.22, 1.35, 0.36, 1); }
-    @keyframes btnPulsoClique {
-      0%   { transform: scale(0.94); }
-      55%  { transform: scale(1.06); }
-      100% { transform: scale(1); }
-    }
+    @keyframes btnPulsoClique { 0% { transform: scale(0.94); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
 
-    .grade-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(130px, 1fr));
-      gap: 12px;
-      margin-top: 6px;
-    }
+    .grade-stats { display: grid; grid-template-columns: repeat(3, minmax(130px, 1fr)); gap: 12px; margin-top: 6px; }
     @media (max-width: 720px) { .grade-stats { grid-template-columns: 1fr; } }
 
-    .stat-box {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.28));
-      border: 1px solid var(--border-subtle);
-      border-radius: calc(var(--radius-card) - 2px);
-      padding: 15px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .stat-icone {
-      position: relative;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #60a5fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .stat-box { background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.28)); border: 1px solid var(--border-subtle); border-radius: calc(var(--radius-card) - 2px); padding: 15px 12px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .stat-icone { position: relative; width: 46px; height: 46px; border-radius: 14px; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.35); color: #60a5fa; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .stat-icone svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.1; }
     .stat-box.seguidores .stat-icone { background: rgba(34, 197, 94, 0.15); border-color: rgba(74, 222, 128, 0.35); color: #4ade80; }
     .stat-box.likes .stat-icone { background: rgba(254, 44, 85, 0.15); border-color: rgba(254, 44, 85, 0.42); color: #fe2c55; }
 
-    .ponto-live {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #ef4444;
-      border: 2px solid var(--bg-base);
-      animation: statusPulse 1.2s ease-in-out infinite;
-    }
-
+    .ponto-live { position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 50%; background: #ef4444; border: 2px solid var(--bg-base); animation: statusPulse 1.2s ease-in-out infinite; }
     .stat-valor { display: inline-block; font-size: 28px; font-weight: 900; line-height: 1.05; color: #60a5fa; }
     .stat-box.seguidores .stat-valor { color: #4ade80; }
     .stat-box.likes .stat-valor { color: #fb7185; }
     .stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
-    #chat-live, #lista-recentes, #log {
-      background: var(--bg-input);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      padding: 12px;
-      border-radius: 12px;
-      overflow-y: auto;
-      line-height: 1.65;
-    }
+    #chat-live, #lista-recentes, #log { background: var(--bg-input); border: 1px solid rgba(148, 163, 184, 0.12); padding: 12px; border-radius: 12px; overflow-y: auto; line-height: 1.65; }
     #chat-live { font-size: 13px; flex: 1; color: var(--text-main); }
     .chat-linha { padding: 3px 6px; border-radius: 6px; }
     .chat-linha strong { color: var(--accent); margin-right: 6px; }
 
-    #lista-recentes {
-      font-size: 13px;
-      height: 185px;
-      min-height: 185px;
-      max-height: 185px;
-      color: var(--text-main);
-      contain: strict;
-    }
-    .recente-item {
-      padding: 4px 8px;
-      margin-bottom: 3px;
-      border-radius: 8px;
-      border-left: 3px solid transparent;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.03);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    #lista-recentes { font-size: 13px; height: 185px; min-height: 185px; max-height: 185px; color: var(--text-main); contain: strict; }
+    .recente-item { padding: 4px 8px; margin-bottom: 3px; border-radius: 8px; border-left: 3px solid transparent; font-weight: 600; background: rgba(255, 255, 255, 0.03); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .recente-item.tipo-entrou { color: #f8fafc; border-left-color: #e2e8f0; }
     .recente-item.tipo-seguidor { color: #4ade80; border-left-color: #22c55e; background: rgba(34, 197, 94, 0.07); }
     .recente-item.tipo-presente { color: #fbbf24; border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
@@ -769,97 +556,21 @@
 
     #log { font-size: 12px; height: 155px; color: var(--text-muted); }
 
-    .preview-personalizar-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 640px) minmax(260px, 1fr);
-      gap: 18px;
-      align-items: start;
-      margin-top: 8px;
-    }
+    .preview-personalizar-grid { display: grid; grid-template-columns: minmax(0, 640px) minmax(260px, 1fr); gap: 18px; align-items: start; margin-top: 8px; }
     @media (max-width: 1380px) { .preview-personalizar-grid { grid-template-columns: 1fr; } }
 
-    .preview-container {
-      width: 100%;
-      max-width: 640px;
-      height: 360px;
-      background: #06070c;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
-    }
-
-    .preview-badge-mudo {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 5;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(9, 10, 16, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #e2e8f0;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .preview-badge-mudo:hover {
-      background: rgba(30, 41, 59, 0.95);
-      border-color: var(--accent);
-    }
-
-    .preview-pausada-overlay {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      background: rgba(9, 10, 16, 0.92);
-      backdrop-filter: blur(6px);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px;
-      text-align: center;
-    }
+    .preview-container { width: 100%; max-width: 640px; height: 360px; background: #06070c; border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; position: relative; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7); }
+    .preview-badge-mudo { position: absolute; top: 10px; right: 10px; z-index: 5; padding: 5px 12px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 800; background: rgba(9, 10, 16, 0.86); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; cursor: pointer; }
+    .preview-pausada-overlay { display: none; position: absolute; inset: 0; z-index: 4; background: rgba(9, 10, 16, 0.92); backdrop-filter: blur(6px); flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
     .preview-pausada-titulo { font-size: 15px; font-weight: 800; color: #f8fafc; }
     .preview-pausada-desc { font-size: 12px; color: #94a3b8; max-width: 380px; line-height: 1.45; }
+    .preview-iframe { width: 1920px; height: 1080px; border: none; transform: scale(0.3333); transform-origin: top left; pointer-events: none; }
 
-    .preview-iframe {
-      width: 1920px;
-      height: 1080px;
-      border: none;
-      transform: scale(0.3333);
-      transform-origin: top left;
-      pointer-events: none;
-    }
-
-    .personalizar-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
+    .personalizar-box { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 11px; }
     .personalizar-box h4 { font-size: 14px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
 
     .presets-timer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .preset-timer-btn {
-      padding: 7px 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .preset-timer-btn { padding: 7px 6px; border-radius: 8px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05); color: var(--text-main); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
 
     .campo-estilo label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
     .campo-estilo input[type="range"], .campo-estilo select { width: 100%; }
@@ -870,29 +581,15 @@
     .check-estilo { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
     .temas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 8px; }
-    .tema-btn {
-      display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-main);
-      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
+    .tema-btn { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .tema-bolinha { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.35); }
 
     .abas { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-    .aba {
-      padding: 8px 15px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700;
-      cursor: pointer; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid var(--border-subtle);
-    }
+    .aba { padding: 8px 15px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid var(--border-subtle); }
     .aba.ativa { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
 
-    .grade-botoes {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 9px;
-      max-height: 330px; overflow-y: auto; padding: 2px 4px 4px 2px;
-    }
-    button.presente {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 12px;
-      color: var(--text-main); font-family: inherit; text-align: left; display: flex; align-items: center;
-      gap: 10px; padding: 9px 11px; min-height: 56px; cursor: pointer; font-weight: 700; font-size: 13px;
-    }
+    .grade-botoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 9px; max-height: 330px; overflow-y: auto; padding: 2px 4px 4px 2px; }
+    button.presente { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 12px; color: var(--text-main); font-family: inherit; text-align: left; display: flex; align-items: center; gap: 10px; padding: 9px 11px; min-height: 56px; cursor: pointer; font-weight: 700; font-size: 13px; }
     button.presente img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
     .info-presente { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
 
@@ -1002,7 +699,7 @@
               </div>
 
               <div class="personalizar-box">
-                <h4>Personalizar Cronômetro</h4>
+                <h4>Personalizar Cronômetro (Salvo Localmente)</h4>
                 <div class="campo-estilo">
                   <label>Predefinições rápidas</label>
                   <div class="presets-timer-grid">
@@ -1053,12 +750,14 @@
                   Mostrar caixa de fundo
                 </label>
 
-                <button class="acao cinza" type="button" onclick="restaurarEstiloPadrao()">Restaurar padrão</button>
+                <div class="linha">
+                  <button class="acao cinza" type="button" onclick="exportarBackupTimer()">Exportar</button>
+                  <button class="acao cinza" type="button" onclick="importarBackupTimer()">Importar</button>
+                  <button class="acao cinza" type="button" onclick="restaurarEstiloPadrao()">Padrão</button>
+                </div>
+                <input type="file" id="input-import-timer" accept="application/json" style="display:none" onchange="aoSelecionarArquivoTimer(event)" />
               </div>
             </div>
-            <p class="dica">
-              A prévia usa <code>preview=1&amp;muted=1&amp;noanim=1</code> para ficar seca no painel e é pausada automaticamente assim que o overlay externo é aberto.
-            </p>
           </div>
 
           <div class="card">
@@ -1144,7 +843,7 @@
       <div class="card tops-toolbar">
         <div>
           <h3>Overlays de Rankings (Tops Independentes)</h3>
-          <p class="dica" style="margin-top: 0;">Ajuste proporção, opacidade, 8 fontes (incluindo pixeladas), aura, presets e resets separados em tempo real.</p>
+          <p class="dica" style="margin-top: 0;">Fonte aplicada no nome e no ranking, cores dos quadradinhos, efeito de subida e animação de presentes.</p>
         </div>
         <div class="linha">
           <button type="button" class="acao" onclick="testarAmbosTops()">▶ Testar Overlays</button>
@@ -1174,9 +873,31 @@
           </label>
         </div>
 
+        <div class="tops-efeitos-card">
+          <div class="campo-estilo" style="margin:0;">
+            <label for="top-cfg-efeito-subida">Efeito de Subida (Card do Ranking)</label>
+            <select id="top-cfg-efeito-subida" onchange="aoAlterarConfigTops()">
+              <option value="aura">Brilho / Aura Clássica</option>
+              <option value="neon">Flash Neon de Subida</option>
+              <option value="pulso">Pulso / Escala</option>
+              <option value="onda">Onda Lateral</option>
+              <option value="pixel">Pixel Blink</option>
+              <option value="nenhum">Sem efeito de subida</option>
+            </select>
+          </div>
+          <label class="check-estilo">
+            <input type="checkbox" id="top-cfg-anim-presente" checked onchange="aoAlterarConfigTops()" />
+            FX de presente no card
+          </label>
+          <label class="check-estilo">
+            <input type="checkbox" id="top-cfg-aura" checked onchange="aoAlterarConfigTops()" />
+            Mostrar aura / brilho
+          </label>
+        </div>
+
         <div class="tops-editor-grid">
           <div class="campo-estilo">
-            <label for="top-cfg-fonte">Fonte do Ranking</label>
+            <label for="top-cfg-fonte">Fonte (Ranking + Nome)</label>
             <select id="top-cfg-fonte" onchange="aoAlterarConfigTops()">
               <option value="'Fredoka', 'Outfit', sans-serif">Cartoon (Fredoka)</option>
               <option value="'Outfit', 'Segoe UI', sans-serif">Moderna (Outfit)</option>
@@ -1230,32 +951,23 @@
           </div>
         </div>
 
+        <div class="tops-quadradinhos-grid">
+          <div class="cor-item"><label for="top-cfg-rank1">Quadradinho #1 (Ouro)</label><input type="color" id="top-cfg-rank1" value="#fbbf24" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-rank2">Quadradinho #2 (Prata)</label><input type="color" id="top-cfg-rank2" value="#cbd5e1" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-rank3">Quadradinho #3 (Bronze)</label><input type="color" id="top-cfg-rank3" value="#d97706" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-rank-padrao">Quadradinho Padrão</label><input type="color" id="top-cfg-rank-padrao" value="#334155" oninput="aoAlterarConfigTops()" /></div>
+        </div>
+
         <div class="tops-cores-grid">
-          <div class="cor-item">
-            <label for="top-cfg-cor-top1">Borda Top 1</label>
-            <input type="color" id="top-cfg-cor-top1" value="#fbbf24" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-neon">Neon de Subida</label>
-            <input type="color" id="top-cfg-cor-neon" value="#ff2e93" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-texto">Cor do Nome</label>
-            <input type="color" id="top-cfg-cor-texto" value="#f8fafc" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-valor">Cor do Número</label>
-            <input type="color" id="top-cfg-cor-valor" value="#ffffff" oninput="aoAlterarConfigTops()" />
-          </div>
+          <div class="cor-item"><label for="top-cfg-cor-top1">Borda Top 1</label><input type="color" id="top-cfg-cor-top1" value="#fbbf24" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-neon">Neon de Subida</label><input type="color" id="top-cfg-cor-neon" value="#ff2e93" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-texto">Cor do Nome</label><input type="color" id="top-cfg-cor-texto" value="#f8fafc" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-valor">Cor do Número</label><input type="color" id="top-cfg-cor-valor" value="#ffffff" oninput="aoAlterarConfigTops()" /></div>
         </div>
 
         <div class="tops-editor-rodape">
           <div class="linha">
             <span class="dica" style="margin: 0;" id="aviso-cfg-tops">Editando: <strong>Top Curtidas</strong></span>
-            <label class="check-estilo" style="margin-left: 10px;">
-              <input type="checkbox" id="top-cfg-aura" checked onchange="aoAlterarConfigTops()" />
-              Mostrar aura / brilho
-            </label>
           </div>
           <div class="linha">
             <button type="button" class="acao cinza" onclick="restaurarConfigTopsPadrao()">Restaurar Padrão</button>
@@ -1269,11 +981,9 @@
             <h3 class="top-widget-titulo-likes">Top Curtidas</h3>
             <span class="top-id-badge" id="badge-id-top-likes">ID: top-likes-1</span>
           </div>
-
           <div class="top-preview-box">
             <iframe id="preview-top-likes" class="top-preview-iframe" src="about:blank" title="Prévia Top Curtidas"></iframe>
           </div>
-
           <div class="top-link-bloco">
             <p class="dica">Link do overlay <strong>Top Curtidas</strong> (460 × 760):</p>
             <div class="box-url">
@@ -1290,11 +1000,9 @@
             <h3 class="top-widget-titulo-coins">Top Coins</h3>
             <span class="top-id-badge" id="badge-id-top-coins">ID: top-coins-1</span>
           </div>
-
           <div class="top-preview-box">
             <iframe id="preview-top-coins" class="top-preview-iframe" src="about:blank" title="Prévia Top Coins"></iframe>
           </div>
-
           <div class="top-link-bloco">
             <p class="dica">Link do overlay <strong>Top Coins</strong> (460 × 760):</p>
             <div class="box-url">
@@ -1347,6 +1055,9 @@
   </main>
 
   <script>
+    const paramsUrl = new URLSearchParams(window.location.search);
+    const salaId = paramsUrl.get('sala') || 'seila-admin';
+
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
@@ -1531,6 +1242,11 @@
     let ultimoHashRecentes = '';
     let regrasTempo = { segundosPorMoeda: 1, segundosPorSeguidor: 1 };
 
+    const CHAVE_ESTILO_TIMER = `sl_infinite_estilo_timer_${salaId}`;
+    const CHAVE_REGRAS_TIMER = `sl_infinite_regras_tempo_${salaId}`;
+    let estiloPersonalizadoUsuario = false;
+    let regrasPersonalizadasUsuario = false;
+
     const ESTILO_PADRAO = {
       fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#ffffff',
       corFundo: '#2563eb', corBorda: '#60a5fa', opacidadeFundo: 100, bordaArredondada: 16, mostrarFundo: true
@@ -1545,11 +1261,73 @@
     };
     const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', tops: 'Tops', config: 'Configurações do Painel' };
 
-    function formatarSeg(val) {
-      const n = Number(val) || 0;
-      return Number.isInteger(n) ? `${n}s` : `${n.toFixed(2).replace(/\.?0+$/, '')}s`;
+    function lerEstiloSalvoLocal() {
+      try {
+        const raw = localStorage.getItem(CHAVE_ESTILO_TIMER);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? { ...ESTILO_PADRAO, ...parsed } : null;
+      } catch (e) { return null; }
+    }
+    function salvarEstiloLocal(estilo) { try { localStorage.setItem(CHAVE_ESTILO_TIMER, JSON.stringify(estilo)); } catch (e) {} }
+    function lerRegrasSalvasLocal() {
+      try {
+        const raw = localStorage.getItem(CHAVE_REGRAS_TIMER);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : null;
+      } catch (e) { return null; }
+    }
+    function salvarRegrasLocal(regras) { try { localStorage.setItem(CHAVE_REGRAS_TIMER, JSON.stringify(regras)); } catch (e) {} }
+
+    function exportarBackupTimer() {
+      const payload = { versao: 1, salaId, estiloTimer: lerEstiloSalvoLocal() || ESTILO_PADRAO, regrasTempo: { ...regrasTempo }, configTops };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sl-infinite-backup-${salaId}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      registrarLog('Backup do cronômetro e Tops exportado.');
+    }
+    function importarBackupTimer() { const inp = document.getElementById('input-import-timer'); if (inp) { inp.value = ''; inp.click(); } }
+    function aoSelecionarArquivoTimer(e) {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (data.estiloTimer) {
+            estiloPersonalizadoUsuario = true;
+            salvarEstiloLocal(data.estiloTimer);
+            aplicarEstiloNosControles(data.estiloTimer);
+            enviarEvento({ tipo: 'atualizar_estilo_timer', estilo: data.estiloTimer });
+          }
+          if (data.regrasTempo) {
+            regrasPersonalizadasUsuario = true;
+            salvarRegrasLocal(data.regrasTempo);
+            aplicarRegrasNosControles(data.regrasTempo);
+            enviarEvento({ tipo: 'atualizar_regras_tempo', regras: data.regrasTempo });
+          }
+          if (data.configTops && data.configTops.likes && data.configTops.coins) {
+            configTops = {
+              likes: { ...CFG_TOPS_PADRAO.likes, ...data.configTops.likes },
+              coins: { ...CFG_TOPS_PADRAO.coins, ...data.configTops.coins }
+            };
+            salvarConfigTopsLocal();
+            preencherControlesConfigTops();
+            enviarConfigTopsParaPreviews();
+            enviarEvento({ tipo: 'atualizar_config_tops', config: configTops });
+          }
+          registrarLog('Backup restaurado com sucesso!');
+        } catch (err) { registrarLog('Falha ao importar backup JSON.'); }
+      };
+      reader.readAsText(file);
     }
 
+    function formatarSeg(val) { const n = Number(val) || 0; return Number.isInteger(n) ? `${n}s` : `${n.toFixed(2).replace(/\.?0+$/, '')}s`; }
     function atualizarLabelsSeguidor() {
       const txt = formatarSeg(regrasTempo.segundosPorSeguidor);
       const b1 = document.getElementById('btn-simular-seg-1');
@@ -1557,7 +1335,6 @@
       if (b1) b1.textContent = `+ Simular Seguidor (+${txt})`;
       if (b2) b2.textContent = `+ Testar Seguidor (+${txt})`;
     }
-
     function aplicarRegrasNosControles(regras) {
       if (!regras) return;
       regrasTempo.segundosPorMoeda = Number(regras.segundosPorMoeda ?? 1);
@@ -1567,10 +1344,11 @@
       atualizarLabelsSeguidor();
       renderizarPresentes();
     }
-
     function atualizarRegrasTempo() {
       regrasTempo.segundosPorMoeda = Number((Math.max(0, Number(document.getElementById('input-seg-moeda').value) || 0)).toFixed(2));
       regrasTempo.segundosPorSeguidor = Number((Math.max(0, Number(document.getElementById('input-seg-seguidor').value) || 0)).toFixed(2));
+      regrasPersonalizadasUsuario = true;
+      salvarRegrasLocal(regrasTempo);
       atualizarLabelsSeguidor();
       renderizarPresentes();
       enviarEvento({ tipo: 'atualizar_regras_tempo', regras: { ...regrasTempo } });
@@ -1579,11 +1357,7 @@
     function abrirPagina(nome, botao) {
       document.querySelectorAll('.pagina').forEach((p) => p.classList.remove('ativa'));
       const alvo = document.getElementById('pagina-' + nome);
-      if (alvo) {
-        alvo.classList.remove('ativa');
-        void alvo.offsetWidth;
-        alvo.classList.add('ativa');
-      }
+      if (alvo) { alvo.classList.remove('ativa'); void alvo.offsetWidth; alvo.classList.add('ativa'); }
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('ativa'));
       if (botao) botao.classList.add('ativa');
       tituloPagina.textContent = titulos[nome] || 'SL Infinite';
@@ -1603,18 +1377,10 @@
     function enviarConfigSom() {
       const vol = Number(controleVolume.value) / 100;
       valorVolume.textContent = `${controleVolume.value}%`;
-      if (somPainelAtivo && vol > 0) {
-        btnMudo.textContent = '🔊 Som: ON';
-        btnMudo.classList.remove('vermelho');
-        btnMudo.classList.add('verde');
-      } else {
-        btnMudo.textContent = '🔇 Som: OFF';
-        btnMudo.classList.remove('verde');
-        btnMudo.classList.add('vermelho');
-      }
+      if (somPainelAtivo && vol > 0) { btnMudo.textContent = '🔊 Som: ON'; btnMudo.classList.remove('vermelho'); btnMudo.classList.add('verde'); }
+      else { btnMudo.textContent = '🔇 Som: OFF'; btnMudo.classList.remove('verde'); btnMudo.classList.add('vermelho'); }
       enviarEvento({ tipo: 'comando_som', volume: vol, ativo: somPainelAtivo });
     }
-
     function alternarSom() { somPainelAtivo = !somPainelAtivo; enviarConfigSom(); }
 
     function atualizarLabelsEstilo(estilo) {
@@ -1622,7 +1388,6 @@
       document.getElementById('lbl-opacidade').textContent = `${estilo.opacidadeFundo}%`;
       document.getElementById('lbl-borda-raio').textContent = `${estilo.bordaArredondada}px`;
     }
-
     function aplicarEstiloNosControles(estilo) {
       if (!estilo) return;
       document.getElementById('opt-fonte').value = estilo.fonte || ESTILO_PADRAO.fonte;
@@ -1639,13 +1404,14 @@
         bordaArredondada: Number(document.getElementById('opt-borda-raio').value)
       });
     }
-
     function aplicarPresetTimer(nome) {
       if (!PRESETS_TIMER[nome]) return;
-      aplicarEstiloNosControles(PRESETS_TIMER[nome]);
-      enviarEvento({ tipo: 'atualizar_estilo_timer', estilo: { ...PRESETS_TIMER[nome] } });
+      const preset = { ...PRESETS_TIMER[nome] };
+      estiloPersonalizadoUsuario = true;
+      salvarEstiloLocal(preset);
+      aplicarEstiloNosControles(preset);
+      enviarEvento({ tipo: 'atualizar_estilo_timer', estilo: preset });
     }
-
     function enviarEstiloTimer() {
       const estilo = {
         fonte: document.getElementById('opt-fonte').value,
@@ -1657,23 +1423,29 @@
         bordaArredondada: Number(document.getElementById('opt-borda-raio').value),
         mostrarFundo: document.getElementById('opt-mostrar-fundo').checked
       };
+      estiloPersonalizadoUsuario = true;
+      salvarEstiloLocal(estilo);
       atualizarLabelsEstilo(estilo);
       enviarEvento({ tipo: 'atualizar_estilo_timer', estilo });
     }
-
     function restaurarEstiloPadrao() {
+      estiloPersonalizadoUsuario = false;
+      try { localStorage.removeItem(CHAVE_ESTILO_TIMER); } catch (e) {}
       aplicarEstiloNosControles(ESTILO_PADRAO);
       enviarEvento({ tipo: 'atualizar_estilo_timer', estilo: { ...ESTILO_PADRAO } });
     }
+
+    const estiloSalvoInicial = lerEstiloSalvoLocal();
+    if (estiloSalvoInicial) { estiloPersonalizadoUsuario = true; aplicarEstiloNosControles(estiloSalvoInicial); }
+    const regrasSalvasInicial = lerRegrasSalvasLocal();
+    if (regrasSalvasInicial) { regrasPersonalizadasUsuario = true; aplicarRegrasNosControles(regrasSalvasInicial); }
 
     function adicionarChat(usuario, comentario) {
       if (!chatTemMensagem) { chatLiveEl.innerHTML = ''; chatTemMensagem = true; }
       const linha = document.createElement('div');
       linha.className = 'chat-linha';
-      const nome = document.createElement('strong');
-      nome.textContent = usuario + ':';
-      const texto = document.createElement('span');
-      texto.textContent = comentario;
+      const nome = document.createElement('strong'); nome.textContent = usuario + ':';
+      const texto = document.createElement('span'); texto.textContent = comentario;
       linha.appendChild(nome); linha.appendChild(texto);
       chatLiveEl.appendChild(linha);
       while (chatLiveEl.children.length > 50) chatLiveEl.removeChild(chatLiveEl.firstChild);
@@ -1711,13 +1483,9 @@
 
     function atualizarStatsUI(stats) {
       if (!stats) return;
-      const esp = stats.espectadores || 0;
-      const seg = stats.seguidores || 0;
-      const likes = stats.likes || 0;
-      document.getElementById('stat-espectadores').textContent = esp.toLocaleString('pt-BR');
-      document.getElementById('stat-seguidores').textContent = seg.toLocaleString('pt-BR');
-      document.getElementById('stat-likes').textContent = likes.toLocaleString('pt-BR');
-
+      document.getElementById('stat-espectadores').textContent = (stats.espectadores || 0).toLocaleString('pt-BR');
+      document.getElementById('stat-seguidores').textContent = (stats.seguidores || 0).toLocaleString('pt-BR');
+      document.getElementById('stat-likes').textContent = (stats.likes || 0).toLocaleString('pt-BR');
       if (Array.isArray(stats.recentes) && stats.recentes.length > 0) {
         const hash = JSON.stringify(stats.recentes);
         if (hash !== ultimoHashRecentes) {
@@ -1725,41 +1493,23 @@
           const frag = document.createDocumentFragment();
           stats.recentes.forEach((item) => {
             const div = document.createElement('div');
-            let tipo = 'entrou';
-            let texto = '';
+            let tipo = 'entrou', texto = '';
             if (typeof item === 'object' && item !== null) { tipo = item.tipo || 'entrou'; texto = item.texto || ''; }
-            else {
-              texto = String(item || '');
-              if (texto.toLowerCase().includes('seguidor')) tipo = 'seguidor';
-              else if (texto.includes('→')) tipo = 'presente';
-              else if (texto.toLowerCase().includes('like')) tipo = 'like';
-            }
-            div.className = `recente-item tipo-${tipo}`;
-            div.textContent = texto;
-            frag.appendChild(div);
+            else { texto = String(item || ''); if (texto.toLowerCase().includes('seguidor')) tipo = 'seguidor'; else if (texto.includes('→')) tipo = 'presente'; else if (texto.toLowerCase().includes('like')) tipo = 'like'; }
+            div.className = `recente-item tipo-${tipo}`; div.textContent = texto; frag.appendChild(div);
           });
           listaRecentesEl.replaceChildren(frag);
         }
-      } else if (ultimoHashRecentes !== '') {
-        ultimoHashRecentes = '';
-        listaRecentesEl.textContent = 'Aguardando eventos da live...';
-      }
+      } else if (ultimoHashRecentes !== '') { ultimoHashRecentes = ''; listaRecentesEl.textContent = 'Aguardando eventos da live...'; }
     }
 
-    const paramsUrl = new URLSearchParams(window.location.search);
-    const salaId = paramsUrl.get('sala') || 'seila-admin';
     const isFile = window.location.protocol === 'file:';
     const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
     const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
 
-    const urlOverlayDinamica = isFile
-      ? `http://localhost:8080/overlay?sala=${encodeURIComponent(salaId)}`
-      : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}`;
-
-    const urlPreviewSeca = isFile
-      ? `../overlays/overlay-teste.html?sala=${encodeURIComponent(salaId)}&preview=1&muted=1&noanim=1`
-      : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}&preview=1&muted=1&noanim=1`;
+    const urlOverlayDinamica = isFile ? `http://localhost:8080/overlay?sala=${encodeURIComponent(salaId)}` : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}`;
+    const urlPreviewSeca = isFile ? `../overlays/overlay-teste.html?sala=${encodeURIComponent(salaId)}&preview=1&muted=1&noanim=1` : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}&preview=1&muted=1&noanim=1`;
 
     const urlOverlayInput = document.getElementById('url-overlay');
     if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
@@ -1771,13 +1521,8 @@
     const urlTopLikes = `${baseHttpOrigem}/overlay-top-likes?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}`;
     const urlTopCoins = `${baseHttpOrigem}/overlay-top-coins?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCoins)}`;
 
-    const urlPreviewTopLikes = isFile
-      ? `../overlays/top-likes.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}&preview=1`
-      : `${urlTopLikes}&preview=1`;
-
-    const urlPreviewTopCoins = isFile
-      ? `../overlays/top-coins.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCoins)}&preview=1`
-      : `${urlTopCoins}&preview=1`;
+    const urlPreviewTopLikes = isFile ? `../overlays/top-likes.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}&preview=1&persist=1` : `${urlTopLikes}&preview=1&persist=1`;
+    const urlPreviewTopCoins = isFile ? `../overlays/top-coins.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCoins)}&preview=1&persist=1` : `${urlTopCoins}&preview=1&persist=1`;
 
     const badgeIdLikes = document.getElementById('badge-id-top-likes');
     const badgeIdCoins = document.getElementById('badge-id-top-coins');
@@ -1791,34 +1536,26 @@
     let previewsTopsCarregadas = false;
 
     function garantirPreviewsTops() {
-      if (previewsTopsCarregadas) return;
+      if (previewsTopsCarregadas) { enviarConfigTopsParaPreviews(); return; }
       const frameLikes = document.getElementById('preview-top-likes');
       const frameCoins = document.getElementById('preview-top-coins');
-      if (frameLikes) {
-        frameLikes.onload = () => enviarConfigTopsParaPreviews();
-        frameLikes.src = urlPreviewTopLikes;
-      }
-      if (frameCoins) {
-        frameCoins.onload = () => enviarConfigTopsParaPreviews();
-        frameCoins.src = urlPreviewTopCoins;
-      }
+      if (frameLikes) { frameLikes.onload = () => enviarConfigTopsParaPreviews(); frameLikes.src = urlPreviewTopLikes; }
+      if (frameCoins) { frameCoins.onload = () => enviarConfigTopsParaPreviews(); frameCoins.src = urlPreviewTopCoins; }
       previewsTopsCarregadas = true;
     }
 
     function recarregarPreviewsTops() {
       const frameLikes = document.getElementById('preview-top-likes');
       const frameCoins = document.getElementById('preview-top-coins');
-      if (frameLikes) {
-        frameLikes.onload = () => enviarConfigTopsParaPreviews();
-        frameLikes.src = `${urlPreviewTopLikes}&t=${Date.now()}`;
-      }
-      if (frameCoins) {
-        frameCoins.onload = () => enviarConfigTopsParaPreviews();
-        frameCoins.src = `${urlPreviewTopCoins}&t=${Date.now()}`;
-      }
+      if (frameLikes) { frameLikes.onload = () => enviarConfigTopsParaPreviews(); frameLikes.src = `${urlPreviewTopLikes}&t=${Date.now()}`; }
+      if (frameCoins) { frameCoins.onload = () => enviarConfigTopsParaPreviews(); frameCoins.src = `${urlPreviewTopCoins}&t=${Date.now()}`; }
       previewsTopsCarregadas = true;
       registrarLog('Prévias dos Tops recarregadas.');
     }
+
+    setInterval(() => {
+      if (document.getElementById('pagina-tops')?.classList.contains('ativa')) enviarConfigTopsParaPreviews();
+    }, 3500);
 
     function copiarUrlTop(tipo) {
       const ehCoins = tipo === 'coins';
@@ -1826,83 +1563,39 @@
       const aviso = document.getElementById(ehCoins ? 'aviso-copia-coins' : 'aviso-copia-likes');
       if (!input || !aviso) return;
       input.select();
-      const finalizar = () => {
-        aviso.textContent = 'Link copiado!';
-        setTimeout(() => { aviso.textContent = ''; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(input.value).then(finalizar).catch(() => {
-          document.execCommand('copy');
-          finalizar();
-        });
-      } else {
-        document.execCommand('copy');
-        finalizar();
-      }
+      const finalizar = () => { aviso.textContent = 'Link copiado!'; setTimeout(() => { aviso.textContent = ''; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(finalizar).catch(() => { document.execCommand('copy'); finalizar(); });
+      else { document.execCommand('copy'); finalizar(); }
     }
-
-    function abrirOverlayTop(tipo) {
-      const url = tipo === 'coins' ? urlTopCoins : urlTopLikes;
-      window.open(url, '_blank');
-    }
-
-    function resetarTopLikes() {
-      enviarEvento({ tipo: 'reset_top_likes' });
-      registrarLog('Comando enviado: Zerar Top Curtidas.');
-    }
-
-    function resetarTopCoins() {
-      enviarEvento({ tipo: 'reset_top_coins' });
-      registrarLog('Comando enviado: Zerar Top Coins.');
-    }
-
-    function resetarTops() {
-      enviarEvento({ tipo: 'reset_tops' });
-      registrarLog('Comando enviado: Zerar rankings de Tops (Likes e Coins).');
-    }
+    function abrirOverlayTop(tipo) { window.open(tipo === 'coins' ? urlTopCoins : urlTopLikes, '_blank'); }
+    function resetarTopLikes() { enviarEvento({ tipo: 'reset_top_likes' }); registrarLog('Comando enviado: Zerar Top Curtidas.'); }
+    function resetarTopCoins() { enviarEvento({ tipo: 'reset_top_coins' }); registrarLog('Comando enviado: Zerar Top Coins.'); }
+    function resetarTops() { enviarEvento({ tipo: 'reset_tops' }); registrarLog('Comando enviado: Zerar rankings de Tops (Likes e Coins).'); }
 
     const CHAVE_CFG_TOPS = `sl_infinite_cfg_tops_${salaId}`;
     const CFG_TOPS_PADRAO = {
       likes: {
-        quantidade: 10,
-        largura: 280,
-        alturaCard: 44,
-        espaco: 6,
-        avatarSize: 34,
-        nomeSize: 13.5,
-        nomeOffsetY: 0,
-        opacidade: 86,
-        fonte: "'Fredoka', 'Outfit', sans-serif",
-        mostrarAura: true,
-        corTop1: '#fbbf24',
-        corNeon: '#ff2e93',
-        corTexto: '#f8fafc',
-        corValor: '#ffffff'
+        quantidade: 10, largura: 280, alturaCard: 44, espaco: 6, avatarSize: 34, nomeSize: 13.5, nomeOffsetY: 0,
+        opacidade: 86, fonte: "'Fredoka', 'Outfit', sans-serif", fonteNome: "'Fredoka', 'Outfit', sans-serif",
+        efeitoSubida: 'aura', animacaoPresenteAtiva: true, mostrarAura: true,
+        corRank1: '#fbbf24', corRank2: '#cbd5e1', corRank3: '#d97706', corRankPadrao: '#334155',
+        corTop1: '#fbbf24', corNeon: '#ff2e93', corTexto: '#f8fafc', corValor: '#ffffff'
       },
       coins: {
-        quantidade: 10,
-        largura: 280,
-        alturaCard: 44,
-        espaco: 6,
-        avatarSize: 34,
-        nomeSize: 13.5,
-        nomeOffsetY: 0,
-        opacidade: 86,
-        fonte: "'Fredoka', 'Outfit', sans-serif",
-        mostrarAura: true,
-        corTop1: '#fbbf24',
-        corNeon: '#fde047',
-        corTexto: '#f8fafc',
-        corValor: '#fde68a'
+        quantidade: 10, largura: 280, alturaCard: 44, espaco: 6, avatarSize: 34, nomeSize: 13.5, nomeOffsetY: 0,
+        opacidade: 86, fonte: "'Fredoka', 'Outfit', sans-serif", fonteNome: "'Fredoka', 'Outfit', sans-serif",
+        efeitoSubida: 'aura', animacaoPresenteAtiva: true, mostrarAura: true,
+        corRank1: '#fbbf24', corRank2: '#cbd5e1', corRank3: '#d97706', corRankPadrao: '#334155',
+        corTop1: '#fbbf24', corNeon: '#fde047', corTexto: '#f8fafc', corValor: '#fde68a'
       }
     };
 
     const PRESETS_TOPS = {
       padrao:    { ...CFG_TOPS_PADRAO.likes },
-      minecraft: { quantidade: 10, largura: 296, alturaCard: 46, espaco: 6, avatarSize: 34, nomeSize: 12.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Silkscreen', monospace", mostrarAura: false, corTop1: '#4ade80', corNeon: '#22c55e', corTexto: '#ecfdf5', corValor: '#86efac' },
-      arcade:    { quantidade: 8,  largura: 300, alturaCard: 48, espaco: 7, avatarSize: 36, nomeSize: 11.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Press Start 2P', monospace", mostrarAura: true, corTop1: '#fde047', corNeon: '#38bdf8', corTexto: '#f8fafc', corValor: '#fde047' },
-      neon:      { quantidade: 10, largura: 286, alturaCard: 45, espaco: 6, avatarSize: 34, nomeSize: 13.5, nomeOffsetY: 0, opacidade: 84, fonte: "'Chakra Petch', sans-serif", mostrarAura: true, corTop1: '#f472b6', corNeon: '#c084fc', corTexto: '#fdf4ff', corValor: '#f5d0fe' },
-      limpo:     { quantidade: 6,  largura: 270, alturaCard: 42, espaco: 5, avatarSize: 32, nomeSize: 13,   nomeOffsetY: 0, opacidade: 45, fonte: "'Outfit', 'Segoe UI', sans-serif", mostrarAura: false, corTop1: '#e2e8f0', corNeon: '#60a5fa', corTexto: '#f8fafc', corValor: '#ffffff' }
+      minecraft: { quantidade: 10, largura: 296, alturaCard: 46, espaco: 6, avatarSize: 34, nomeSize: 12.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Silkscreen', monospace", fonteNome: "'Silkscreen', monospace", efeitoSubida: 'pixel', animacaoPresenteAtiva: true, mostrarAura: false, corRank1: '#facc15', corRank2: '#e2e8f0', corRank3: '#b45309', corRankPadrao: '#166534', corTop1: '#4ade80', corNeon: '#22c55e', corTexto: '#ecfdf5', corValor: '#86efac' },
+      arcade:    { quantidade: 8,  largura: 300, alturaCard: 48, espaco: 7, avatarSize: 36, nomeSize: 11.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Press Start 2P', monospace", fonteNome: "'Press Start 2P', monospace", efeitoSubida: 'pulso', animacaoPresenteAtiva: true, mostrarAura: true, corRank1: '#fde047', corRank2: '#cbd5e1', corRank3: '#ea580c', corRankPadrao: '#1e293b', corTop1: '#fde047', corNeon: '#38bdf8', corTexto: '#f8fafc', corValor: '#fde047' },
+      neon:      { quantidade: 10, largura: 286, alturaCard: 45, espaco: 6, avatarSize: 34, nomeSize: 13.5, nomeOffsetY: 0, opacidade: 84, fonte: "'Chakra Petch', sans-serif", fonteNome: "'Chakra Petch', sans-serif", efeitoSubida: 'neon', animacaoPresenteAtiva: true, mostrarAura: true, corRank1: '#f472b6', corRank2: '#e2e8f0', corRank3: '#a855f7', corRankPadrao: '#311042', corTop1: '#f472b6', corNeon: '#c084fc', corTexto: '#fdf4ff', corValor: '#f5d0fe' },
+      limpo:     { quantidade: 6,  largura: 270, alturaCard: 42, espaco: 5, avatarSize: 32, nomeSize: 13,   nomeOffsetY: 0, opacidade: 45, fonte: "'Outfit', 'Segoe UI', sans-serif", fonteNome: "'Outfit', 'Segoe UI', sans-serif", efeitoSubida: 'nenhum', animacaoPresenteAtiva: false, mostrarAura: false, corRank1: '#fbbf24', corRank2: '#cbd5e1', corRank3: '#d97706', corRankPadrao: '#334155', corTop1: '#e2e8f0', corNeon: '#60a5fa', corTexto: '#f8fafc', corValor: '#ffffff' }
     };
 
     let configTops = JSON.parse(JSON.stringify(CFG_TOPS_PADRAO));
@@ -1916,13 +1609,14 @@
       }
     } catch (e) {}
 
-    function salvarConfigTopsLocal() {
-      try { localStorage.setItem(CHAVE_CFG_TOPS, JSON.stringify(configTops)); } catch (e) {}
-    }
+    function salvarConfigTopsLocal() { try { localStorage.setItem(CHAVE_CFG_TOPS, JSON.stringify(configTops)); } catch (e) {} }
 
     function preencherControlesConfigTops() {
       const c = configTops[alvoCfgTops];
-      document.getElementById('top-cfg-fonte').value = c.fonte || CFG_TOPS_PADRAO.likes.fonte;
+      const fonteAtual = c.fonte || CFG_TOPS_PADRAO.likes.fonte;
+      document.getElementById('top-cfg-efeito-subida').value = c.efeitoSubida || (c.mostrarAura === false ? 'nenhum' : 'aura');
+      document.getElementById('top-cfg-anim-presente').checked = c.animacaoPresenteAtiva !== false;
+      document.getElementById('top-cfg-fonte').value = fonteAtual;
       document.getElementById('top-cfg-opacidade').value = c.opacidade ?? 86;
       document.getElementById('top-cfg-qtd').value = c.quantidade;
       document.getElementById('top-cfg-largura').value = c.largura;
@@ -1932,6 +1626,12 @@
       document.getElementById('top-cfg-nome-tam').value = c.nomeSize;
       document.getElementById('top-cfg-nome-y').value = c.nomeOffsetY;
       document.getElementById('top-cfg-aura').checked = c.mostrarAura !== false;
+
+      document.getElementById('top-cfg-rank1').value = c.corRank1 || '#fbbf24';
+      document.getElementById('top-cfg-rank2').value = c.corRank2 || '#cbd5e1';
+      document.getElementById('top-cfg-rank3').value = c.corRank3 || '#d97706';
+      document.getElementById('top-cfg-rank-padrao').value = c.corRankPadrao || '#334155';
+
       document.getElementById('top-cfg-cor-top1').value = c.corTop1;
       document.getElementById('top-cfg-cor-neon').value = c.corNeon;
       document.getElementById('top-cfg-cor-texto').value = c.corTexto;
@@ -1958,24 +1658,15 @@
     function enviarConfigTopsParaPreviews() {
       const fLikes = document.getElementById('preview-top-likes');
       const fCoins = document.getElementById('preview-top-coins');
-      if (fLikes && fLikes.contentWindow) {
-        fLikes.contentWindow.postMessage({ tipo: 'config_tops', config: configTops.likes }, '*');
-      }
-      if (fCoins && fCoins.contentWindow) {
-        fCoins.contentWindow.postMessage({ tipo: 'config_tops', config: configTops.coins }, '*');
-      }
+      if (fLikes && fLikes.contentWindow) fLikes.contentWindow.postMessage({ tipo: 'config_tops', alvo: 'likes', config: configTops.likes }, '*');
+      if (fCoins && fCoins.contentWindow) fCoins.contentWindow.postMessage({ tipo: 'config_tops', alvo: 'coins', config: configTops.coins }, '*');
     }
 
     function aplicarPresetTop(nome) {
       const preset = PRESETS_TOPS[nome];
       if (!preset) return;
-      const aplicarNosDois = document.getElementById('top-cfg-ambos').checked;
-      if (aplicarNosDois) {
-        configTops.likes = { ...preset };
-        configTops.coins = { ...preset };
-      } else {
-        configTops[alvoCfgTops] = { ...preset };
-      }
+      if (document.getElementById('top-cfg-ambos').checked) { configTops.likes = { ...preset }; configTops.coins = { ...preset }; }
+      else configTops[alvoCfgTops] = { ...preset };
       preencherControlesConfigTops();
       salvarConfigTopsLocal();
       enviarConfigTopsParaPreviews();
@@ -1983,8 +1674,13 @@
     }
 
     function aoAlterarConfigTops() {
+      const fonteEscolhida = document.getElementById('top-cfg-fonte').value;
       const novo = {
-        fonte: document.getElementById('top-cfg-fonte').value,
+        fonte: fonteEscolhida,
+        fonteNome: fonteEscolhida,
+        efeitoSubida: document.getElementById('top-cfg-efeito-subida').value,
+        animacaoPresenteAtiva: document.getElementById('top-cfg-anim-presente').checked,
+        mostrarAura: document.getElementById('top-cfg-aura').checked,
         opacidade: Number(document.getElementById('top-cfg-opacidade').value),
         quantidade: Number(document.getElementById('top-cfg-qtd').value),
         largura: Number(document.getElementById('top-cfg-largura').value),
@@ -1993,21 +1689,17 @@
         avatarSize: Number(document.getElementById('top-cfg-avatar').value),
         nomeSize: Number(document.getElementById('top-cfg-nome-tam').value),
         nomeOffsetY: Number(document.getElementById('top-cfg-nome-y').value),
-        mostrarAura: document.getElementById('top-cfg-aura').checked,
+        corRank1: document.getElementById('top-cfg-rank1').value,
+        corRank2: document.getElementById('top-cfg-rank2').value,
+        corRank3: document.getElementById('top-cfg-rank3').value,
+        corRankPadrao: document.getElementById('top-cfg-rank-padrao').value,
         corTop1: document.getElementById('top-cfg-cor-top1').value,
         corNeon: document.getElementById('top-cfg-cor-neon').value,
         corTexto: document.getElementById('top-cfg-cor-texto').value,
         corValor: document.getElementById('top-cfg-cor-valor').value
       };
-
-      const aplicarNosDois = document.getElementById('top-cfg-ambos').checked;
-      if (aplicarNosDois) {
-        configTops.likes = { ...novo };
-        configTops.coins = { ...novo };
-      } else {
-        configTops[alvoCfgTops] = { ...novo };
-      }
-
+      if (document.getElementById('top-cfg-ambos').checked) { configTops.likes = { ...novo }; configTops.coins = { ...novo }; }
+      else configTops[alvoCfgTops] = { ...novo };
       preencherControlesConfigTops();
       salvarConfigTopsLocal();
       enviarConfigTopsParaPreviews();
@@ -2015,12 +1707,8 @@
     }
 
     function restaurarConfigTopsPadrao() {
-      const aplicarNosDois = document.getElementById('top-cfg-ambos').checked;
-      if (aplicarNosDois) {
-        configTops = JSON.parse(JSON.stringify(CFG_TOPS_PADRAO));
-      } else {
-        configTops[alvoCfgTops] = { ...CFG_TOPS_PADRAO[alvoCfgTops] };
-      }
+      if (document.getElementById('top-cfg-ambos').checked) configTops = JSON.parse(JSON.stringify(CFG_TOPS_PADRAO));
+      else configTops[alvoCfgTops] = { ...CFG_TOPS_PADRAO[alvoCfgTops] };
       preencherControlesConfigTops();
       salvarConfigTopsLocal();
       enviarConfigTopsParaPreviews();
@@ -2032,8 +1720,8 @@
       garantirPreviewsTops();
       const fLikes = document.getElementById('preview-top-likes');
       const fCoins = document.getElementById('preview-top-coins');
-      if (fLikes && fLikes.contentWindow) fLikes.contentWindow.postMessage({ tipo: 'testar_tops' }, '*');
-      if (fCoins && fCoins.contentWindow) fCoins.contentWindow.postMessage({ tipo: 'testar_tops' }, '*');
+      if (fLikes && fLikes.contentWindow) fLikes.contentWindow.postMessage({ tipo: 'testar_tops', persist: true }, '*');
+      if (fCoins && fCoins.contentWindow) fCoins.contentWindow.postMessage({ tipo: 'testar_tops', persist: true }, '*');
       enviarEvento({ tipo: 'testar_tops' });
       registrarLog('Teste de animação disparado nos dois overlays (Curtidas e Coins).');
     }
@@ -2043,9 +1731,7 @@
     const previewIframe = document.getElementById('preview-iframe');
     const CHAVE_OVERLAY_ABERTO = `sl_infinite_overlay_aberto_${salaId}`;
     const CHAVE_BADGE_MUDO_OCULTO = 'sl_infinite_badge_mudo_oculto';
-    let janelaOverlayRef = null;
-    let previewBloqueadaPorOverlay = false;
-    let badgeMudoOculto = false;
+    let janelaOverlayRef = null, previewBloqueadaPorOverlay = false, badgeMudoOculto = false;
     try { badgeMudoOculto = localStorage.getItem(CHAVE_BADGE_MUDO_OCULTO) === '1'; } catch (e) {}
 
     function ocultarBadgeMudo() {
@@ -2054,12 +1740,10 @@
       const badge = document.getElementById('btn-ocultar-badge-mudo');
       if (badge) badge.style.display = 'none';
     }
-
     function setarEstadoPreview(pausada) {
       previewBloqueadaPorOverlay = pausada;
       const badge = document.getElementById('btn-ocultar-badge-mudo');
       const aviso = document.getElementById('preview-pausada-overlay');
-
       if (pausada) {
         if (previewIframe && previewIframe.src !== 'about:blank') previewIframe.src = 'about:blank';
         if (badge) badge.style.display = 'none';
@@ -2070,32 +1754,24 @@
         if (previewIframe && previewIframe.src === 'about:blank') previewIframe.src = urlPreviewSeca;
       }
     }
-
     function abrirOverlay() {
-      const url = document.getElementById('url-overlay').value;
-      janelaOverlayRef = window.open(url, '_blank');
+      janelaOverlayRef = window.open(document.getElementById('url-overlay').value, '_blank');
       try { localStorage.setItem(CHAVE_OVERLAY_ABERTO, String(Date.now())); } catch (e) {}
       setarEstadoPreview(true);
       registrarLog('Overlay aberto: prévia interna pausada.');
     }
-
     function reativarPreviewManual() {
       try { localStorage.removeItem(CHAVE_OVERLAY_ABERTO); } catch (e) {}
       janelaOverlayRef = null;
       setarEstadoPreview(false);
       registrarLog('Prévia interna reativada.');
     }
-
     if (previewIframe) {
       let jaEstavaAberto = false;
       try { jaEstavaAberto = Boolean(localStorage.getItem(CHAVE_OVERLAY_ABERTO)); } catch (e) {}
       if (jaEstavaAberto) setarEstadoPreview(true);
-      else {
-        setarEstadoPreview(false);
-        previewIframe.src = urlPreviewSeca;
-      }
+      else { setarEstadoPreview(false); previewIframe.src = urlPreviewSeca; }
     }
-
     setInterval(() => {
       if (!previewBloqueadaPorOverlay) return;
       if (janelaOverlayRef && janelaOverlayRef.closed) {
@@ -2110,19 +1786,21 @@
     function conectarWebSocket() {
       if (timerReconexao) { clearTimeout(timerReconexao); timerReconexao = null; }
       ws = new WebSocket(urlWs);
-
       ws.onopen = () => {
         jaLogouDesconexao = false;
         statusServidor.textContent = 'Servidor: Conectado';
         statusServidor.className = 'status conectado';
         registrarLog('Conectado ao servidor.');
         enviarConfigSom();
+        if (estiloPersonalizadoUsuario) {
+          const localEstilo = lerEstiloSalvoLocal();
+          if (localEstilo) enviarEvento({ tipo: 'atualizar_estilo_timer', estilo: localEstilo });
+        }
+        if (regrasPersonalizadasUsuario) enviarEvento({ tipo: 'atualizar_regras_tempo', regras: { ...regrasTempo } });
+        enviarEvento({ tipo: 'atualizar_config_tops', config: configTops });
         if (timerPing) clearInterval(timerPing);
-        timerPing = setInterval(() => {
-          if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' }));
-        }, 25000);
+        timerPing = setInterval(() => { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' })); }, 25000);
       };
-
       ws.onclose = () => {
         if (timerPing) { clearInterval(timerPing); timerPing = null; }
         statusServidor.textContent = 'Servidor: Reconectando...';
@@ -2132,30 +1810,22 @@
         if (!jaLogouDesconexao) { registrarLog('Conexão perdida. Reconectando...'); jaLogouDesconexao = true; }
         timerReconexao = setTimeout(conectarWebSocket, 3000);
       };
-
       ws.onerror = () => { if (ws && ws.readyState === WebSocket.OPEN) ws.close(); };
-
       ws.onmessage = (evento) => {
         try {
           const dados = JSON.parse(evento.data);
           if (dados.tipo === 'pong') return;
           if (dados.tipo === 'save_status') {
-            registrarLog(
-              dados.ok && dados.salvoEm
-                ? `Save sincronizado (${new Date(dados.salvoEm).toLocaleTimeString('pt-BR')})`
-                : (dados.erro ? `Falha no save: ${dados.erro}` : 'Aguardando primeiro save.')
-            );
+            registrarLog(dados.ok && dados.salvoEm ? `Save sincronizado (${new Date(dados.salvoEm).toLocaleTimeString('pt-BR')})` : (dados.erro ? `Falha no save: ${dados.erro}` : 'Aguardando primeiro save.'));
             return;
           }
           if (dados.tipo === 'lista_presentes') { todosPresentes = Object.values(dados.presentes || {}); atualizarContadoresAbas(); renderizarPresentes(); }
-          if (dados.tipo === 'estilo_timer') aplicarEstiloNosControles(dados.estilo);
-          if (dados.tipo === 'regras_tempo') aplicarRegrasNosControles(dados.regras);
+          if (dados.tipo === 'estilo_timer' && !estiloPersonalizadoUsuario) aplicarEstiloNosControles(dados.estilo);
+          if (dados.tipo === 'regras_tempo' && !regrasPersonalizadasUsuario) aplicarRegrasNosControles(dados.regras);
           if (dados.tipo === 'config_tops' && dados.config) {
-            if (dados.config.likes) configTops.likes = { ...CFG_TOPS_PADRAO.likes, ...dados.config.likes };
-            if (dados.config.coins) configTops.coins = { ...CFG_TOPS_PADRAO.coins, ...dados.config.coins };
-            preencherControlesConfigTops();
-            salvarConfigTopsLocal();
-            enviarConfigTopsParaPreviews();
+            if (dados.config.likes) configTops.likes = { ...CFG_TOPS_PADRAO.likes, ...configTops.likes, ...dados.config.likes };
+            if (dados.config.coins) configTops.coins = { ...CFG_TOPS_PADRAO.coins, ...configTops.coins, ...dados.config.coins };
+            preencherControlesConfigTops(); salvarConfigTopsLocal(); enviarConfigTopsParaPreviews();
           }
           if (dados.tipo === 'estado_cronometro' && dados.cronometro) {
             if (typeof dados.cronometro.modoInfinito === 'boolean') {
@@ -2180,10 +1850,14 @@
           }
           if (dados.tipo === 'chat') adicionarChat(dados.usuario, dados.comentario);
           if (dados.tipo === 'seguidor' && !dados.simulado) registrarLog(`Seguidor: ${dados.usuario}${dados.cronometroTravado ? ' (cronômetro travado em 00:00)' : ` (+${formatarSeg(dados.segundos ?? regrasTempo.segundosPorSeguidor)})`}`);
-          if (dados.tipo === 'presente') registrarLog(`Presente: ${dados.usuario} → ${dados.quantidade}x ${dados.presente}${dados.cronometroTravado ? ' (travado em 00:00)' : ` (+${formatarSeg(dados.segundos)})`}`);
-        } catch (err) {
-          console.error('Erro ao processar mensagem do servidor:', err);
-        }
+          if (dados.tipo === 'presente') {
+            registrarLog(`Presente: ${dados.usuario} → ${dados.quantidade}x ${dados.presente}${dados.cronometroTravado ? ' (travado em 00:00)' : ` (+${formatarSeg(dados.segundos)})`}`);
+            const fCoins = document.getElementById('preview-top-coins');
+            if (fCoins && fCoins.contentWindow && configTops.coins.animacaoPresenteAtiva !== false) {
+              fCoins.contentWindow.postMessage({ tipo: 'presente_top', ...dados }, '*');
+            }
+          }
+        } catch (err) { console.error('Erro ao processar mensagem do servidor:', err); }
       };
     }
 
@@ -2193,7 +1867,6 @@
       document.getElementById('aba-popular').textContent = `Populares (${todosPresentes.filter((p) => p.categoria === 'popular').length})`;
       document.getElementById('aba-epico').textContent = `Épicos (${todosPresentes.filter((p) => p.categoria === 'epico').length})`;
     }
-
     function trocarAba(categoria) {
       abaAtual = categoria;
       document.querySelectorAll('.aba').forEach((btn) => btn.classList.remove('ativa'));
@@ -2201,7 +1874,6 @@
       if (alvo) alvo.classList.add('ativa');
       renderizarPresentes();
     }
-
     function renderizarPresentes() {
       const termo = buscaInput.value.toLowerCase().trim();
       containerPresentes.innerHTML = '';
@@ -2213,28 +1885,17 @@
         const btn = document.createElement('button');
         btn.className = 'presente';
         btn.innerHTML = `<img src="${item.icone || ''}" onerror="this.style.display='none'" /><div><div>${item.nome}</div><span class="info-presente">${baseMoedas} moeda(s) • +${formatarSeg(segsCalculado)}</span></div>`;
-        btn.onclick = () => enviarPresente(item.nome, 1, segsCalculado, 'Alex_MC', '', item.icone || '', baseMoedas);
+        btn.onclick = () => enviarPresente(item.nome, 1, segsCalculado, 'Alex_MC', '', item.icone || '', baseMoedas, item.categoria || abaAtual);
         containerPresentes.appendChild(btn);
       });
     }
-
-    function registrarLog(texto) {
-      const linha = document.createElement('div');
-      linha.textContent = texto;
-      logEl.appendChild(linha);
-      logEl.scrollTop = logEl.scrollHeight;
-    }
-
-    function enviarEvento(dados) {
-      if (!ws || ws.readyState !== WebSocket.OPEN) { registrarLog('Servidor não está conectado.'); return; }
-      ws.send(JSON.stringify(dados));
-    }
-
+    function registrarLog(texto) { const linha = document.createElement('div'); linha.textContent = texto; logEl.appendChild(linha); logEl.scrollTop = logEl.scrollHeight; }
+    function enviarEvento(dados) { if (!ws || ws.readyState !== WebSocket.OPEN) { registrarLog('Servidor não está conectado.'); return; } ws.send(JSON.stringify(dados)); }
     function conectarLive() { enviarEvento({ tipo: 'conectar_live', usuario: document.getElementById('input-usuario').value.trim() }); }
     function desconectarLive() { enviarEvento({ tipo: 'desconectar_live' }); }
     function enviarSeguidor() { enviarEvento({ tipo: 'seguidor', usuario: 'Steve_BR', segundos: regrasTempo.segundosPorSeguidor }); }
-    function enviarPresente(nomePresente, quantidade, segundos, usuario = 'Alex_MC', avatar = '', icone = '', moedas = undefined) {
-      const payload = { tipo: 'presente', usuario, avatar, icone, presente: nomePresente, quantidade, segundos };
+    function enviarPresente(nomePresente, quantidade, segundos, usuario = 'Alex_MC', avatar = '', icone = '', moedas = undefined, categoria = '') {
+      const payload = { tipo: 'presente', usuario, avatar, icone, presente: nomePresente, quantidade, segundos, categoria };
       if (Number.isFinite(Number(moedas)) && Number(moedas) > 0) payload.moedas = Number(moedas);
       enviarEvento(payload);
     }
