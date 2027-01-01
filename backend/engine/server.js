@@ -543,6 +543,87 @@ function iniciarResgateInfinito(sala, tempoAtual = 1) {
   proximoPasso();
 }
 
+function obterNomeUsuario(data, padrao = 'Anônimo') {
+  return (
+    data.user?.uniqueId ||
+    data.user?.displayId ||
+    data.user?.nickname ||
+    data.uniqueId ||
+    data.nickname ||
+    padrao
+  );
+}
+
+function obterAvatarUsuario(data) {
+  const user = data?.user || {};
+  return (
+    user.profilePicture?.url?.[0] ||
+    user.profilePicture?.urls?.[0] ||
+    user.profilePicture?.urlList?.[0] ||
+    user.avatarThumb?.url?.[0] ||
+    user.avatarThumb?.urlList?.[0] ||
+    user.avatarMedium?.url?.[0] ||
+    user.avatarMedium?.urlList?.[0] ||
+    data?.profilePictureUrl ||
+    data?.avatarThumb?.url?.[0] ||
+    ''
+  );
+}
+
+function normalizarTextoGift(valor) {
+  return String(valor || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function extrairDiamantesEvento(data) {
+  const candidatos = [
+    data?.diamondCount,
+    data?.diamond_count,
+    data?.gift?.diamondCount,
+    data?.gift?.diamond_count,
+    data?.extendedGiftInfo?.diamondCount,
+    data?.extendedGiftInfo?.diamond_count,
+    data?.coins
+  ];
+
+  for (const val of candidatos) {
+    const num = Number(val);
+    if (Number.isFinite(num) && num > 0) return num;
+  }
+  return 1;
+}
+
+function buscarGiftLocal(nomeOuId) {
+  if (!giftsCache || typeof giftsCache !== 'object') return null;
+
+  const idStr = String(nomeOuId?.id ?? '').trim();
+  if (idStr && giftsCache[idStr] && typeof giftsCache[idStr] === 'object') {
+    return giftsCache[idStr];
+  }
+
+  const lista = Array.isArray(giftsCache) ? giftsCache : Object.values(giftsCache);
+  const idNum = Number(nomeOuId?.id);
+
+  if (Number.isFinite(idNum) && idNum > 0) {
+    const porId = lista.find(
+      (g) => g && (Number(g.id) === idNum || Number(g.giftId) === idNum || Number(g.gift_id) === idNum)
+    );
+    if (porId) return porId;
+  }
+
+  const nomeNorm = normalizarTextoGift(nomeOuId?.nome);
+  if (nomeNorm) {
+    const porNome = lista.find((g) => g && normalizarTextoGift(g.nome) === nomeNorm);
+    if (porNome) return porNome;
+  }
+
+  return null;
+}
+
 function aplicarComandoCronometro(sala, dados) {
   if (dados.acao === 'pausar') {
     pararResgateInfinito(sala);
@@ -691,16 +772,12 @@ function processarEventoGift(sala, data) {
     );
   }
 
-  const categoriaGift =
-    local?.categoria || (diamantesTotal >= 500 ? 'epico' : diamantesTotal >= 20 ? 'popular' : 'tiktok');
-
   enviarParaSala(sala, {
     tipo: 'presente',
     usuario,
     avatar,
     icone,
     presente: nomeExibicao,
-    categoria: categoriaGift,
     quantidade,
     moedas: diamantesTotal,
     segundos: segundosAdicionados,
@@ -1404,16 +1481,6 @@ wss.on('connection', (ws, req) => {
         }
         const qtd = Math.max(1, Number(dados.quantidade) || 1);
         const moedas = Math.max(0, Number(dados.moedas ?? dados.segundos) || 0);
-        const localManual = buscarGiftLocal({ id: dados.giftId, nome: dados.presente });
-
-        if (!dados.icone) {
-          dados.icone = (localManual && localManual.icone) || dados.avatar || '';
-        }
-        if (!dados.categoria) {
-          dados.categoria =
-            localManual?.categoria || (moedas >= 500 ? 'epico' : moedas >= 20 ? 'popular' : 'tiktok');
-        }
-
         sala.statsLive.presentes += qtd;
         sala.statsLive.diamantes += moedas;
         registrarTopPresente(sala, dados.usuario || 'Alguém', dados.avatar || '', moedas, qtd);

@@ -412,10 +412,8 @@
     let pulsoTimeout = null;
     let impactoTimeout = null;
     let cicloTimerTimeout = null;
-    let estadoInicialSincronizado = false;
     let regrasTempo = { segundosPorMoeda: 1, segundosPorSeguidor: 1 };
 
-    // Estado do resgate degradado da Live Infinita
     let subidaFakeAtiva = false;
     let alvoSubidaFake = 0;
     let passoSubidaFakeIdx = 0;
@@ -425,6 +423,16 @@
     let tierExpiraEm = 0;
     let tierInterval = null;
     let estiloBaseCronometro = null;
+
+    function urlSegura(url) {
+      const s = String(url || '').trim();
+      return /^https?:\/\//i.test(s) || s.startsWith('/') ? s : '';
+    }
+
+    function numeroSeguro(valor, fallback = 0) {
+      const n = Number(valor);
+      return Number.isFinite(n) ? n : fallback;
+    }
 
     function limparAnimacoesIsoladas() {
       if (fxConexaoEl) fxConexaoEl.innerHTML = '';
@@ -559,7 +567,7 @@
 
     function dispararPorMoedas(moedas) {
       if (IS_PREVIEW_MUDO) return;
-      const m = Number(moedas) || 0;
+      const m = numeroSeguro(moedas, 0);
       if (m >= 1000) {
         executarAnimacaoViaLactea();
         tocarImpactoSom(3);
@@ -573,7 +581,7 @@
     }
 
     function calcularAuraPorMoedas(moedas, corBaseHex = '#38bdf8') {
-      const m = Math.max(0, Number(moedas) || 0);
+      const m = Math.max(0, numeroSeguro(moedas, 0));
       if (m >= 1000) return { rgb: '168, 85, 247',  hex: '#a855f7', fogo: true, estiloNome: 'roxo' };
       if (m >= 500)  return { rgb: '239, 68, 68',   hex: '#ef4444', fogo: true, estiloNome: 'quente' };
       if (m >= 200)  return { rgb: '244, 63, 94',   hex: '#f43f5e', fogo: true, estiloNome: 'quente' };
@@ -610,14 +618,14 @@
       const r = parseInt(limpo.substring(0, 2), 16) || 37;
       const g = parseInt(limpo.substring(2, 4), 16) || 99;
       const b = parseInt(limpo.substring(4, 6), 16) || 235;
-      return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(100, opacidadePercent)) / 100})`;
+      return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(100, numeroSeguro(opacidadePercent, 100))) / 100})`;
     }
 
     function aplicarEstiloCronometro(estilo, salvarBase = true) {
-      if (!estilo) return;
+      if (!estilo || typeof estilo !== 'object') return;
       if (salvarBase) estiloBaseCronometro = { ...estilo };
       if (estilo.fonte) cronometroEl.style.fontFamily = estilo.fonte;
-      if (estilo.tamanho) cronometroEl.style.fontSize = `${Math.round(Number(estilo.tamanho) * 2)}px`;
+      if (estilo.tamanho) cronometroEl.style.fontSize = `${Math.round(numeroSeguro(estilo.tamanho, 48) * 2)}px`;
       if (estilo.corTexto) cronometroEl.style.color = estilo.corTexto;
       if (typeof estilo.bordaArredondada === 'number') cronometroEl.style.borderRadius = `${estilo.bordaArredondada}px`;
       if (tierAtivo === 3 && Date.now() <= tierExpiraEm) return;
@@ -633,17 +641,17 @@
     }
 
     function formatarTempo(totalSegundos) {
-      const inteiro = Math.max(0, Math.floor(Number(totalSegundos) || 0));
+      const inteiro = Math.max(0, Math.floor(numeroSeguro(totalSegundos, 0)));
       return `${String(Math.floor(inteiro / 60)).padStart(2, '0')}:${String(inteiro % 60).padStart(2, '0')}`;
     }
 
     function formatarDecimalCurto(valor) {
-      const n = Number(valor) || 0;
+      const n = numeroSeguro(valor, 0);
       return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, '');
     }
 
     function formatarTempoGanho(totalSegundos) {
-      const s = Math.max(0, Number(totalSegundos) || 0);
+      const s = Math.max(0, numeroSeguro(totalSegundos, 0));
       if (s < 60) return `+${formatarDecimalCurto(s)}s`;
       const min = Math.floor(s / 60);
       const resto = Number((s - min * 60).toFixed(2));
@@ -743,7 +751,6 @@
       atualizarEstadoVisualFinal();
     }
 
-    // Cancelamento imediato da subida fake quando entra evento real
     function cancelarSubidaFake(motivo = 'evento_real') {
       subidaFakeAtiva = false;
       alvoSubidaFake = 0;
@@ -784,8 +791,7 @@
         }
         const saltoBase = passosDegradados[passoSubidaFakeIdx % passosDegradados.length];
         passoSubidaFakeIdx++;
-        const proximo = Math.min(alvoSubidaFake, tempoRestante + saltoBase);
-        tempoRestante = proximo;
+        tempoRestante = Math.min(alvoSubidaFake, tempoRestante + saltoBase);
         atualizarCronometro();
         cronometroEl.classList.add('pulso');
         clearTimeout(pulsoTimeout);
@@ -823,21 +829,16 @@
       }
     }
 
-    function somarTempoAgora(segundos) {
-      const s = Math.max(0, Number(segundos) || 0);
-      if (s <= 0 || !Number.isFinite(s)) return false;
-      if (!modoInfinito && (cronometroTravado || tempoRestante <= 0)) return false;
-      garantirTempoValido();
-      tempoRestante = Number((tempoRestante + s).toFixed(2));
-      pausadoPorZero = false;
-      cronometroTravado = false;
-      atualizarCronometro();
+    function pulsarTempoVisual(segundos) {
+      const s = Math.max(0, numeroSeguro(segundos, 0));
+      if (s <= 0) return;
       cronometroEl.classList.add('pulso');
       clearTimeout(pulsoTimeout);
       pulsoTimeout = setTimeout(() => cronometroEl.classList.remove('pulso'), 220);
-      return true;
+      animarTempoSubindo(formatarTempoGanho(s));
     }
 
+    // Contagem visual local apenas entre ticks do servidor (fonte única: estado_cronometro)
     function cicloCronometro() {
       try {
         garantirTempoValido();
@@ -869,9 +870,11 @@
 
     function renderizarEmblemaSeguidor(el, usuario, avatarUrl, classeExtra = '') {
       el.innerHTML = '';
-      if (avatarUrl) {
+      const safeAvatar = urlSegura(avatarUrl);
+      if (safeAvatar) {
         const img = document.createElement('img');
-        img.src = avatarUrl; img.alt = '';
+        img.src = safeAvatar;
+        img.alt = '';
         if (classeExtra) img.className = classeExtra;
         img.onerror = () => { el.textContent = (usuario || '?').charAt(0).toUpperCase(); };
         el.appendChild(img);
@@ -882,9 +885,11 @@
 
     function renderizarIconePresente(el, nomePresente, usuario, iconeUrl, avatarUrl) {
       el.innerHTML = '';
-      if (iconeUrl) {
+      const safeIcone = urlSegura(iconeUrl);
+      if (safeIcone) {
         const img = document.createElement('img');
-        img.src = iconeUrl; img.alt = '';
+        img.src = safeIcone;
+        img.alt = '';
         img.className = 'icone-presente-emblema anim-padrao';
         img.onerror = () => renderizarEmblemaSeguidor(el, usuario, avatarUrl, 'avatar-presente-fallback');
         el.appendChild(img);
@@ -917,9 +922,9 @@
     const filaAlertas = [];
 
     function estimarMoedasPresente(dados, segsTotal) {
-      const diretas = Number(dados.moedas ?? dados.coins ?? dados.diamondCount ?? dados.valor);
-      if (Number.isFinite(diretas) && diretas > 0) return diretas;
-      return Math.max(1, Math.round(segsTotal / (Number(regrasTempo.segundosPorMoeda) || 1)));
+      const diretas = numeroSeguro(dados.moedas ?? dados.coins ?? dados.diamondCount ?? dados.valor, 0);
+      if (diretas > 0) return diretas;
+      return Math.max(1, Math.round(segsTotal / Math.max(0.1, numeroSeguro(regrasTempo.segundosPorMoeda, 1))));
     }
 
     function calcularDuracaoPresente(moedas) {
@@ -942,25 +947,23 @@
     }
 
     function receberPresente(dados) {
+      if (!dados || typeof dados !== 'object') return;
       const idEv = dados.id || dados.msgId || dados.eventId;
       if (idEv && ehDuplicado(`p-id:${idEv}`, 4000)) return;
 
       if (!dados._fake) cancelarSubidaFake('presente_real');
 
-      const qtd = Math.max(1, Number(dados.quantidade) || 1);
+      const qtd = Math.max(1, numeroSeguro(dados.quantidade, 1));
       const estaTravado = !modoInfinito && cronometroTravado;
-      const segsRaw = Math.max(0, Number(dados.segundos) || 0);
+      const segsRaw = Math.max(0, numeroSeguro(dados.segundos, 0));
       const segs = estaTravado ? 0 : segsRaw;
       const moedas = estimarMoedasPresente(dados, segsRaw);
-      const usuario = dados.usuario || 'Alguém';
-      const presente = dados.presente || 'Presente';
+      const usuario = String(dados.usuario || 'Alguém');
+      const presente = String(dados.presente || 'Presente');
       const mesmoComboAtivo = alertaAtual && alertaAtual.tipo === 'presente' && alertaAtual.usuario === usuario && alertaAtual.presente === presente;
       const moedasAcumuladas = mesmoComboAtivo ? alertaAtual.moedasTotal + moedas : moedas;
 
-      if (!estaTravado && segs > 0) {
-        somarTempoAgora(segs);
-        animarTempoSubindo(formatarTempoGanho(segs));
-      }
+      if (!estaTravado && segs > 0) pulsarTempoVisual(segs);
       dispararPorMoedas(moedasAcumuladas);
 
       if (mesmoComboAtivo) {
@@ -981,8 +984,16 @@
       }
 
       const novoItem = {
-        tipo: 'presente', usuario, presente, avatar: dados.avatar || '', icone: dados.icone || '',
-        quantidade: qtd, segundosTotal: segs, moedasTotal: moedas, prioridade: 100 + moedas, ordem: contadorOrdem++
+        tipo: 'presente',
+        usuario,
+        presente,
+        avatar: urlSegura(dados.avatar || ''),
+        icone: urlSegura(dados.icone || ''),
+        quantidade: qtd,
+        segundosTotal: segs,
+        moedasTotal: moedas,
+        prioridade: 100 + moedas,
+        ordem: contadorOrdem++
       };
       if (!alertaAtual && !finalizandoCombo) exibirAlerta(novoItem);
       else {
@@ -992,20 +1003,26 @@
     }
 
     function receberSeguidor(dados) {
+      if (!dados || typeof dados !== 'object') return;
       const ehFake = Boolean(dados._fake);
       if (!ehFake) cancelarSubidaFake('seguidor_real');
 
-      const usuario = dados.usuario || 'Seguidor';
-      const configurado = Math.max(0, Number(regrasTempo.segundosPorSeguidor) || 1);
-      const recebido = dados.segundos !== undefined ? Math.max(0, Number(dados.segundos) || 0) : configurado;
+      const usuario = String(dados.usuario || 'Seguidor');
+      const configurado = Math.max(0, numeroSeguro(regrasTempo.segundosPorSeguidor, 1));
+      const recebido = dados.segundos !== undefined ? Math.max(0, numeroSeguro(dados.segundos, 0)) : configurado;
       const segsSeguro = ehFake ? 0 : Number(Math.min(recebido, configurado).toFixed(2));
-      const adicionou = !ehFake && (modoInfinito || !cronometroTravado) && segsSeguro > 0 && somarTempoAgora(segsSeguro);
+      const adicionou = !ehFake && (modoInfinito || !cronometroTravado) && segsSeguro > 0;
       tocarSeguidorSom();
-      if (adicionou) animarTempoSubindo(formatarTempoGanho(segsSeguro));
+      if (adicionou) pulsarTempoVisual(segsSeguro);
 
       const novoItem = {
-        tipo: 'seguidor', usuario, avatar: dados.avatar || '', segundos: segsSeguro,
-        adicionouTempo: adicionou, prioridade: 1, ordem: contadorOrdem++
+        tipo: 'seguidor',
+        usuario,
+        avatar: urlSegura(dados.avatar || ''),
+        segundos: segsSeguro,
+        adicionouTempo: adicionou,
+        prioridade: 1,
+        ordem: contadorOrdem++
       };
       if (!alertaAtual && !finalizandoCombo) exibirAlerta(novoItem);
       else {
@@ -1049,7 +1066,13 @@
         alertaNome.textContent = alertaAtual.usuario;
         if (aura.estiloNome) alertaNome.classList.add(aura.estiloNome);
 
-        alertaDetalhe.innerHTML = `<span class="qtd-badge">${alertaAtual.quantidade}x</span><span>${alertaAtual.presente}</span>`;
+        alertaDetalhe.innerHTML = '';
+        const badge = document.createElement('span');
+        badge.className = 'qtd-badge';
+        badge.textContent = `${alertaAtual.quantidade}x`;
+        const nomePresente = document.createElement('span');
+        nomePresente.textContent = alertaAtual.presente;
+        alertaDetalhe.append(badge, nomePresente);
         alertaDetalhe.style.borderColor = aura.hex;
         alertaDetalhe.style.boxShadow = `0 0 14px rgba(${aura.rgb}, 0.45)`;
         if (alertaAtual.quantidade >= 2) dispararPumpCombo();
@@ -1087,7 +1110,13 @@
 
     function conectarWebSocket() {
       if (timerReconexao) clearTimeout(timerReconexao);
-      ws = new WebSocket(urlWs);
+      if (timerPing) clearInterval(timerPing);
+      try {
+        ws = new WebSocket(urlWs);
+      } catch (_) {
+        timerReconexao = setTimeout(conectarWebSocket, 3000);
+        return;
+      }
       ws.onopen = () => {
         timerPing = setInterval(() => {
           if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' }));
@@ -1097,14 +1126,17 @@
         clearInterval(timerPing);
         timerReconexao = setTimeout(conectarWebSocket, 3000);
       };
+      ws.onerror = () => {
+        try { ws.close(); } catch (_) {}
+      };
       ws.onmessage = (evento) => {
         try {
           const dados = JSON.parse(evento.data);
-          if (dados.tipo === 'pong') return;
+          if (!dados || dados.tipo === 'pong') return;
           if (dados.tipo === 'estilo_timer') return aplicarEstiloCronometro(dados.estilo, true);
           if (dados.tipo === 'regras_tempo' && dados.regras) {
-            regrasTempo.segundosPorMoeda = Math.max(0, Number(dados.regras.segundosPorMoeda ?? 1));
-            regrasTempo.segundosPorSeguidor = Math.max(0, Number(dados.regras.segundosPorSeguidor ?? 1));
+            regrasTempo.segundosPorMoeda = Math.max(0, numeroSeguro(dados.regras.segundosPorMoeda, 1));
+            regrasTempo.segundosPorSeguidor = Math.max(0, numeroSeguro(dados.regras.segundosPorSeguidor, 1));
             return;
           }
           if (dados.tipo === 'alternar_modo_infinito') {
@@ -1135,13 +1167,20 @@
             return;
           }
           if (dados.tipo === 'estado_cronometro' && dados.cronometro) {
-            if (typeof dados.cronometro.modoInfinito === 'boolean') modoInfinito = dados.cronometro.modoInfinito;
-            cronometroTravado = Boolean(dados.cronometro.travado) && !modoInfinito;
-            if (!estadoInicialSincronizado && typeof dados.cronometro.segundos === 'number') {
-              tempoRestante = Math.max(modoInfinito ? 1 : 0, dados.cronometro.segundos);
-              estadoInicialSincronizado = true;
+            const c = dados.cronometro;
+            if (typeof c.modoInfinito === 'boolean') modoInfinito = c.modoInfinito;
+            if (typeof c.pausado === 'boolean') {
+              pausadoManual = c.pausado;
+              if (pausadoManual) cancelarSubidaFake('pausado_sync');
+            }
+            cronometroTravado = Boolean(c.travado) && !modoInfinito;
+            if (typeof c.segundos === 'number' && Number.isFinite(c.segundos)) {
+              const novoTempo = Math.max(modoInfinito ? 1 : 0, c.segundos);
+              if (!subidaFakeAtiva || novoTempo > tempoRestante) {
+                tempoRestante = novoTempo;
+              }
               atualizarCronometro();
-              if (modoInfinito && tempoRestante <= 1) iniciarResgateLiveInfinita();
+              if (modoInfinito && !pausadoManual && tempoRestante <= 1) iniciarResgateLiveInfinita();
             }
             return;
           }
@@ -1157,19 +1196,19 @@
             }
             if (dados.acao === 'zerar') travarNoZero();
             if (dados.acao === 'ajustar') {
-              const delta = Number(dados.delta) || 0;
+              const delta = numeroSeguro(dados.delta, 0);
               if (delta > 0) cancelarSubidaFake('ajuste_manual');
               tempoRestante = Math.max(modoInfinito ? 1 : 0, Number((tempoRestante + delta).toFixed(2)));
               cronometroTravado = !modoInfinito && tempoRestante === 0;
               if (tempoRestante > 0) pausadoPorZero = false;
               atualizarCronometro();
-              if (delta > 0) animarTempoSubindo(formatarTempoGanho(delta));
+              if (delta > 0) pulsarTempoVisual(delta);
             }
             if (dados.acao === 'redefinir') {
               cancelarSubidaFake('redefinir');
-              tempoRestante = Math.max(modoInfinito ? 1 : 0, Number(dados.segundos) || 0);
+              tempoRestante = Math.max(modoInfinito ? 1 : 0, numeroSeguro(dados.segundos, 0));
               cronometroTravado = !modoInfinito && tempoRestante === 0;
-              pausadoManual = false; pausadoPorZero = false; estadoInicialSincronizado = true;
+              pausadoManual = false; pausadoPorZero = false;
               atualizarCronometro();
               if (modoInfinito && tempoRestante <= 1) iniciarResgateLiveInfinita();
             }

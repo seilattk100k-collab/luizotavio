@@ -6,7 +6,7 @@
   <title>Top Curtidas — SL Infinite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800&family=Poppins:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <style>
     :root {
       --top-largura: 280px;
@@ -18,6 +18,8 @@
       --top-nome-size: 13.5px;
       --top-nome-size-top1: 14.5px;
       --top-nome-y: 0px;
+      --top-opacidade: 0.86;
+      --top-fonte: 'Fredoka', 'Outfit', sans-serif;
       --top-cor-top1: #fbbf24;
       --top-cor-neon: #ff2e93;
       --top-cor-texto: #f8fafc;
@@ -50,7 +52,6 @@
       background: transparent;
     }
 
-    /* Card compacto com borda e fundo gradiente translúcido */
     .item {
       position: relative;
       display: grid;
@@ -60,7 +61,11 @@
       height: var(--top-altura);
       padding: 4px 10px 4px 8px;
       border-radius: 13px;
-      background: linear-gradient(90deg, rgba(20, 26, 42, 0.86) 0%, rgba(11, 14, 26, 0.78) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(20, 26, 42, var(--top-opacidade)) 0%,
+        rgba(11, 14, 26, calc(var(--top-opacidade) * 0.92)) 100%
+      );
       border: 1.5px solid rgba(148, 163, 184, 0.30);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease, border-color 0.2s ease;
@@ -70,27 +75,36 @@
       grid-template-columns: 26px calc(var(--top-avatar-top1) + 2px) minmax(0, 1fr) auto;
       height: var(--top-altura-top1);
       margin-top: 4px;
-      background: linear-gradient(90deg, rgba(217, 155, 22, 0.42) 0%, rgba(28, 22, 12, 0.82) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(217, 155, 22, calc(var(--top-opacidade) * 0.52)) 0%,
+        rgba(28, 22, 12, calc(var(--top-opacidade) * 0.96)) 100%
+      );
       border-color: var(--top-cor-top1);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
       z-index: 3;
     }
 
     .item.top2 {
-      background: linear-gradient(90deg, rgba(148, 163, 184, 0.34) 0%, rgba(18, 24, 38, 0.82) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(148, 163, 184, calc(var(--top-opacidade) * 0.42)) 0%,
+        rgba(18, 24, 38, calc(var(--top-opacidade) * 0.96)) 100%
+      );
       border-color: rgba(226, 232, 240, 0.72);
     }
 
     .item.top3 {
-      background: linear-gradient(90deg, rgba(194, 101, 45, 0.38) 0%, rgba(24, 16, 12, 0.82) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(194, 101, 45, calc(var(--top-opacidade) * 0.46)) 0%,
+        rgba(24, 16, 12, calc(var(--top-opacidade) * 0.96)) 100%
+      );
       border-color: rgba(251, 146, 60, 0.72);
     }
 
-    .item.pulso-item {
-      animation: pulsoLinha 0.35s ease-out;
-    }
+    .item.pulso-item { animation: pulsoLinha 0.35s ease-out; }
 
-    /* Linha neon girando ao redor da borda quando sobe de patamar */
     .item.subiu-rank {
       border-color: var(--top-cor-neon);
       box-shadow:
@@ -177,7 +191,6 @@
       height: var(--top-avatar-top1);
     }
 
-    /* Aura vermelha SOMENTE ao redor da foto de perfil do Top 1 (ativa por 6s) */
     .avatar-wrap.aura-ativa::before {
       content: '';
       position: absolute;
@@ -237,7 +250,6 @@
       display: block;
     }
 
-    /* Coroa animada em cima da foto do Top 1 */
     .coroa-topo {
       position: absolute;
       top: -15px;
@@ -256,7 +268,6 @@
       50%      { transform: translateX(-50%) translateY(-3px) rotate(5deg); }
     }
 
-    /* Selo numérico "1" no canto da foto do Top 1 */
     .badge-top1 {
       position: absolute;
       bottom: -3px;
@@ -278,7 +289,7 @@
     }
 
     .nome {
-      font-family: 'Fredoka', 'Outfit', sans-serif;
+      font-family: var(--top-fonte);
       font-size: var(--top-nome-size);
       font-weight: 600;
       color: var(--top-cor-texto);
@@ -310,9 +321,7 @@
       filter: drop-shadow(0 0 5px rgba(255, 23, 68, 0.85));
     }
 
-    .item.pulso-item .coracao-icone {
-      animation: batidaCoracao 0.35s ease;
-    }
+    .item.pulso-item .coracao-icone { animation: batidaCoracao 0.35s ease; }
 
     @keyframes batidaCoracao {
       0%   { transform: scale(1); }
@@ -329,13 +338,7 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
-    .item.top1 .valor-num {
-      color: var(--top-cor-valor);
-    }
-
-    .item.pulso-item .valor-num {
-      animation: popNumero 0.35s ease;
-    }
+    .item.pulso-item .valor-num { animation: popNumero 0.35s ease; }
 
     @keyframes popNumero {
       0%   { transform: scale(1); }
@@ -399,11 +402,11 @@
 
     const listaEl = document.getElementById('lista-likes');
     const rankingLikes = new Map();
-    const eventosVistos = new Map();
     const posicoesAnteriores = new Map();
     const neonSubidaAte = new Map();
 
     let limiteQuantidade = 10;
+    let mostrarAura = true;
     let usandoDemo = false;
     let ultimoAtualizadoKey = '';
     let ultimoDelta = 0;
@@ -411,6 +414,13 @@
     let top1AtualKey = '';
     let auraTop1Ate = 0;
     let timerFimAura = null;
+
+    function normalizarFonte(fonte) {
+      const f = String(fonte || '').trim();
+      if (!f) return "'Fredoka', 'Outfit', sans-serif";
+      if (f.includes("'") || f.includes('"')) return f;
+      return `'${f}', 'Outfit', sans-serif`;
+    }
 
     function aplicarConfigVisual(cfg) {
       if (!cfg || typeof cfg !== 'object') return;
@@ -422,6 +432,29 @@
       const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize) || 34));
       const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize) || 13.5));
       const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY) || 0));
+
+      const opacidadeRaw = cfg.opacidade ?? cfg.opacidadeFundo;
+      if (opacidadeRaw !== undefined) {
+        const numOp = Number(opacidadeRaw);
+        const opNorm = numOp > 1 ? numOp / 100 : numOp;
+        const opClamped = Math.max(0.1, Math.min(1, Number.isFinite(opNorm) ? opNorm : 0.86));
+        root.setProperty('--top-opacidade', String(opClamped));
+      }
+
+      if (cfg.fonte) {
+        root.setProperty('--top-fonte', normalizarFonte(cfg.fonte));
+      }
+
+      if (typeof cfg.mostrarAura === 'boolean') {
+        mostrarAura = cfg.mostrarAura;
+        if (!mostrarAura) {
+          auraTop1Ate = 0;
+          if (timerFimAura) {
+            clearTimeout(timerFimAura);
+            timerFimAura = null;
+          }
+        }
+      }
 
       limiteQuantidade = qtd;
       root.setProperty('--top-largura', `${largura}px`);
@@ -452,24 +485,25 @@
         const primeiro = lista[0];
         const segundo = lista[1];
         const salto = Math.max(120, (primeiro.total - segundo.total) + 150);
-        registrarLikes(segundo.usuario, salto, segundo.avatar || '');
-      } else if (lista.length === 1) {
-        registrarLikes(lista[0].usuario, 150, lista[0].avatar || '');
+        registrarLikesTeste(segundo.usuario, salto, segundo.avatar || '');
       }
+    }
 
-      if (lista.length >= 4) {
-        setTimeout(() => {
-          const atual = [...rankingLikes.entries()]
-            .map(([chave, item]) => ({ chave, ...item }))
-            .sort((a, b) => b.total - a.total);
-          if (atual.length >= 4) {
-            const subindo = atual[3];
-            const alvo = atual[2];
-            const salto = Math.max(80, (alvo.total - subindo.total) + 40);
-            registrarLikes(subindo.usuario, salto, subindo.avatar || '');
-          }
-        }, 700);
-      }
+    function registrarLikesTeste(usuarioRaw, likesRaw, avatarRaw = '') {
+      const usuario = String(usuarioRaw || 'Espectador').trim();
+      const valor = Math.max(0, Number(likesRaw) || 0);
+      if (!valor) return;
+      limparDemoSeAtivo();
+      const chave = chaveUsuario(usuario);
+      const atual = rankingLikes.get(chave) || { usuario, total: 0, avatar: '' };
+      atual.usuario = usuario;
+      atual.total += valor;
+      const av = urlAvatarSegura(avatarRaw);
+      if (av) atual.avatar = av;
+      rankingLikes.set(chave, atual);
+      ultimoAtualizadoKey = chave;
+      ultimoDelta = valor;
+      renderizar();
     }
 
     window.addEventListener('message', (ev) => {
@@ -491,17 +525,6 @@
       return String(nome || '').trim().toLowerCase();
     }
 
-    function ehDuplicado(chave, janelaMs = 4000) {
-      const agora = Date.now();
-      for (const [k, ts] of eventosVistos.entries()) {
-        if (agora - ts > 8000) eventosVistos.delete(k);
-      }
-      const ultimo = eventosVistos.get(chave);
-      if (ultimo && agora - ultimo < janelaMs) return true;
-      eventosVistos.set(chave, agora);
-      return false;
-    }
-
     function formatarNumero(n) {
       const num = Math.max(0, Math.floor(Number(n) || 0));
       if (num >= 1000000) return (num / 1000000).toFixed(1).replace('.0', '') + 'M';
@@ -510,6 +533,7 @@
     }
 
     function dispararAuraTop1() {
+      if (!mostrarAura || noAnim) return;
       auraTop1Ate = Date.now() + DURACAO_AURA_TOP1_MS;
       if (timerFimAura) clearTimeout(timerFimAura);
       timerFimAura = setTimeout(() => {
@@ -584,29 +608,22 @@
         novasPosicoes.set(u.chave, rankNovo);
         if (!noAnim && posicoesAnteriores.size > 0) {
           const rankAntigo = posicoesAnteriores.get(u.chave);
-          if (rankAntigo !== undefined && rankNovo < rankAntigo) {
-            neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
-          } else if (rankAntigo === undefined && rankNovo < limiteQuantidade) {
+          if ((rankAntigo !== undefined && rankNovo < rankAntigo) || (rankAntigo === undefined && rankNovo < limiteQuantidade)) {
             neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
           }
         }
       });
 
       posicoesAnteriores.clear();
-      for (const [k, r] of novasPosicoes.entries()) {
-        posicoesAnteriores.set(k, r);
-      }
-
-      for (const [k, fim] of neonSubidaAte.entries()) {
-        if (fim <= agora) neonSubidaAte.delete(k);
-      }
+      for (const [k, r] of novasPosicoes.entries()) posicoesAnteriores.set(k, r);
+      for (const [k, fim] of neonSubidaAte.entries()) if (fim <= agora) neonSubidaAte.delete(k);
 
       const novoTop1Key = top[0].chave;
       if (novoTop1Key && novoTop1Key !== top1AtualKey) {
         top1AtualKey = novoTop1Key;
-        if (!noAnim) dispararAuraTop1();
+        dispararAuraTop1();
       }
-      const auraAtivaAgora = !noAnim && agora < auraTop1Ate;
+      const auraAtivaAgora = mostrarAura && !noAnim && agora < auraTop1Ate;
 
       const frag = document.createDocumentFragment();
 
@@ -651,9 +668,7 @@
           const img = document.createElement('img');
           img.src = urlSegura;
           img.alt = '';
-          img.onerror = () => {
-            avatar.textContent = inicial;
-          };
+          img.onerror = () => { avatar.textContent = inicial; };
           avatar.appendChild(img);
         } else {
           avatar.textContent = inicial;
@@ -706,11 +721,20 @@
       }
     }
 
+    function limparRankingLikes() {
+      usandoDemo = false;
+      rankingLikes.clear();
+      posicoesAnteriores.clear();
+      neonSubidaAte.clear();
+      top1AtualKey = '';
+      auraTop1Ate = 0;
+      renderizar();
+    }
+
     function aplicarListaSincronizada(lista) {
+      if (!Array.isArray(lista)) return;
       const anteriores = new Map();
-      for (const [k, v] of rankingLikes.entries()) {
-        anteriores.set(k, v.total);
-      }
+      for (const [k, v] of rankingLikes.entries()) anteriores.set(k, v.total);
 
       limparDemoSeAtivo();
       rankingLikes.clear();
@@ -747,37 +771,11 @@
       renderizar();
     }
 
-    function registrarLikes(usuarioRaw, likesRaw, avatarRaw = '') {
-      const usuario = String(usuarioRaw || 'Espectador').trim();
-      const valor = Math.max(0, Number(likesRaw) || 0);
-      if (!valor) return;
-
-      limparDemoSeAtivo();
-      const chave = chaveUsuario(usuario);
-      const atual = rankingLikes.get(chave) || { usuario, total: 0, avatar: '' };
-      atual.usuario = usuario;
-      atual.total += valor;
-      const av = urlAvatarSegura(avatarRaw);
-      if (av) atual.avatar = av;
-      rankingLikes.set(chave, atual);
-      ultimoAtualizadoKey = chave;
-      ultimoDelta = valor;
-      renderizar();
-    }
-
     function carregarDemoPreview() {
       usandoDemo = true;
       const demo = [
-        ['Rafael', 2850],
-        ['Camila', 1940],
-        ['Bruno', 1320],
-        ['Juliana', 980],
-        ['Diego', 750],
-        ['Fernanda', 540],
-        ['Mateus', 380],
-        ['Larissa', 250],
-        ['Tiago', 140],
-        ['Beatriz', 75]
+        ['Rafael', 2850], ['Camila', 1940], ['Bruno', 1320], ['Juliana', 980], ['Diego', 750],
+        ['Fernanda', 540], ['Mateus', 380], ['Larissa', 250], ['Tiago', 140], ['Beatriz', 75]
       ];
       demo.forEach(([usuario, total]) => {
         rankingLikes.set(chaveUsuario(usuario), { usuario, total, avatar: '' });
@@ -790,38 +788,27 @@
     const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
     const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
 
-    let ws = null;
-    let timerPing = null;
-    let timerReconexao = null;
+    let ws = null, timerPing = null, timerReconexao = null;
 
     function conectarWebSocket() {
       if (timerReconexao) clearTimeout(timerReconexao);
       if (timerPing) clearInterval(timerPing);
-
       try {
         ws = new WebSocket(urlWs);
       } catch (_) {
         timerReconexao = setTimeout(conectarWebSocket, 3000);
         return;
       }
-
       ws.onopen = () => {
         timerPing = setInterval(() => {
-          if (ws && ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ tipo: 'ping' }));
-          }
+          if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' }));
         }, 25000);
       };
-
       ws.onclose = () => {
         clearInterval(timerPing);
         timerReconexao = setTimeout(conectarWebSocket, 3000);
       };
-
-      ws.onerror = () => {
-        try { ws.close(); } catch (_) {}
-      };
-
+      ws.onerror = () => { try { ws.close(); } catch (_) {} };
       ws.onmessage = (ev) => {
         try {
           const d = JSON.parse(ev.data);
@@ -831,45 +818,29 @@
             aplicarConfigVisual(d.config.likes ? d.config.likes : d.config);
             return;
           }
-
           if (d.tipo === 'testar_tops') {
             executarAnimacaoTeste();
             return;
           }
-
-          if (d.tipo === 'estado_tops' && d.tops && Array.isArray(d.tops.curtidas)) {
-            aplicarListaSincronizada(d.tops.curtidas);
+          if (d.tipo === 'estado_tops' && d.tops) {
+            aplicarListaSincronizada(d.tops.curtidas || []);
             return;
           }
-
           if ((d.tipo === 'ranking_likes' || d.tipo === 'top_likes') && Array.isArray(d.lista || d.likes)) {
             aplicarListaSincronizada(d.lista || d.likes);
             return;
           }
-
           if (d.tipo === 'atualizar_tops' && Array.isArray(d.likes || d.topLikes)) {
             aplicarListaSincronizada(d.likes || d.topLikes);
             return;
           }
-
-          if ((d.tipo === 'curtida' || d.tipo === 'curtidas' || d.tipo === 'like') && !d._fake) {
-            const idEv = d.id || d.msgId || d.eventId;
-            if (idEv && ehDuplicado(`l-id:${idEv}`)) return;
-            const likes = Number(d.quantidade ?? d.likes ?? d.likeCount ?? d.delta ?? 1);
-            if (likes > 0) {
-              registrarLikes(d.usuario || d.nickname || d.uniqueId, likes, d.avatar || '');
-            }
-            return;
-          }
-
-          if (d.tipo === 'reset_tops' || d.tipo === 'limpar_tops' || d.tipo === 'resetar_tops') {
-            usandoDemo = false;
-            rankingLikes.clear();
-            posicoesAnteriores.clear();
-            neonSubidaAte.clear();
-            top1AtualKey = '';
-            auraTop1Ate = 0;
-            renderizar();
+          if (
+            d.tipo === 'reset_top_likes' ||
+            d.tipo === 'reset_tops' ||
+            d.tipo === 'limpar_tops' ||
+            d.tipo === 'resetar_tops'
+          ) {
+            limparRankingLikes();
           }
         } catch (err) {
           console.error('Erro WebSocket Top Curtidas:', err);
@@ -879,7 +850,6 @@
 
     if (isPreview) carregarDemoPreview();
     else renderizar();
-
     conectarWebSocket();
   </script>
 </body>
