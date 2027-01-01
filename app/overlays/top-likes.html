@@ -8,6 +8,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --top-largura: 280px;
+      --top-altura: 44px;
+      --top-altura-top1: 50px;
+      --top-espaco: 6px;
+      --top-avatar: 34px;
+      --top-avatar-top1: 38px;
+      --top-nome-size: 13.5px;
+      --top-nome-size-top1: 14.5px;
+      --top-nome-y: 0px;
+      --top-cor-top1: #fbbf24;
+      --top-cor-neon: #ff2e93;
+      --top-cor-texto: #f8fafc;
+      --top-cor-valor: #ffffff;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
@@ -15,7 +31,7 @@
       background: transparent !important;
       overflow: hidden;
       font-family: 'Outfit', 'Segoe UI', sans-serif;
-      color: #f8fafc;
+      color: var(--top-cor-texto);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -27,10 +43,10 @@
 
     .lista {
       width: 100%;
-      max-width: 280px;
+      max-width: var(--top-largura);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--top-espaco);
       background: transparent;
     }
 
@@ -38,10 +54,10 @@
     .item {
       position: relative;
       display: grid;
-      grid-template-columns: 26px 36px minmax(0, 1fr) auto;
+      grid-template-columns: 26px calc(var(--top-avatar) + 2px) minmax(0, 1fr) auto;
       align-items: center;
       gap: 8px;
-      height: 44px;
+      height: var(--top-altura);
       padding: 4px 10px 4px 8px;
       border-radius: 13px;
       background: linear-gradient(90deg, rgba(20, 26, 42, 0.86) 0%, rgba(11, 14, 26, 0.78) 100%);
@@ -51,10 +67,11 @@
     }
 
     .item.top1 {
-      height: 50px;
+      grid-template-columns: 26px calc(var(--top-avatar-top1) + 2px) minmax(0, 1fr) auto;
+      height: var(--top-altura-top1);
       margin-top: 4px;
       background: linear-gradient(90deg, rgba(217, 155, 22, 0.42) 0%, rgba(28, 22, 12, 0.82) 100%);
-      border-color: rgba(251, 191, 36, 0.88);
+      border-color: var(--top-cor-top1);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
       z-index: 3;
     }
@@ -73,11 +90,11 @@
       animation: pulsoLinha 0.35s ease-out;
     }
 
-    /* Linha neon rosa + vermelha girando ao redor da borda quando sobe de patamar */
+    /* Linha neon girando ao redor da borda quando sobe de patamar */
     .item.subiu-rank {
-      border-color: rgba(255, 46, 126, 0.55);
+      border-color: var(--top-cor-neon);
       box-shadow:
-        0 0 12px rgba(255, 30, 98, 0.45),
+        0 0 12px color-mix(in srgb, var(--top-cor-neon) 60%, transparent),
         0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
@@ -104,21 +121,21 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 340px;
-      height: 340px;
+      width: 480px;
+      height: 480px;
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
         transparent 160deg,
-        #ff1744 215deg,
-        #ff2e93 265deg,
-        #ff85c0 300deg,
-        #ff1744 335deg,
+        #ff1744 210deg,
+        var(--top-cor-neon) 265deg,
+        #ffffff 300deg,
+        var(--top-cor-neon) 335deg,
         transparent 360deg
       );
       transform: translate(-50%, -50%) rotate(0deg);
       animation: girarNeon 1.2s linear 2 forwards;
-      filter: drop-shadow(0 0 6px rgba(255, 46, 147, 0.95));
+      filter: drop-shadow(0 0 6px var(--top-cor-neon));
     }
 
     @keyframes girarNeon {
@@ -144,20 +161,20 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     }
 
-    .item.top1 .pos { color: #fde047; font-size: 14px; }
+    .item.top1 .pos { color: var(--top-cor-top1); font-size: 14px; }
     .item.top2 .pos { color: #f1f5f9; }
     .item.top3 .pos { color: #fdba74; }
 
     .avatar-wrap {
       position: relative;
-      width: 34px;
-      height: 34px;
+      width: var(--top-avatar);
+      height: var(--top-avatar);
       flex-shrink: 0;
     }
 
     .item.top1 .avatar-wrap {
-      width: 38px;
-      height: 38px;
+      width: var(--top-avatar-top1);
+      height: var(--top-avatar-top1);
     }
 
     /* Aura vermelha SOMENTE ao redor da foto de perfil do Top 1 (ativa por 6s) */
@@ -169,7 +186,7 @@
       background: radial-gradient(
         circle,
         rgba(255, 23, 68, 0.90) 0%,
-        rgba(255, 45, 117, 0.45) 55%,
+        color-mix(in srgb, var(--top-cor-neon) 48%, transparent) 55%,
         rgba(255, 23, 68, 0) 78%
       );
       filter: blur(4px);
@@ -179,10 +196,10 @@
     }
 
     .avatar-wrap.aura-ativa .avatar {
-      border-color: #ff2e63 !important;
+      border-color: var(--top-cor-neon) !important;
       box-shadow:
         0 0 10px rgba(255, 23, 68, 0.95),
-        0 0 18px rgba(255, 64, 129, 0.75);
+        0 0 18px var(--top-cor-neon);
     }
 
     @keyframes auraAvatar {
@@ -209,7 +226,7 @@
       transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
-    .item.top1 .avatar { border-color: #fbbf24; }
+    .item.top1 .avatar { border-color: var(--top-cor-top1); }
     .item.top2 .avatar { border-color: #e2e8f0; }
     .item.top3 .avatar { border-color: #fb923c; }
 
@@ -262,18 +279,19 @@
 
     .nome {
       font-family: 'Fredoka', 'Outfit', sans-serif;
-      font-size: 13.5px;
+      font-size: var(--top-nome-size);
       font-weight: 600;
-      color: #f8fafc;
+      color: var(--top-cor-texto);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      transform: translateY(var(--top-nome-y));
     }
 
     .item.top1 .nome {
-      font-size: 14.5px;
-      color: #ffffff;
+      font-size: var(--top-nome-size-top1);
+      color: var(--top-cor-texto);
     }
 
     .valor-wrap {
@@ -305,14 +323,14 @@
     .valor-num {
       font-size: 13px;
       font-weight: 800;
-      color: #fff;
+      color: var(--top-cor-valor);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
     .item.top1 .valor-num {
-      color: #fef08a;
+      color: var(--top-cor-valor);
     }
 
     .item.pulso-item .valor-num {
@@ -385,6 +403,7 @@
     const posicoesAnteriores = new Map();
     const neonSubidaAte = new Map();
 
+    let limiteQuantidade = 10;
     let usandoDemo = false;
     let ultimoAtualizadoKey = '';
     let ultimoDelta = 0;
@@ -392,6 +411,76 @@
     let top1AtualKey = '';
     let auraTop1Ate = 0;
     let timerFimAura = null;
+
+    function aplicarConfigVisual(cfg) {
+      if (!cfg || typeof cfg !== 'object') return;
+      const root = document.documentElement.style;
+      const qtd = Math.max(3, Math.min(10, Number(cfg.quantidade) || 10));
+      const largura = Math.max(200, Math.min(440, Number(cfg.largura) || 280));
+      const altura = Math.max(34, Math.min(72, Number(cfg.alturaCard) || 44));
+      const espaco = Math.max(2, Math.min(16, Number(cfg.espaco) || 6));
+      const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize) || 34));
+      const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize) || 13.5));
+      const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY) || 0));
+
+      limiteQuantidade = qtd;
+      root.setProperty('--top-largura', `${largura}px`);
+      root.setProperty('--top-altura', `${altura}px`);
+      root.setProperty('--top-altura-top1', `${altura + 6}px`);
+      root.setProperty('--top-espaco', `${espaco}px`);
+      root.setProperty('--top-avatar', `${avatar}px`);
+      root.setProperty('--top-avatar-top1', `${avatar + 4}px`);
+      root.setProperty('--top-nome-size', `${nomeSize}px`);
+      root.setProperty('--top-nome-size-top1', `${nomeSize + 1}px`);
+      root.setProperty('--top-nome-y', `${nomeY}px`);
+
+      if (cfg.corTop1) root.setProperty('--top-cor-top1', String(cfg.corTop1));
+      if (cfg.corNeon) root.setProperty('--top-cor-neon', String(cfg.corNeon));
+      if (cfg.corTexto) root.setProperty('--top-cor-texto', String(cfg.corTexto));
+      if (cfg.corValor) root.setProperty('--top-cor-valor', String(cfg.corValor));
+
+      renderizar();
+    }
+
+    function executarAnimacaoTeste() {
+      if (rankingLikes.size === 0) carregarDemoPreview();
+      const lista = [...rankingLikes.entries()]
+        .map(([chave, item]) => ({ chave, ...item }))
+        .sort((a, b) => b.total - a.total);
+
+      if (lista.length >= 2) {
+        const primeiro = lista[0];
+        const segundo = lista[1];
+        const salto = Math.max(120, (primeiro.total - segundo.total) + 150);
+        registrarLikes(segundo.usuario, salto, segundo.avatar || '');
+      } else if (lista.length === 1) {
+        registrarLikes(lista[0].usuario, 150, lista[0].avatar || '');
+      }
+
+      if (lista.length >= 4) {
+        setTimeout(() => {
+          const atual = [...rankingLikes.entries()]
+            .map(([chave, item]) => ({ chave, ...item }))
+            .sort((a, b) => b.total - a.total);
+          if (atual.length >= 4) {
+            const subindo = atual[3];
+            const alvo = atual[2];
+            const salto = Math.max(80, (alvo.total - subindo.total) + 40);
+            registrarLikes(subindo.usuario, salto, subindo.avatar || '');
+          }
+        }, 700);
+      }
+    }
+
+    window.addEventListener('message', (ev) => {
+      const d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.tipo === 'config_tops' && d.config) {
+        aplicarConfigVisual(d.config.likes ? d.config.likes : d.config);
+      } else if (d.tipo === 'testar_tops') {
+        executarAnimacaoTeste();
+      }
+    });
 
     function urlAvatarSegura(url) {
       const s = String(url || '').trim();
@@ -474,7 +563,7 @@
       const top = [...rankingLikes.entries()]
         .map(([chave, item]) => ({ chave, ...item }))
         .sort((a, b) => b.total - a.total)
-        .slice(0, 10);
+        .slice(0, limiteQuantidade);
 
       listaEl.textContent = '';
 
@@ -489,7 +578,6 @@
         return;
       }
 
-      // Detecta quem subiu de patamar (ex: #10 -> #9) para girar a linha neon rosa/vermelha
       const novasPosicoes = new Map();
       top.forEach((u, idx) => {
         const rankNovo = idx + 1;
@@ -498,7 +586,7 @@
           const rankAntigo = posicoesAnteriores.get(u.chave);
           if (rankAntigo !== undefined && rankNovo < rankAntigo) {
             neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
-          } else if (rankAntigo === undefined && rankNovo < 10) {
+          } else if (rankAntigo === undefined && rankNovo < limiteQuantidade) {
             neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
           }
         }
@@ -513,7 +601,6 @@
         if (fim <= agora) neonSubidaAte.delete(k);
       }
 
-      // Dispara a aura vermelha na foto por 6s quando alguém assume o Top 1
       const novoTop1Key = top[0].chave;
       if (novoTop1Key && novoTop1Key !== top1AtualKey) {
         top1AtualKey = novoTop1Key;
@@ -687,7 +774,10 @@
         ['Juliana', 980],
         ['Diego', 750],
         ['Fernanda', 540],
-        ['Mateus', 380]
+        ['Mateus', 380],
+        ['Larissa', 250],
+        ['Tiago', 140],
+        ['Beatriz', 75]
       ];
       demo.forEach(([usuario, total]) => {
         rankingLikes.set(chaveUsuario(usuario), { usuario, total, avatar: '' });
@@ -736,6 +826,16 @@
         try {
           const d = JSON.parse(ev.data);
           if (!d || d.tipo === 'pong') return;
+
+          if (d.tipo === 'config_tops' && d.config) {
+            aplicarConfigVisual(d.config.likes ? d.config.likes : d.config);
+            return;
+          }
+
+          if (d.tipo === 'testar_tops') {
+            executarAnimacaoTeste();
+            return;
+          }
 
           if (d.tipo === 'estado_tops' && d.tops && Array.isArray(d.tops.curtidas)) {
             aplicarListaSincronizada(d.tops.curtidas);
