@@ -154,6 +154,29 @@ function carregarGifts() {
 
 let giftsCache = carregarGifts();
 
+function normalizarIconeLocal(iconeBruto) {
+  let s = String(iconeBruto || '').trim().replace(/\\/g, '/');
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith('./')) s = s.slice(2);
+  if (s.startsWith('/assets/')) return s;
+  if (s.startsWith('assets/')) return `/${s}`;
+  if (s.startsWith('/icons/')) return `/assets${s}`;
+  if (s.startsWith('icons/')) return `/assets/${s}`;
+  if (s.startsWith('/')) return s;
+  return `/assets/icons/${s}`;
+}
+
+function montarPayloadCronometro(sala) {
+  const c = sala?.cronometro || {};
+  return {
+    segundos: Number.isFinite(Number(c.segundos)) ? Math.max(0, Number(c.segundos)) : TEMPO_PADRAO_SEGUNDOS,
+    travado: Boolean(c.travado),
+    modoInfinito: Boolean(c.modoInfinito),
+    pausado: Boolean(c.pausado)
+  };
+}
+
 function sortearEntre(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -269,7 +292,7 @@ function salvarEstadoSalaAgora(sala) {
       salaId: sala.id,
       usuarioAtual: sala.usuarioAtual || '',
       atualizadoEm: salvoEm,
-      cronometro: sala.cronometro,
+      cronometro: montarPayloadCronometro(sala),
       acumuladorDecimal: sala.acumuladorDecimal,
       regrasTempo: sala.regrasTempo,
       estiloTimer: sala.estiloTimer,
@@ -475,7 +498,7 @@ function enviarRegrasTempo(sala) {
 }
 
 function enviarEstadoCronometro(sala) {
-  enviarParaSala(sala, { tipo: 'estado_cronometro', cronometro: sala.cronometro });
+  enviarParaSala(sala, { tipo: 'estado_cronometro', cronometro: montarPayloadCronometro(sala) });
 }
 
 function pararResgateInfinito(sala) {
@@ -718,8 +741,9 @@ function processarEventoGift(sala, data) {
   const local = buscarGiftLocal({ id: giftId, nome: nomePresente });
   const nomeExibicao = local?.nome || nomePresente;
 
-  // Se existir ícone na base local, usa ele; se não existir, cai na foto de perfil do usuário
-  const icone = (local && local.icone) ? local.icone : avatar;
+  // Se existir ícone na base local e for válido, usa ele; se não existir, cai na foto de perfil do usuário
+  const iconeLocal = local && local.icone ? normalizarIconeLocal(local.icone) : '';
+  const icone = iconeLocal || avatar;
 
   const multMoeda = Math.max(0, Number(sala.regrasTempo.segundosPorMoeda) || 0);
   const baseMoedasLocal = local ? Number(local.moedas ?? local.segundos) : NaN;
@@ -768,7 +792,7 @@ function processarEventoGift(sala, data) {
     const qtdFinal = temControleCombo ? repeatCount : quantidade;
     const segsFinal = Number((baseMoedas * multMoeda * qtdFinal).toFixed(2));
     console.log(
-      `[GIFT][${sala.id}] ${usuario} -> ${qtdFinal}x ${nomeExibicao} (${baseMoedas} moedas)${local ? '' : ' [FALLBACK AVATAR]'} (+${segsFinal}s)`
+      `[GIFT][${sala.id}] ${usuario} -> ${qtdFinal}x ${nomeExibicao} (${baseMoedas} moedas)${iconeLocal ? '' : ' [FALLBACK AVATAR]'} (+${segsFinal}s)`
     );
   }
 
@@ -781,7 +805,7 @@ function processarEventoGift(sala, data) {
     quantidade,
     moedas: diamantesTotal,
     segundos: segundosAdicionados,
-    semIconeBase: !local || !local.icone,
+    semIconeBase: !iconeLocal,
     prioridadeReal: true,
     cronometroTravado: estaTravado
   });
@@ -1035,7 +1059,7 @@ const server = http.createServer(async (req, res) => {
       ok: true,
       salaId: sala.id,
       ultimoSaveEm: sala.ultimoSaveEm,
-      cronometro: sala.cronometro,
+      cronometro: montarPayloadCronometro(sala),
       regrasTempo: sala.regrasTempo,
       estiloTimer: sala.estiloTimer,
       configTops: sala.configTops,
@@ -1271,7 +1295,7 @@ wss.on('connection', (ws, req) => {
   ws.send(JSON.stringify({ tipo: 'chat_historico', mensagens: sala.chatHistorico }));
   ws.send(JSON.stringify({ tipo: 'estilo_timer', estilo: sala.estiloTimer }));
   ws.send(JSON.stringify({ tipo: 'regras_tempo', regras: sala.regrasTempo }));
-  ws.send(JSON.stringify({ tipo: 'estado_cronometro', cronometro: sala.cronometro }));
+  ws.send(JSON.stringify({ tipo: 'estado_cronometro', cronometro: montarPayloadCronometro(sala) }));
 
   const temOverlayAtivoInicial = Array.from(sala.clientes).some(
     (c) => c.readyState === WebSocket.OPEN && c.isOverlay
@@ -1491,6 +1515,9 @@ wss.on('connection', (ws, req) => {
           const segs = Number(dados.segundos) || 0;
           somarSegundosComFracao(sala, segs);
         }
+        const iconeNormalizado = normalizarIconeLocal(dados.icone);
+        dados.icone = iconeNormalizado || String(dados.avatar || '');
+        dados.semIconeBase = !iconeNormalizado;
         enviarStats(sala);
         enviarTops(sala);
         enviarEstadoCronometro(sala);
