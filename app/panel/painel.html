@@ -315,7 +315,7 @@
 
     .tops-cores-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 10px;
       padding-top: 8px;
       border-top: 1px solid var(--border-subtle);
@@ -326,7 +326,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
     }
@@ -923,7 +923,7 @@
     <div class="nav-spacer"></div>
 
     <button class="nav-btn" data-pagina="config" onclick="abrirPagina('config', this)" title="Personalizar aparência do painel">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
       Config
     </button>
   </aside>
@@ -1144,7 +1144,7 @@
       <div class="card tops-toolbar">
         <div>
           <h3>Overlays de Rankings (Tops Independentes)</h3>
-          <p class="dica" style="margin-top: 0;">Ajuste proporção, opacidade, 8 fontes (incluindo pixeladas), aura, presets e resets separados em tempo real.</p>
+          <p class="dica" style="margin-top: 0;">Ajuste proporção, opacidade, cores dos cards por posição (Top 1, 2 e 3), estilos de aura/brilho e resets separados em tempo real.</p>
         </div>
         <div class="linha">
           <button type="button" class="acao" onclick="testarAmbosTops()">▶ Testar Overlays</button>
@@ -1186,6 +1186,17 @@
               <option value="'VT323', monospace">Terminal Pixel (VT323)</option>
               <option value="'Chakra Petch', sans-serif">Cyber / Tech (Chakra)</option>
               <option value="'Arial Black', sans-serif">Forte (Arial Black)</option>
+            </select>
+          </div>
+
+          <div class="campo-estilo">
+            <label for="top-cfg-estilo-aura">Estilo da Aura / Brilho</label>
+            <select id="top-cfg-estilo-aura" onchange="aoAlterarEstiloAuraTops()">
+              <option value="classica">Clássica (Radial)</option>
+              <option value="suave">Suave (Difusa)</option>
+              <option value="anel">Anel Clássico</option>
+              <option value="pixel">Pixel / Retrô</option>
+              <option value="nenhuma">Sem Aura</option>
             </select>
           </div>
 
@@ -1232,8 +1243,16 @@
 
         <div class="tops-cores-grid">
           <div class="cor-item">
-            <label for="top-cfg-cor-top1">Borda Top 1</label>
+            <label for="top-cfg-cor-top1">Card Top 1</label>
             <input type="color" id="top-cfg-cor-top1" value="#fbbf24" oninput="aoAlterarConfigTops()" />
+          </div>
+          <div class="cor-item">
+            <label for="top-cfg-cor-top2">Card Top 2</label>
+            <input type="color" id="top-cfg-cor-top2" value="#94a3b8" oninput="aoAlterarConfigTops()" />
+          </div>
+          <div class="cor-item">
+            <label for="top-cfg-cor-top3">Card Top 3</label>
+            <input type="color" id="top-cfg-cor-top3" value="#c2652d" oninput="aoAlterarConfigTops()" />
           </div>
           <div class="cor-item">
             <label for="top-cfg-cor-neon">Neon de Subida</label>
@@ -1253,7 +1272,7 @@
           <div class="linha">
             <span class="dica" style="margin: 0;" id="aviso-cfg-tops">Editando: <strong>Top Curtidas</strong></span>
             <label class="check-estilo" style="margin-left: 10px;">
-              <input type="checkbox" id="top-cfg-aura" checked onchange="aoAlterarConfigTops()" />
+              <input type="checkbox" id="top-cfg-aura" checked onchange="aoAlterarCheckAuraTops()" />
               Mostrar aura / brilho
             </label>
           </div>
@@ -1874,7 +1893,10 @@
         opacidade: 86,
         fonte: "'Fredoka', 'Outfit', sans-serif",
         mostrarAura: true,
+        estiloAura: 'classica',
         corTop1: '#fbbf24',
+        corTop2: '#94a3b8',
+        corTop3: '#c2652d',
         corNeon: '#ff2e93',
         corTexto: '#f8fafc',
         corValor: '#ffffff'
@@ -1890,7 +1912,10 @@
         opacidade: 86,
         fonte: "'Fredoka', 'Outfit', sans-serif",
         mostrarAura: true,
+        estiloAura: 'classica',
         corTop1: '#fbbf24',
+        corTop2: '#94a3b8',
+        corTop3: '#c2652d',
         corNeon: '#fde047',
         corTexto: '#f8fafc',
         corValor: '#fde68a'
@@ -1899,10 +1924,10 @@
 
     const PRESETS_TOPS = {
       padrao:    { ...CFG_TOPS_PADRAO.likes },
-      minecraft: { quantidade: 10, largura: 296, alturaCard: 46, espaco: 6, avatarSize: 34, nomeSize: 12.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Silkscreen', monospace", mostrarAura: false, corTop1: '#4ade80', corNeon: '#22c55e', corTexto: '#ecfdf5', corValor: '#86efac' },
-      arcade:    { quantidade: 8,  largura: 300, alturaCard: 48, espaco: 7, avatarSize: 36, nomeSize: 11.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Press Start 2P', monospace", mostrarAura: true, corTop1: '#fde047', corNeon: '#38bdf8', corTexto: '#f8fafc', corValor: '#fde047' },
-      neon:      { quantidade: 10, largura: 286, alturaCard: 45, espaco: 6, avatarSize: 34, nomeSize: 13.5, nomeOffsetY: 0, opacidade: 84, fonte: "'Chakra Petch', sans-serif", mostrarAura: true, corTop1: '#f472b6', corNeon: '#c084fc', corTexto: '#fdf4ff', corValor: '#f5d0fe' },
-      limpo:     { quantidade: 6,  largura: 270, alturaCard: 42, espaco: 5, avatarSize: 32, nomeSize: 13,   nomeOffsetY: 0, opacidade: 45, fonte: "'Outfit', 'Segoe UI', sans-serif", mostrarAura: false, corTop1: '#e2e8f0', corNeon: '#60a5fa', corTexto: '#f8fafc', corValor: '#ffffff' }
+      minecraft: { quantidade: 10, largura: 296, alturaCard: 46, espaco: 6, avatarSize: 34, nomeSize: 12.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Silkscreen', monospace", mostrarAura: true, estiloAura: 'pixel', corTop1: '#4ade80', corTop2: '#64748b', corTop3: '#b45309', corNeon: '#22c55e', corTexto: '#ecfdf5', corValor: '#86efac' },
+      arcade:    { quantidade: 8,  largura: 300, alturaCard: 48, espaco: 7, avatarSize: 36, nomeSize: 11.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Press Start 2P', monospace", mostrarAura: true, estiloAura: 'anel', corTop1: '#fde047', corTop2: '#cbd5e1', corTop3: '#fb923c', corNeon: '#38bdf8', corTexto: '#f8fafc', corValor: '#fde047' },
+      neon:      { quantidade: 10, largura: 286, alturaCard: 45, espaco: 6, avatarSize: 34, nomeSize: 13.5, nomeOffsetY: 0, opacidade: 84, fonte: "'Chakra Petch', sans-serif", mostrarAura: true, estiloAura: 'classica', corTop1: '#f472b6', corTop2: '#94a3b8', corTop3: '#c2652d', corNeon: '#c084fc', corTexto: '#fdf4ff', corValor: '#f5d0fe' },
+      limpo:     { quantidade: 6,  largura: 270, alturaCard: 42, espaco: 5, avatarSize: 32, nomeSize: 13,   nomeOffsetY: 0, opacidade: 45, fonte: "'Outfit', 'Segoe UI', sans-serif", mostrarAura: true, estiloAura: 'suave', corTop1: '#e2e8f0', corTop2: '#94a3b8', corTop3: '#64748b', corNeon: '#60a5fa', corTexto: '#f8fafc', corValor: '#ffffff' }
     };
 
     let configTops = JSON.parse(JSON.stringify(CFG_TOPS_PADRAO));
@@ -1922,7 +1947,11 @@
 
     function preencherControlesConfigTops() {
       const c = configTops[alvoCfgTops];
+      const auraAtiva = c.mostrarAura !== false;
+      const estiloAura = auraAtiva ? (c.estiloAura || 'classica') : 'nenhuma';
+
       document.getElementById('top-cfg-fonte').value = c.fonte || CFG_TOPS_PADRAO.likes.fonte;
+      document.getElementById('top-cfg-estilo-aura').value = estiloAura;
       document.getElementById('top-cfg-opacidade').value = c.opacidade ?? 86;
       document.getElementById('top-cfg-qtd').value = c.quantidade;
       document.getElementById('top-cfg-largura').value = c.largura;
@@ -1931,11 +1960,13 @@
       document.getElementById('top-cfg-avatar').value = c.avatarSize;
       document.getElementById('top-cfg-nome-tam').value = c.nomeSize;
       document.getElementById('top-cfg-nome-y').value = c.nomeOffsetY;
-      document.getElementById('top-cfg-aura').checked = c.mostrarAura !== false;
-      document.getElementById('top-cfg-cor-top1').value = c.corTop1;
-      document.getElementById('top-cfg-cor-neon').value = c.corNeon;
-      document.getElementById('top-cfg-cor-texto').value = c.corTexto;
-      document.getElementById('top-cfg-cor-valor').value = c.corValor;
+      document.getElementById('top-cfg-aura').checked = auraAtiva;
+      document.getElementById('top-cfg-cor-top1').value = c.corTop1 || '#fbbf24';
+      document.getElementById('top-cfg-cor-top2').value = c.corTop2 || '#94a3b8';
+      document.getElementById('top-cfg-cor-top3').value = c.corTop3 || '#c2652d';
+      document.getElementById('top-cfg-cor-neon').value = c.corNeon || '#ff2e93';
+      document.getElementById('top-cfg-cor-texto').value = c.corTexto || '#f8fafc';
+      document.getElementById('top-cfg-cor-valor').value = c.corValor || '#ffffff';
 
       document.getElementById('lbl-top-opacidade').textContent = `${c.opacidade ?? 86}%`;
       document.getElementById('lbl-top-qtd').textContent = `Top ${c.quantidade}`;
@@ -1982,9 +2013,34 @@
       enviarEvento({ tipo: 'atualizar_config_tops', config: configTops });
     }
 
+    function aoAlterarEstiloAuraTops() {
+      const estilo = document.getElementById('top-cfg-estilo-aura').value;
+      const checkAura = document.getElementById('top-cfg-aura');
+      if (estilo === 'nenhuma') {
+        checkAura.checked = false;
+      } else {
+        checkAura.checked = true;
+      }
+      aoAlterarConfigTops();
+    }
+
+    function aoAlterarCheckAuraTops() {
+      const checked = document.getElementById('top-cfg-aura').checked;
+      const selectAura = document.getElementById('top-cfg-estilo-aura');
+      if (!checked) {
+        selectAura.value = 'nenhuma';
+      } else if (selectAura.value === 'nenhuma') {
+        selectAura.value = 'classica';
+      }
+      aoAlterarConfigTops();
+    }
+
     function aoAlterarConfigTops() {
+      const estiloAura = document.getElementById('top-cfg-estilo-aura').value;
+      const mostrarAura = document.getElementById('top-cfg-aura').checked && estiloAura !== 'nenhuma';
       const novo = {
         fonte: document.getElementById('top-cfg-fonte').value,
+        estiloAura: mostrarAura ? (estiloAura === 'nenhuma' ? 'classica' : estiloAura) : 'nenhuma',
         opacidade: Number(document.getElementById('top-cfg-opacidade').value),
         quantidade: Number(document.getElementById('top-cfg-qtd').value),
         largura: Number(document.getElementById('top-cfg-largura').value),
@@ -1993,8 +2049,10 @@
         avatarSize: Number(document.getElementById('top-cfg-avatar').value),
         nomeSize: Number(document.getElementById('top-cfg-nome-tam').value),
         nomeOffsetY: Number(document.getElementById('top-cfg-nome-y').value),
-        mostrarAura: document.getElementById('top-cfg-aura').checked,
+        mostrarAura,
         corTop1: document.getElementById('top-cfg-cor-top1').value,
+        corTop2: document.getElementById('top-cfg-cor-top2').value,
+        corTop3: document.getElementById('top-cfg-cor-top3').value,
         corNeon: document.getElementById('top-cfg-cor-neon').value,
         corTexto: document.getElementById('top-cfg-cor-texto').value,
         corValor: document.getElementById('top-cfg-cor-valor').value

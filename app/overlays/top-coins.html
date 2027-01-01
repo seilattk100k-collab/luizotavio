@@ -21,6 +21,8 @@
       --top-opacidade: 0.86;
       --top-fonte: 'Fredoka', 'Outfit', sans-serif;
       --top-cor-top1: #fbbf24;
+      --top-cor-top2: #94a3b8;
+      --top-cor-top3: #c2652d;
       --top-cor-neon: #fde047;
       --top-cor-texto: #f8fafc;
       --top-cor-valor: #fde68a;
@@ -77,7 +79,7 @@
       margin-top: 4px;
       background: linear-gradient(
         90deg,
-        rgba(217, 155, 22, calc(var(--top-opacidade) * 0.52)) 0%,
+        color-mix(in srgb, var(--top-cor-top1) 48%, transparent) 0%,
         rgba(28, 22, 12, calc(var(--top-opacidade) * 0.96)) 100%
       );
       border-color: var(--top-cor-top1);
@@ -88,19 +90,19 @@
     .item.top2 {
       background: linear-gradient(
         90deg,
-        rgba(148, 163, 184, calc(var(--top-opacidade) * 0.42)) 0%,
+        color-mix(in srgb, var(--top-cor-top2) 40%, transparent) 0%,
         rgba(18, 24, 38, calc(var(--top-opacidade) * 0.96)) 100%
       );
-      border-color: rgba(226, 232, 240, 0.72);
+      border-color: color-mix(in srgb, var(--top-cor-top2) 78%, #ffffff);
     }
 
     .item.top3 {
       background: linear-gradient(
         90deg,
-        rgba(194, 101, 45, calc(var(--top-opacidade) * 0.46)) 0%,
+        color-mix(in srgb, var(--top-cor-top3) 44%, transparent) 0%,
         rgba(24, 16, 12, calc(var(--top-opacidade) * 0.96)) 100%
       );
-      border-color: rgba(251, 146, 60, 0.72);
+      border-color: color-mix(in srgb, var(--top-cor-top3) 78%, #ffffff);
     }
 
     .item.pulso-item { animation: pulsoLinha 0.38s ease-out; }
@@ -176,8 +178,8 @@
     }
 
     .item.top1 .pos { color: var(--top-cor-top1); font-size: 14px; }
-    .item.top2 .pos { color: #f1f5f9; }
-    .item.top3 .pos { color: #fdba74; }
+    .item.top2 .pos { color: color-mix(in srgb, var(--top-cor-top2) 55%, #ffffff); }
+    .item.top3 .pos { color: color-mix(in srgb, var(--top-cor-top3) 55%, #ffffff); }
 
     .avatar-wrap {
       position: relative;
@@ -191,7 +193,7 @@
       height: var(--top-avatar-top1);
     }
 
-    .avatar-wrap.aura-ativa::before {
+    .avatar-wrap.aura-ativa.aura-classica::before {
       content: '';
       position: absolute;
       inset: -5px;
@@ -208,6 +210,39 @@
       pointer-events: none;
     }
 
+    .avatar-wrap.aura-ativa.aura-suave::before {
+      content: '';
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--top-cor-top1) 58%, transparent) 0%, transparent 75%);
+      filter: blur(6px);
+      z-index: 0;
+      animation: auraSuave 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .avatar-wrap.aura-ativa.aura-anel::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid var(--top-cor-top1);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--top-cor-top1) 70%, transparent);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .avatar-wrap.aura-ativa.aura-pixel::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 2px;
+      border: 2px dashed var(--top-cor-top1);
+      z-index: 2;
+      pointer-events: none;
+    }
+
     .avatar-wrap.aura-ativa .avatar {
       border-color: var(--top-cor-neon) !important;
       box-shadow:
@@ -218,6 +253,11 @@
     @keyframes auraAvatar {
       0%, 100% { transform: scale(0.95); opacity: 0.78; }
       50%      { transform: scale(1.12); opacity: 1; }
+    }
+
+    @keyframes auraSuave {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 0.85; }
     }
 
     .avatar {
@@ -240,8 +280,8 @@
     }
 
     .item.top1 .avatar { border-color: var(--top-cor-top1); }
-    .item.top2 .avatar { border-color: #e2e8f0; }
-    .item.top3 .avatar { border-color: #fb923c; }
+    .item.top2 .avatar { border-color: var(--top-cor-top2); }
+    .item.top3 .avatar { border-color: var(--top-cor-top3); }
 
     .avatar img {
       width: 100%;
@@ -412,6 +452,7 @@
 
     let limiteQuantidade = 10;
     let mostrarAura = true;
+    let estiloAura = 'classica';
     let usandoDemo = false;
     let ultimoAtualizadoKey = '';
     let ultimoDelta = 0;
@@ -450,8 +491,12 @@
         root.setProperty('--top-fonte', normalizarFonte(cfg.fonte));
       }
 
+      if (cfg.estiloAura) {
+        estiloAura = String(cfg.estiloAura);
+      }
+
       if (typeof cfg.mostrarAura === 'boolean') {
-        mostrarAura = cfg.mostrarAura;
+        mostrarAura = cfg.mostrarAura && estiloAura !== 'nenhuma';
         if (!mostrarAura) {
           auraTop1Ate = 0;
           if (timerFimAura) {
@@ -459,6 +504,8 @@
             timerFimAura = null;
           }
         }
+      } else if (estiloAura === 'nenhuma') {
+        mostrarAura = false;
       }
 
       limiteQuantidade = qtd;
@@ -473,6 +520,8 @@
       root.setProperty('--top-nome-y', `${nomeY}px`);
 
       if (cfg.corTop1) root.setProperty('--top-cor-top1', String(cfg.corTop1));
+      if (cfg.corTop2) root.setProperty('--top-cor-top2', String(cfg.corTop2));
+      if (cfg.corTop3) root.setProperty('--top-cor-top3', String(cfg.corTop3));
       if (cfg.corNeon) root.setProperty('--top-cor-neon', String(cfg.corNeon));
       if (cfg.corTexto) root.setProperty('--top-cor-texto', String(cfg.corTexto));
       if (cfg.corValor) root.setProperty('--top-cor-valor', String(cfg.corValor));
@@ -538,7 +587,7 @@
     }
 
     function dispararAuraTop1() {
-      if (!mostrarAura || noAnim) return;
+      if (!mostrarAura || estiloAura === 'nenhuma' || noAnim) return;
       auraTop1Ate = Date.now() + DURACAO_AURA_TOP1_MS;
       if (timerFimAura) clearTimeout(timerFimAura);
       timerFimAura = setTimeout(() => {
@@ -675,7 +724,7 @@
         top1AtualKey = novoTop1Key;
         dispararAuraTop1();
       }
-      const auraAtivaAgora = mostrarAura && !noAnim && agora < auraTop1Ate;
+      const auraAtivaAgora = mostrarAura && estiloAura !== 'nenhuma' && !noAnim && agora < auraTop1Ate;
 
       const frag = document.createDocumentFragment();
 
@@ -708,7 +757,7 @@
         const avatarWrap = document.createElement('div');
         avatarWrap.className = 'avatar-wrap';
         if (rank === 1) {
-          if (auraAtivaAgora) avatarWrap.classList.add('aura-ativa');
+          if (auraAtivaAgora) avatarWrap.classList.add('aura-ativa', `aura-${estiloAura}`);
           avatarWrap.appendChild(criarIconeCoroa());
         }
 
