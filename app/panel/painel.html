@@ -5,7 +5,7 @@
   <title>SL Infinite — Painel de Controle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@500;700&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-base: #090a10;
@@ -300,9 +300,16 @@
       flex-wrap: wrap;
     }
 
+    .tops-presets-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     .tops-editor-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px 16px;
     }
 
@@ -1014,7 +1021,7 @@
                     <option value="'Fredoka', 'Segoe UI', sans-serif">Cartoon (Fredoka)</option>
                     <option value="'Press Start 2P', monospace">Pixel / Minecraft</option>
                     <option value="'Arial Black', sans-serif">Forte (Arial Black)</option>
-                    <option value="'Poppins', 'Segoe UI', sans-serif">Moderna (Poppins)</option>
+                    <option value="'Outfit', 'Segoe UI', sans-serif">Moderna (Outfit)</option>
                     <option value="'Courier New', monospace">Digital (Mono)</option>
                     <option value="'Segoe UI', Arial, sans-serif">Padrão (Segoe UI)</option>
                   </select>
@@ -1136,13 +1143,15 @@
     <section id="pagina-tops" class="pagina">
       <div class="card tops-toolbar">
         <div>
-          <h3>Overlays de Rankings (Tops Personalizáveis)</h3>
-          <p class="dica" style="margin-top: 0;">Ajuste proporção, cards, foto, nome, quantidade e cores em tempo real. As mudanças vão para a prévia e para o OBS / TikTok LIVE Studio.</p>
+          <h3>Overlays de Rankings (Tops Independentes)</h3>
+          <p class="dica" style="margin-top: 0;">Ajuste proporção, opacidade, 8 fontes (incluindo pixeladas), aura, presets e resets separados em tempo real.</p>
         </div>
         <div class="linha">
           <button type="button" class="acao" onclick="testarAmbosTops()">▶ Testar Overlays</button>
           <button type="button" class="acao cinza" onclick="recarregarPreviewsTops()">Recarregar prévias</button>
-          <button type="button" class="acao vermelho" onclick="resetarTops()">Zerar Tops</button>
+          <button type="button" class="acao vermelho" onclick="resetarTopLikes()">Zerar Likes</button>
+          <button type="button" class="acao vermelho" onclick="resetarTopCoins()">Zerar Coins</button>
+          <button type="button" class="acao vermelho" onclick="resetarTops()">Zerar Ambos</button>
         </div>
       </div>
 
@@ -1152,13 +1161,39 @@
             <button type="button" class="aba ativa" id="tab-cfg-likes" onclick="selecionarAlvoConfigTops('likes')">Editar Top Curtidas</button>
             <button type="button" class="aba" id="tab-cfg-coins" onclick="selecionarAlvoConfigTops('coins')">Editar Top Coins</button>
           </div>
+          <div class="tops-presets-bar">
+            <button type="button" class="preset-timer-btn" onclick="aplicarPresetTop('padrao')">Padrão</button>
+            <button type="button" class="preset-timer-btn" onclick="aplicarPresetTop('minecraft')">Pixel MC</button>
+            <button type="button" class="preset-timer-btn" onclick="aplicarPresetTop('arcade')">Arcade</button>
+            <button type="button" class="preset-timer-btn" onclick="aplicarPresetTop('neon')">Neon</button>
+            <button type="button" class="preset-timer-btn" onclick="aplicarPresetTop('limpo')">Limpo</button>
+          </div>
           <label class="check-estilo">
             <input type="checkbox" id="top-cfg-ambos" />
-            Aplicar ajustes nos dois ao mesmo tempo
+            Aplicar nos dois
           </label>
         </div>
 
         <div class="tops-editor-grid">
+          <div class="campo-estilo">
+            <label for="top-cfg-fonte">Fonte do Ranking</label>
+            <select id="top-cfg-fonte" onchange="aoAlterarConfigTops()">
+              <option value="'Fredoka', 'Outfit', sans-serif">Cartoon (Fredoka)</option>
+              <option value="'Outfit', 'Segoe UI', sans-serif">Moderna (Outfit)</option>
+              <option value="'Silkscreen', monospace">Pixel Silkscreen</option>
+              <option value="'Press Start 2P', monospace">Pixel 8-Bit (Press Start)</option>
+              <option value="'Pixelify Sans', sans-serif">Pixelify Sans</option>
+              <option value="'VT323', monospace">Terminal Pixel (VT323)</option>
+              <option value="'Chakra Petch', sans-serif">Cyber / Tech (Chakra)</option>
+              <option value="'Arial Black', sans-serif">Forte (Arial Black)</option>
+            </select>
+          </div>
+
+          <div class="campo-estilo">
+            <label for="top-cfg-opacidade"><span>Opacidade do Fundo</span><span id="lbl-top-opacidade">86%</span></label>
+            <input type="range" id="top-cfg-opacidade" min="0" max="100" value="86" oninput="aoAlterarConfigTops()" />
+          </div>
+
           <div class="campo-estilo">
             <label for="top-cfg-qtd"><span>Quantidade de Tops</span><span id="lbl-top-qtd">Top 10</span></label>
             <input type="range" id="top-cfg-qtd" min="3" max="10" value="10" oninput="aoAlterarConfigTops()" />
@@ -1215,7 +1250,13 @@
         </div>
 
         <div class="tops-editor-rodape">
-          <span class="dica" style="margin: 0;" id="aviso-cfg-tops">Editando: <strong>Top Curtidas</strong></span>
+          <div class="linha">
+            <span class="dica" style="margin: 0;" id="aviso-cfg-tops">Editando: <strong>Top Curtidas</strong></span>
+            <label class="check-estilo" style="margin-left: 10px;">
+              <input type="checkbox" id="top-cfg-aura" checked onchange="aoAlterarConfigTops()" />
+              Mostrar aura / brilho
+            </label>
+          </div>
           <div class="linha">
             <button type="button" class="acao cinza" onclick="restaurarConfigTopsPadrao()">Restaurar Padrão</button>
           </div>
@@ -1497,10 +1538,10 @@
     const PRESETS_TIMER = {
       azul:      { ...ESTILO_PADRAO },
       minecraft: { fonte: "'Press Start 2P', monospace", tamanho: 34, corTexto: '#f8fafc', corFundo: '#166534', corBorda: '#4ade80', opacidadeFundo: 95, bordaArredondada: 6, mostrarFundo: true },
-      neon:      { fonte: "'Poppins', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#f5d0fe', corFundo: '#4c1d95', corBorda: '#e879f9', opacidadeFundo: 90, bordaArredondada: 22, mostrarFundo: true },
+      neon:      { fonte: "'Outfit', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#f5d0fe', corFundo: '#4c1d95', corBorda: '#e879f9', opacidadeFundo: 90, bordaArredondada: 22, mostrarFundo: true },
       fogo:      { fonte: "'Arial Black', sans-serif", tamanho: 48, corTexto: '#fef08a', corFundo: '#9a3412', corBorda: '#fb923c', opacidadeFundo: 95, bordaArredondada: 14, mostrarFundo: true },
       dourado:   { fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#fefce8', corFundo: '#713f12', corBorda: '#facc15', opacidadeFundo: 92, bordaArredondada: 18, mostrarFundo: true },
-      minimal:   { fonte: "'Poppins', 'Segoe UI', sans-serif", tamanho: 56, corTexto: '#ffffff', corFundo: '#000000', corBorda: '#ffffff', opacidadeFundo: 0, bordaArredondada: 0, mostrarFundo: false }
+      minimal:   { fonte: "'Outfit', 'Segoe UI', sans-serif", tamanho: 56, corTexto: '#ffffff', corFundo: '#000000', corBorda: '#ffffff', opacidadeFundo: 0, bordaArredondada: 0, mostrarFundo: false }
     };
     const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', tops: 'Tops', config: 'Configurações do Painel' };
 
@@ -1723,7 +1764,6 @@
     const urlOverlayInput = document.getElementById('url-overlay');
     if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
 
-    // Configuração independente dos overlays de Top (Curtidas e Coins)
     const widgetIdTopLikes = `top-likes-${salaId}`;
     const widgetIdTopCoins = `top-coins-${salaId}`;
     const baseHttpOrigem = isFile ? 'http://localhost:8080' : window.location.origin;
@@ -1806,12 +1846,21 @@
       window.open(url, '_blank');
     }
 
-    function resetarTops() {
-      enviarEvento({ tipo: 'reset_tops' });
-      registrarLog('Comando enviado: Zerar rankings de Tops.');
+    function resetarTopLikes() {
+      enviarEvento({ tipo: 'reset_top_likes' });
+      registrarLog('Comando enviado: Zerar Top Curtidas.');
     }
 
-    // Personalização e teste ao vivo dos Tops
+    function resetarTopCoins() {
+      enviarEvento({ tipo: 'reset_top_coins' });
+      registrarLog('Comando enviado: Zerar Top Coins.');
+    }
+
+    function resetarTops() {
+      enviarEvento({ tipo: 'reset_tops' });
+      registrarLog('Comando enviado: Zerar rankings de Tops (Likes e Coins).');
+    }
+
     const CHAVE_CFG_TOPS = `sl_infinite_cfg_tops_${salaId}`;
     const CFG_TOPS_PADRAO = {
       likes: {
@@ -1822,6 +1871,9 @@
         avatarSize: 34,
         nomeSize: 13.5,
         nomeOffsetY: 0,
+        opacidade: 86,
+        fonte: "'Fredoka', 'Outfit', sans-serif",
+        mostrarAura: true,
         corTop1: '#fbbf24',
         corNeon: '#ff2e93',
         corTexto: '#f8fafc',
@@ -1835,11 +1887,22 @@
         avatarSize: 34,
         nomeSize: 13.5,
         nomeOffsetY: 0,
+        opacidade: 86,
+        fonte: "'Fredoka', 'Outfit', sans-serif",
+        mostrarAura: true,
         corTop1: '#fbbf24',
         corNeon: '#fde047',
         corTexto: '#f8fafc',
         corValor: '#fde68a'
       }
+    };
+
+    const PRESETS_TOPS = {
+      padrao:    { ...CFG_TOPS_PADRAO.likes },
+      minecraft: { quantidade: 10, largura: 296, alturaCard: 46, espaco: 6, avatarSize: 34, nomeSize: 12.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Silkscreen', monospace", mostrarAura: false, corTop1: '#4ade80', corNeon: '#22c55e', corTexto: '#ecfdf5', corValor: '#86efac' },
+      arcade:    { quantidade: 8,  largura: 300, alturaCard: 48, espaco: 7, avatarSize: 36, nomeSize: 11.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Press Start 2P', monospace", mostrarAura: true, corTop1: '#fde047', corNeon: '#38bdf8', corTexto: '#f8fafc', corValor: '#fde047' },
+      neon:      { quantidade: 10, largura: 286, alturaCard: 45, espaco: 6, avatarSize: 34, nomeSize: 13.5, nomeOffsetY: 0, opacidade: 84, fonte: "'Chakra Petch', sans-serif", mostrarAura: true, corTop1: '#f472b6', corNeon: '#c084fc', corTexto: '#fdf4ff', corValor: '#f5d0fe' },
+      limpo:     { quantidade: 6,  largura: 270, alturaCard: 42, espaco: 5, avatarSize: 32, nomeSize: 13,   nomeOffsetY: 0, opacidade: 45, fonte: "'Outfit', 'Segoe UI', sans-serif", mostrarAura: false, corTop1: '#e2e8f0', corNeon: '#60a5fa', corTexto: '#f8fafc', corValor: '#ffffff' }
     };
 
     let configTops = JSON.parse(JSON.stringify(CFG_TOPS_PADRAO));
@@ -1859,6 +1922,8 @@
 
     function preencherControlesConfigTops() {
       const c = configTops[alvoCfgTops];
+      document.getElementById('top-cfg-fonte').value = c.fonte || CFG_TOPS_PADRAO.likes.fonte;
+      document.getElementById('top-cfg-opacidade').value = c.opacidade ?? 86;
       document.getElementById('top-cfg-qtd').value = c.quantidade;
       document.getElementById('top-cfg-largura').value = c.largura;
       document.getElementById('top-cfg-altura').value = c.alturaCard;
@@ -1866,11 +1931,13 @@
       document.getElementById('top-cfg-avatar').value = c.avatarSize;
       document.getElementById('top-cfg-nome-tam').value = c.nomeSize;
       document.getElementById('top-cfg-nome-y').value = c.nomeOffsetY;
+      document.getElementById('top-cfg-aura').checked = c.mostrarAura !== false;
       document.getElementById('top-cfg-cor-top1').value = c.corTop1;
       document.getElementById('top-cfg-cor-neon').value = c.corNeon;
       document.getElementById('top-cfg-cor-texto').value = c.corTexto;
       document.getElementById('top-cfg-cor-valor').value = c.corValor;
 
+      document.getElementById('lbl-top-opacidade').textContent = `${c.opacidade ?? 86}%`;
       document.getElementById('lbl-top-qtd').textContent = `Top ${c.quantidade}`;
       document.getElementById('lbl-top-largura').textContent = `${c.largura}px`;
       document.getElementById('lbl-top-altura').textContent = `${c.alturaCard}px`;
@@ -1899,8 +1966,26 @@
       }
     }
 
+    function aplicarPresetTop(nome) {
+      const preset = PRESETS_TOPS[nome];
+      if (!preset) return;
+      const aplicarNosDois = document.getElementById('top-cfg-ambos').checked;
+      if (aplicarNosDois) {
+        configTops.likes = { ...preset };
+        configTops.coins = { ...preset };
+      } else {
+        configTops[alvoCfgTops] = { ...preset };
+      }
+      preencherControlesConfigTops();
+      salvarConfigTopsLocal();
+      enviarConfigTopsParaPreviews();
+      enviarEvento({ tipo: 'atualizar_config_tops', config: configTops });
+    }
+
     function aoAlterarConfigTops() {
       const novo = {
+        fonte: document.getElementById('top-cfg-fonte').value,
+        opacidade: Number(document.getElementById('top-cfg-opacidade').value),
         quantidade: Number(document.getElementById('top-cfg-qtd').value),
         largura: Number(document.getElementById('top-cfg-largura').value),
         alturaCard: Number(document.getElementById('top-cfg-altura').value),
@@ -1908,6 +1993,7 @@
         avatarSize: Number(document.getElementById('top-cfg-avatar').value),
         nomeSize: Number(document.getElementById('top-cfg-nome-tam').value),
         nomeOffsetY: Number(document.getElementById('top-cfg-nome-y').value),
+        mostrarAura: document.getElementById('top-cfg-aura').checked,
         corTop1: document.getElementById('top-cfg-cor-top1').value,
         corNeon: document.getElementById('top-cfg-cor-neon').value,
         corTexto: document.getElementById('top-cfg-cor-texto').value,

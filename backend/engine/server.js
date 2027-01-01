@@ -189,6 +189,60 @@ function criarRegrasTempoPadrao() {
   };
 }
 
+function criarConfigTopsPadrao() {
+  return {
+    likes: {
+      quantidade: 10,
+      largura: 280,
+      alturaCard: 44,
+      espaco: 6,
+      avatarSize: 34,
+      nomeSize: 13.5,
+      nomeOffsetY: 0,
+      opacidade: 86,
+      fonte: "'Fredoka', 'Outfit', sans-serif",
+      mostrarAura: true,
+      corTop1: '#fbbf24',
+      corNeon: '#ff2e93',
+      corTexto: '#f8fafc',
+      corValor: '#ffffff'
+    },
+    coins: {
+      quantidade: 10,
+      largura: 280,
+      alturaCard: 44,
+      espaco: 6,
+      avatarSize: 34,
+      nomeSize: 13.5,
+      nomeOffsetY: 0,
+      opacidade: 86,
+      fonte: "'Fredoka', 'Outfit', sans-serif",
+      mostrarAura: true,
+      corTop1: '#fbbf24',
+      corNeon: '#fde047',
+      corTexto: '#f8fafc',
+      corValor: '#fde68a'
+    }
+  };
+}
+
+function mesclarConfigTops(atual, novo) {
+  const padrao = criarConfigTopsPadrao();
+  const baseLikes = { ...padrao.likes, ...(atual?.likes || {}) };
+  const baseCoins = { ...padrao.coins, ...(atual?.coins || {}) };
+
+  if (novo && typeof novo === 'object') {
+    if (novo.likes && typeof novo.likes === 'object') {
+      Object.assign(baseLikes, novo.likes);
+    }
+    if (novo.coins && typeof novo.coins === 'object') {
+      Object.assign(baseCoins, novo.coins);
+    }
+  }
+
+  return { likes: baseLikes, coins: baseCoins };
+}
+
 function arquivoEstadoSala(salaId) {
   const seguro = String(salaId || 'padrao').replace(/[^a-zA-Z0-9_-]/g, '_') || 'padrao';
   return path.join(pastaEstadosSalas, `${seguro}.json`);
@@ -219,6 +273,7 @@ function salvarEstadoSalaAgora(sala) {
       acumuladorDecimal: sala.acumuladorDecimal,
       regrasTempo: sala.regrasTempo,
       estiloTimer: sala.estiloTimer,
+      configTops: sala.configTops,
       statsLive: sala.statsLive,
       tops: sala.tops
     };
@@ -326,6 +381,7 @@ function obterSala(salaId) {
       timerResgate: null,
       resgateAtivo: false,
       estiloTimer: { ...criarEstiloPadrao(), ...(salvo?.estiloTimer || {}) },
+      configTops: mesclarConfigTops(criarConfigTopsPadrao(), salvo?.configTops),
       tops: {
         curtidas: Array.isArray(salvo?.tops?.curtidas) ? salvo.tops.curtidas : [],
         presentes: Array.isArray(salvo?.tops?.presentes) ? salvo.tops.presentes : []
@@ -404,6 +460,10 @@ function enviarStats(sala) {
 
 function enviarTops(sala) {
   enviarParaSala(sala, { tipo: 'estado_tops', tops: sala.tops });
+}
+
+function enviarConfigTops(sala) {
+  enviarParaSala(sala, { tipo: 'config_tops', config: sala.configTops });
 }
 
 function enviarEstiloTimer(sala) {
@@ -978,6 +1038,7 @@ const server = http.createServer(async (req, res) => {
       cronometro: sala.cronometro,
       regrasTempo: sala.regrasTempo,
       estiloTimer: sala.estiloTimer,
+      configTops: sala.configTops,
       statsLive: sala.statsLive,
       tops: sala.tops
     });
@@ -1200,6 +1261,7 @@ wss.on('connection', (ws, req) => {
   }));
   ws.send(JSON.stringify({ tipo: 'stats_live', stats: sala.statsLive }));
   ws.send(JSON.stringify({ tipo: 'estado_tops', tops: sala.tops }));
+  ws.send(JSON.stringify({ tipo: 'config_tops', config: sala.configTops }));
   ws.send(JSON.stringify({
     tipo: 'save_status',
     salaId: sala.id,
@@ -1292,6 +1354,37 @@ wss.on('connection', (ws, req) => {
         agendarSaveSala(sala, 100);
         enviarParaSala(sala, { tipo: 'reset_tops' });
         console.log(`[TOPS][${sala.id}] Rankings zerados.`);
+        return;
+      }
+
+      if (dados.tipo === 'reset_top_likes') {
+        sala.tops.curtidas = [];
+        enviarTops(sala);
+        agendarSaveSala(sala, 100);
+        enviarParaSala(sala, { tipo: 'reset_top_likes' });
+        console.log(`[TOPS][${sala.id}] Top Curtidas zerado.`);
+        return;
+      }
+
+      if (dados.tipo === 'reset_top_coins') {
+        sala.tops.presentes = [];
+        enviarTops(sala);
+        agendarSaveSala(sala, 100);
+        enviarParaSala(sala, { tipo: 'reset_top_coins' });
+        console.log(`[TOPS][${sala.id}] Top Coins zerado.`);
+        return;
+      }
+
+      if (dados.tipo === 'atualizar_config_tops' && dados.config) {
+        sala.configTops = mesclarConfigTops(sala.configTops, dados.config);
+        enviarConfigTops(sala);
+        agendarSaveSala(sala);
+        return;
+      }
+
+      if (dados.tipo === 'testar_tops') {
+        enviarParaSala(sala, { tipo: 'testar_tops' });
+        console.log(`[TOPS][${sala.id}] Teste de animação disparado.`);
         return;
       }
 
