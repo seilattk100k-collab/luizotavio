@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Combo — SL Infinite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800&family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --combo-largura: 340px;
+      --combo-fonte: 'Fredoka', 'Outfit', sans-serif;
+      --combo-cor-titulo: #fde047;
+      --combo-cor-numero: #ffffff;
+      --combo-cor-nome: #f8fafc;
+      --combo-cor-glow: #f59e0b;
+      --combo-cor-neon: #ff2e93;
+      --combo-opacidade: 0;
+      --combo-escala-pulso: 1.12;
+      --combo-vel-pulso: 0.9s;
+      --combo-avatar: 44px;
+      --combo-icone: 92px;
+      --combo-nome-size: 18px;
+      --combo-numero-size: 40px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: var(--combo-fonte);
+      color: var(--combo-cor-nome);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 18px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .wrap {
+      width: var(--combo-largura);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .wrap.oculto {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .titulo {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--combo-cor-titulo);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+      text-align: center;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .titulo.retro {
+      font-family: 'Silkscreen', 'Press Start 2P', monospace;
+      animation: retroTremer var(--combo-vel-pulso) steps(2, end) infinite;
+    }
+
+    .card-combo {
+      position: relative;
+      width: 100%;
+      padding: 18px 16px 16px;
+      border-radius: 18px;
+      background: rgba(12, 15, 26, var(--combo-opacidade));
+      border: 1.5px solid rgba(255, 255, 255, calc(var(--combo-opacidade) * 0.25));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      overflow: visible;
+    }
+
+    .card-combo.sem-fundo {
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+
+    .frufru-glow {
+      position: absolute;
+      inset: -10px;
+      border-radius: 26px;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 45%,
+        color-mix(in srgb, var(--combo-cor-glow) 36%, transparent) 0%,
+        color-mix(in srgb, var(--combo-cor-neon) 18%, transparent) 48%,
+        transparent 75%
+      );
+      filter: blur(14px);
+      z-index: 0;
+      animation: glowRespirar calc(var(--combo-vel-pulso) * 1.4) ease-in-out infinite;
+    }
+
+    .icone-wrap {
+      position: relative;
+      z-index: 2;
+      width: var(--combo-icone);
+      height: var(--combo-icone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icone-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.72));
+    }
+
+    .icone-fallback {
+      width: 72%;
+      height: 72%;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(253, 224, 71, 0.45);
+    }
+
+    .icone-wrap.pulsar {
+      animation: pulsarCombo var(--combo-vel-pulso) cubic-bezier(0.22, 1.35, 0.36, 1) infinite;
+    }
+
+    .numero-combo {
+      position: relative;
+      z-index: 2;
+      font-size: var(--combo-numero-size);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--combo-cor-numero);
+      font-variant-numeric: tabular-nums;
+      text-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.85),
+        0 0 18px color-mix(in srgb, var(--combo-cor-glow) 75%, transparent);
+    }
+
+    .numero-combo.impacto {
+      animation: impactoNumero 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .usuario-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
+      margin-top: 2px;
+    }
+
+    .avatar {
+      width: var(--combo-avatar);
+      height: var(--combo-avatar);
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--combo-cor-titulo);
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nome-usuario {
+      font-size: var(--combo-nome-size);
+      font-weight: 700;
+      color: var(--combo-cor-nome);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+    }
+
+    .nome-usuario.pulsar {
+      animation: pulsarNome calc(var(--combo-vel-pulso) * 1.1) ease-in-out infinite;
+    }
+
+    .historico-mini {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .historico-mini.visivel {
+      display: flex;
+    }
+
+    .historico-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(248, 250, 252, 0.92);
+      background: rgba(11, 14, 26, 0.65);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .vazio {
+      width: 100%;
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(241, 245, 249, 0.72);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    @keyframes pulsarCombo {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      45%      { transform: scale(var(--combo-escala-pulso)) rotate(-3deg); }
+      75%      { transform: scale(calc(1 + (var(--combo-escala-pulso) - 1) * 0.45)) rotate(2deg); }
+    }
+
+    @keyframes impactoNumero {
+      0%   { transform: scale(0.8); }
+      55%  { transform: scale(1.26); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pulsarNome {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+
+    @keyframes glowRespirar {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50%      { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes retroTremer {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(1px, -1px); }
+    }
+
+    body.no-anim *,
+    body.no-anim *::before,
+    body.no-anim *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="combo-wrap">
+    <div class="titulo" id="combo-titulo">TOP COMBO</div>
+
+    <div class="card-combo sem-fundo" id="combo-card">
+      <div class="frufru-glow" id="combo-glow"></div>
+
+      <div class="icone-wrap pulsar" id="combo-icone-wrap">
+        <div class="icone-fallback" id="combo-icone-fallback">🎁</div>
+        <img id="combo-icone-img" alt="" style="display:none;" />
+      </div>
+
+      <div class="numero-combo" id="combo-numero">x0</div>
+
+      <div class="usuario-row" id="combo-usuario-row">
+        <div class="avatar" id="combo-avatar">?</div>
+        <div class="nome-usuario" id="combo-nome">Aguardando combo (2x+)</div>
+      </div>
+    </div>
+
+    <div class="historico-mini" id="combo-historico"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const salaId = params.get('sala') || 'seila-admin';
+    const isPreview = params.get('preview') === '1' || params.get('mode') === 'preview';
+    const noAnim = params.get('noanim') === '1';
+    if (noAnim) document.body.classList.add('no-anim');
+
+    const cfg = {
+      titulo: 'TOP COMBO',
+      mostrarTitulo: true,
+      mostrarAvatar: true,
+      mostrarGlow: true,
+      mostrarFrufru: true,
+      animacaoRetro: true,
+      manterUltimoCombo: true,
+      tempoOcultarSeg: 8,
+      mostrarHistoricoMini: false,
+      mostrarFundo: false,
+      opacidade: 0,
+      largura: 340,
+      fonte: "'Fredoka', 'Outfit', sans-serif",
+      corTitulo: '#fde047',
+      corNumero: '#ffffff',
+      corNome: '#f8fafc',
+      corGlow: '#f59e0b',
+      corNeon: '#ff2e93'
+    };
+
+    const combosConsolidados = new Map();
+    let comboDestaque = null;
+    let historicoRecente = [];
+    let usandoDemo = false;
+    let timerOcultar = null;
+
+    function chaveCombo(item) {
+      const sala = String(item.sala || salaId).toLowerCase();
+      const user = String(item.usuario || '').trim().toLowerCase();
+      const gift = String(item.presente || '').trim().toLowerCase();
+      const janela = String(item.comboGroupId || item.janelaId || 'sessao').toLowerCase();
+      return `${sala}:${user}:${gift}:${janela}`;
+    }
+
+    function urlSegura(url) {
+      const s = String(url || '').trim();
+      return /^https?:\/\//i.test(s) || s.startsWith('/') ? s : '';
+    }
+
+    function aplicarConfig(novoCfg) {
+      if (!novoCfg || typeof novoCfg !== 'object') return;
+      Object.assign(cfg, novoCfg);
+
+      const root = document.documentElement.style;
+      root.setProperty('--combo-largura', `${Math.max(220, Math.min(540, Number(cfg.largura) || 340))}px`);
+      root.setProperty('--combo-fonte', cfg.fonte || "'Fredoka', 'Outfit', sans-serif");
+      root.setProperty('--combo-cor-titulo', cfg.corTitulo || '#fde047');
+      root.setProperty('--combo-cor-numero', cfg.corNumero || '#ffffff');
+      root.setProperty('--combo-cor-nome', cfg.corNome || '#f8fafc');
+      root.setProperty('--combo-cor-glow', cfg.corGlow || '#f59e0b');
+      root.setProperty('--combo-cor-neon', cfg.corNeon || '#ff2e93');
+
+      const op = Math.max(0, Math.min(1, (Number(cfg.opacidade) || 0) / 100));
+      root.setProperty('--combo-opacidade', String(cfg.mostrarFundo ? op : 0));
+
+      const card = document.getElementById('combo-card');
+      card.classList.toggle('sem-fundo', !cfg.mostrarFundo || op === 0);
+
+      const tituloEl = document.getElementById('combo-titulo');
+      tituloEl.textContent = String(cfg.titulo || 'TOP COMBO');
+      tituloEl.style.display = cfg.mostrarTitulo === false ? 'none' : '';
+      tituloEl.classList.toggle('retro', Boolean(cfg.animacaoRetro) && !noAnim);
+
+      document.getElementById('combo-glow').style.display =
+        (cfg.mostrarGlow !== false && cfg.mostrarFrufru !== false && !noAnim) ? '' : 'none';
+
+      document.getElementById('combo-avatar').style.display = cfg.mostrarAvatar === false ? 'none' : '';
+      document.getElementById('combo-historico').classList.toggle('visivel', Boolean(cfg.mostrarHistoricoMini));
+
+      if (cfg.manterUltimoCombo) {
+        clearTimeout(timerOcultar);
+        document.getElementById('combo-wrap').classList.remove('oculto');
+      } else {
+        agendarOcultarSeNecessario();
+      }
+
+      renderizar();
+    }
+
+    function agendarOcultarSeNecessario() {
+      clearTimeout(timerOcultar);
+      if (cfg.manterUltimoCombo || !comboDestaque) return;
+      const ms = Math.max(2, Number(cfg.tempoOcultarSeg) || 8) * 1000;
+      timerOcultar = setTimeout(() => {
+        document.getElementById('combo-wrap').classList.add('oculto');
+      }, ms);
+    }
+
+    function atualizarEscalaPorStreak(streak) {
+      const s = Number(streak) || 0;
+      let escala = 1.08;
+      let vel = '1.05s';
+      let numSize = '36px';
+      if (s >= 100) { escala = 1.26; vel = '0.45s'; numSize = '50px'; }
+      else if (s >= 30) { escala = 1.20; vel = '0.58s'; numSize = '46px'; }
+      else if (s >= 10) { escala = 1.14; vel = '0.75s'; numSize = '42px'; }
+
+      const root = document.documentElement.style;
+      root.setProperty('--combo-escala-pulso', String(escala));
+      root.setProperty('--combo-vel-pulso', vel);
+      root.setProperty('--combo-numero-size', numSize);
+    }
+
+    function consolidarListaCombos(lista) {
+      if (!Array.isArray(lista)) return;
+      usandoDemo = false;
+
+      for (const raw of lista) {
+        if (!raw) continue;
+        const streak = Math.max(0, Number(raw.streak ?? raw.quantidade ?? raw.combo ?? 0) || 0);
+        if (streak < 2) continue;
+
+        const chave = raw.comboId ? String(raw.comboId) : chaveCombo(raw);
+        const anterior = combosConsolidados.get(chave);
+        const streakFinal = anterior ? Math.max(anterior.streak, streak) : streak;
+
+        combosConsolidados.set(chave, {
+          comboId: chave,
+          usuario: String(raw.usuario || 'Espectador').trim(),
+          avatar: urlSegura(raw.avatar || ''),
+          presente: String(raw.presente || 'Presente').trim(),
+          icone: urlSegura(raw.icone || ''),
+          streak: streakFinal,
+          moedas: Math.max(anterior ? anterior.moedas : 0, Number(raw.moedas) || 0),
+          atualizadoEm: Number(raw.atualizadoEm) || Date.now()
+        });
+      }
+
+      const ordenados = [...combosConsolidados.values()].sort(
+        (a, b) => (b.streak - a.streak) || (b.moedas - a.moedas) || (b.atualizadoEm - a.atualizadoEm)
+      );
+
+      comboDestaque = ordenados[0] || null;
+      historicoRecente = ordenados.slice(1, 4);
+
+      if (comboDestaque) {
+        document.getElementById('combo-wrap').classList.remove('oculto');
+        agendarOcultarSeNecessario();
+      }
+      renderizar();
+    }
+
+    function renderizar() {
+      const imgEl = document.getElementById('combo-icone-img');
+      const fallbackEl = document.getElementById('combo-icone-fallback');
+      const numEl = document.getElementById('combo-numero');
+      const nomeEl = document.getElementById('combo-nome');
+      const avatarEl = document.getElementById('combo-avatar');
+      const histEl = document.getElementById('combo-historico');
+      const iconeWrap = document.getElementById('combo-icone-wrap');
+
+      if (!comboDestaque) {
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = '';
+        fallbackEl.textContent = '🎁';
+        numEl.textContent = 'x0';
+        nomeEl.textContent = 'Aguardando combo (2x+)';
+        avatarEl.textContent = '?';
+        histEl.innerHTML = '';
+        return;
+      }
+
+      atualizarEscalaPorStreak(comboDestaque.streak);
+
+      if (comboDestaque.icone) {
+        imgEl.src = comboDestaque.icone;
+        imgEl.style.display = '';
+        fallbackEl.style.display = 'none';
+      } else {
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = '';
+        fallbackEl.textContent = '🎁';
+      }
+
+      numEl.textContent = `x${comboDestaque.streak}`;
+      if (!noAnim) {
+        numEl.classList.remove('impacto');
+        void numEl.offsetWidth;
+        numEl.classList.add('impacto');
+      }
+
+      nomeEl.textContent = comboDestaque.usuario;
+      nomeEl.classList.toggle('pulsar', Boolean(cfg.animacaoRetro) && !noAnim);
+      iconeWrap.classList.toggle('pulsar', Boolean(cfg.animacaoRetro) && !noAnim);
+
+      const inicial = (comboDestaque.usuario || '?').charAt(0).toUpperCase();
+      avatarEl.innerHTML = '';
+      if (comboDestaque.avatar) {
+        const img = document.createElement('img');
+        img.src = comboDestaque.avatar;
+        img.alt = '';
+        img.onerror = () => { avatarEl.textContent = inicial; };
+        avatarEl.appendChild(img);
+      } else {
+        avatarEl.textContent = inicial;
+      }
+
+      histEl.innerHTML = '';
+      historicoRecente.forEach((h, i) => {
+        const row = document.createElement('div');
+        row.className = 'historico-item';
+        row.textContent = `#${i + 2} ${h.usuario} · ${h.presente} · x${h.streak}`;
+        histEl.appendChild(row);
+      });
+    }
+
+    function resetarCombos() {
+      clearTimeout(timerOcultar);
+      combosConsolidados.clear();
+      comboDestaque = null;
+      historicoRecente = [];
+      usandoDemo = false;
+      document.getElementById('combo-wrap').classList.remove('oculto');
+      renderizar();
+    }
+
+    function carregarDemoPreview() {
+      usandoDemo = true;
+      consolidarListaCombos([
+        { comboId: 'demo-1', usuario: 'Alex_MC', presente: 'Rosa', streak: 34, moedas: 34, atualizadoEm: Date.now() },
+        { comboId: 'demo-2', usuario: 'Steve_BR', presente: 'GG', streak: 12, moedas: 12, atualizadoEm: Date.now() - 5000 }
+      ]);
+    }
+
+    window.addEventListener('message', (ev) => {
+      const d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.tipo === 'config_tops' && d.config) {
+        aplicarConfig(d.config.combo || d.config);
+      } else if (d.tipo === 'testar_tops') {
+        const base = comboDestaque ? comboDestaque.streak : 2;
+        consolidarListaCombos([
+          {
+            comboId: 'teste-combo',
+            usuario: 'Alex_MC',
+            presente: 'GG',
+            streak: base < 2 ? 15 : base + 15,
+            moedas: 15,
+            atualizadoEm: Date.now()
+          }
+        ]);
+      } else if (d.tipo === 'reset_top_combo' || d.tipo === 'reset_tops') {
+        resetarCombos();
+      }
+    });
+
+    const isFile = window.location.protocol === 'file:';
+    const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
+    const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
+
+    let ws = null, timerPing = null, timerReconexao = null;
+    function conectarWS() {
+      if (timerReconexao) clearTimeout(timerReconexao);
+      if (timerPing) clearInterval(timerPing);
+      try { ws = new WebSocket(urlWs); } catch (_) {
+        timerReconexao = setTimeout(conectarWS, 3000);
+        return;
+      }
+      ws.onopen = () => {
+        timerPing = setInterval(() => {
+          if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' }));
+        }, 25000);
+      };
+      ws.onclose = () => {
+        clearInterval(timerPing);
+        timerReconexao = setTimeout(conectarWS, 3000);
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const d = JSON.parse(ev.data);
+          if (!d || d.tipo === 'pong') return;
+          if (d.tipo === 'config_tops' && d.config) aplicarConfig(d.config.combo || d.config);
+          else if (d.tipo === 'estado_tops' && d.tops && Array.isArray(d.tops.combos)) consolidarListaCombos(d.tops.combos);
+          else if (d.tipo === 'ranking_combo' && Array.isArray(d.lista || d.combos)) consolidarListaCombos(d.lista || d.combos);
+          else if (d.tipo === 'reset_top_combo' || d.tipo === 'reset_tops') resetarCombos();
+        } catch (_) {}
+      };
+    }
+
+    if (isPreview) carregarDemoPreview();
+    else renderizar();
+    conectarWS();
+  </script>
+</body>
+</html>
