@@ -27,12 +27,12 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
-      min-width: 360px;
-      padding: 12px 50px 10px;
-      border-radius: 16px;
+      min-width: 380px;
+      padding: 14px 54px 12px;
+      border-radius: 18px;
       background: rgba(37, 99, 235, 1);
       border: 3px solid #60a5fa;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -44,25 +44,85 @@
       letter-spacing: 2px;
       line-height: 1.05;
       color: #f8fafc;
-      text-shadow: 0 5px 0 rgba(15, 23, 42, 0.45), 0 8px 18px rgba(0, 0, 0, 0.55);
-      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+      text-shadow: 0 5px 0 rgba(15, 23, 42, 0.55), 0 8px 20px rgba(0, 0, 0, 0.75);
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.25s ease;
     }
 
+    /* Camada interna da Via Láctea (preto profundo + faixa cósmica + estrelas) */
     #timer-fx-layer {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      overflow: hidden;
+      background: #03040a;
+      transition: opacity 0.35s ease;
     }
 
+    #cronometro.fx-via-lactea {
+      background: #03040a !important;
+      border-color: #a78bfa !important;
+    }
+
+    #cronometro.fx-via-lactea #timer-fx-layer {
+      opacity: 1;
+    }
+
+    .via-lactea-nebula {
+      position: absolute;
+      inset: -45%;
+      background:
+        radial-gradient(ellipse 65% 32% at 50% 52%, rgba(224, 231, 255, 0.34) 0%, rgba(168, 85, 247, 0.28) 38%, rgba(56, 189, 248, 0.16) 65%, transparent 82%),
+        radial-gradient(circle at 22% 28%, rgba(99, 102, 241, 0.32), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.22), transparent 58%),
+        linear-gradient(135deg, #020308 0%, #090617 50%, #030510 100%);
+      transform: rotate(-18deg);
+      animation: derivarViaLactea 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes derivarViaLactea {
+      0%   { transform: rotate(-20deg) translate(-4%, -2%) scale(1.04); }
+      100% { transform: rotate(-14deg) translate(4%, 3%) scale(1.12); }
+    }
+
+    .via-lactea-poeira {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.92), transparent),
+        radial-gradient(2px 2px at 28% 72%, rgba(221, 214, 254, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 44% 35%, rgba(186, 230, 253, 0.9), transparent),
+        radial-gradient(2.2px 2.2px at 63% 64%, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(1.4px 1.4px at 78% 24%, rgba(244, 114, 182, 0.75), transparent),
+        radial-gradient(1.8px 1.8px at 90% 68%, rgba(255, 255, 255, 0.88), transparent);
+      animation: cintilarEstrelas 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes cintilarEstrelas {
+      0%   { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    /* Partículas internas e externas de impacto */
     #timer-particles {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       overflow: hidden;
+    }
+
+    #timer-impact-overlay {
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 290px;
+      z-index: 14;
+      pointer-events: none;
+      overflow: visible;
     }
 
     #cronometro-texto {
@@ -73,74 +133,99 @@
       will-change: transform;
     }
 
-    /* Camadas internas (sem brilho/glow externo) */
-    #cronometro.fx-vulcao #timer-fx-layer {
-      opacity: 0.72;
-      background:
-        radial-gradient(ellipse at 50% 115%, rgba(234, 88, 12, 0.62) 0%, rgba(153, 27, 27, 0.28) 52%, transparent 78%);
-    }
-
-    #cronometro.fx-meteoros #timer-fx-layer {
-      opacity: 0.78;
-      background:
-        linear-gradient(125deg, transparent 20%, rgba(251, 191, 36, 0.22) 48%, transparent 72%),
-        radial-gradient(ellipse at 50% 115%, rgba(194, 65, 12, 0.45) 0%, transparent 75%);
-    }
-
-    #cronometro.fx-galaxia #timer-fx-layer {
-      opacity: 0.9;
-      background:
-        radial-gradient(circle at 22% 28%, rgba(129, 140, 248, 0.42) 0%, transparent 52%),
-        radial-gradient(circle at 78% 72%, rgba(168, 85, 247, 0.42) 0%, transparent 55%),
-        linear-gradient(135deg, rgba(15, 23, 42, 0.55), rgba(49, 46, 129, 0.45));
-    }
-
-    .fx-brasa {
+    .fx-estrela-interna {
       position: absolute;
-      bottom: -8px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(216, 180, 254, 0.9);
+      pointer-events: none;
+      animation: estrelaPulsar var(--dur, 1.5s) ease-in-out infinite alternate;
+    }
+    @keyframes estrelaPulsar {
+      0%   { opacity: 0.2; transform: scale(0.6); }
+      100% { opacity: 1; transform: scale(1.45); }
+    }
+
+    /* Meteoro caindo em cima do cronômetro */
+    .meteoro-queda {
+      position: absolute;
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #fb923c;
+      background: #fffbeb;
+      box-shadow: 0 0 12px #fbbf24, 0 0 24px #f97316;
       pointer-events: none;
-      animation: subirBrasa var(--dur, 1.3s) ease-out forwards;
+      transform-origin: center;
+      animation: cairMeteoro var(--dur, 0.65s) cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
     }
-    @keyframes subirBrasa {
-      0%   { opacity: 0.9; transform: translate(0, 0) scale(1); }
-      100% { opacity: 0; transform: translate(var(--dx, 0px), -95px) scale(0.25); }
-    }
-
-    .fx-meteoro {
+    .meteoro-queda::after {
+      content: '';
       position: absolute;
-      top: -12px;
-      width: 34px;
-      height: 2px;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 44px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(251, 191, 36, 0));
-      transform: rotate(32deg);
-      pointer-events: none;
-      animation: cruzarMeteoro var(--dur, 0.65s) linear forwards;
+      background: linear-gradient(180deg, rgba(251, 146, 60, 0), rgba(253, 224, 71, 0.75), #ffffff);
     }
-    @keyframes cruzarMeteoro {
-      0%   { opacity: 0.95; transform: translate(0, 0) rotate(32deg); }
-      100% { opacity: 0; transform: translate(-150px, 120px) rotate(32deg); }
+    @keyframes cairMeteoro {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(24deg) scale(0.7); }
+      18%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx, -65px), var(--dy, 135px)) rotate(24deg) scale(1.15); }
     }
 
-    .fx-estrela {
+    /* Raiozinho batendo no cronômetro */
+    .raio-golpe {
       position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #e0e7ff;
+      width: 44px;
+      height: 112px;
       pointer-events: none;
-      animation: piscarEstrela var(--dur, 1.4s) ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 16px #e0f2fe);
+      animation: baterRaio var(--dur, 0.34s) ease-out forwards;
     }
-    @keyframes piscarEstrela {
-      0%   { opacity: 0.2; transform: scale(0.7); }
-      100% { opacity: 0.95; transform: scale(1.35); }
+    @keyframes baterRaio {
+      0%   { opacity: 0; transform: translateY(-24px) scale(0.7); }
+      25%  { opacity: 1; transform: translateY(8px) scale(1.12); }
+      55%  { opacity: 0.45; transform: translateY(14px) scale(0.96); }
+      80%  { opacity: 1; transform: translateY(18px) scale(1.05); }
+      100% { opacity: 0; transform: translateY(22px) scale(0.8); }
     }
 
-    #cronometro.pulso { transform: translateX(-50%) scale(1.05); }
+    .raio-chispa {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      box-shadow: 0 0 10px #38bdf8;
+      pointer-events: none;
+      animation: explodirChispa 0.42s ease-out forwards;
+    }
+    @keyframes explodirChispa {
+      0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx, 20px), var(--dy, -18px)) scale(0.1); }
+    }
+
+    .flash-impacto-timer {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 120px;
+      border-radius: 26px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(56, 189, 248, 0.12) 60%, transparent 78%);
+      pointer-events: none;
+      animation: flashTimer 0.36s ease-out forwards;
+    }
+    @keyframes flashTimer {
+      0%   { opacity: 0.95; transform: translateX(-50%) scale(0.92); }
+      100% { opacity: 0; transform: translateX(-50%) scale(1.12); }
+    }
+
+    #cronometro.pulso { transform: translateX(-50%) scale(1.06); }
 
     #cronometro.alerta-laranja { animation: alertaLaranja 1.3s ease-in-out infinite !important; }
     @keyframes alertaLaranja {
@@ -156,22 +241,30 @@
 
     #cronometro.travado-zero { background-color: rgba(127, 29, 29, 0.92); border-color: #ef4444; }
 
-    #cronometro.nivel-1 { border-color: #4ade80; animation: shakeLeve 0.3s ease-out; }
-    #cronometro.nivel-2 { border-color: #38bdf8; animation: shakeLeve 0.36s ease-out; }
-    #cronometro.nivel-3 { border-color: #fb923c; animation: shakeLeve 0.4s ease-out; }
-    #cronometro.nivel-4 { border-color: #facc15; animation: shakeMedio 0.44s ease-out; }
-    #cronometro.nivel-5 { border-color: #84cc16; animation: shakeMedio 0.56s ease-out; }
-    #cronometro.nivel-6 { border-color: #f97316; animation: shakeForte 0.62s ease-out; }
-    #cronometro.nivel-7 { border-color: #a855f7; animation: shakeForte 0.72s ease-out; }
-    #cronometro.nivel-8 { border-color: #818cf8; animation: shakeGalaxia 0.9s ease-out; }
+    #cronometro.nivel-1 { border-color: #38bdf8; animation: shakeLeve 0.32s ease-out; }
+    #cronometro.nivel-2 { border-color: #fbbf24; animation: shakeMedio 0.44s ease-out; }
+    #cronometro.nivel-3 { border-color: #c084fc; animation: shakeGalaxia 0.78s ease-out; }
 
-    @keyframes shakeLeve { 0% { transform: translateX(-50%) scale(1.04); } 100% { transform: translateX(-50%) scale(1); } }
-    @keyframes shakeMedio { 0% { transform: translateX(-50%) scale(1.07); } 35% { transform: translateX(calc(-50% - 4px)) scale(1.03); } 70% { transform: translateX(calc(-50% + 3px)) scale(1.02); } 100% { transform: translateX(-50%) scale(1); } }
-    @keyframes shakeForte { 0% { transform: translateX(-50%) translateY(-5px) scale(1.1); } 25% { transform: translateX(calc(-50% - 7px)) rotate(-1deg) scale(1.05); } 55% { transform: translateX(calc(-50% + 7px)) rotate(1deg) scale(1.03); } 100% { transform: translateX(-50%) scale(1); } }
-    @keyframes shakeGalaxia { 0% { transform: translateX(-50%) scale(1.14); } 22% { transform: translateX(calc(-50% - 9px)) rotate(-1.4deg) scale(1.08); } 48% { transform: translateX(calc(-50% + 9px)) rotate(1.4deg) scale(1.06); } 76% { transform: translateX(calc(-50% - 4px)) rotate(-0.6deg) scale(1.02); } 100% { transform: translateX(-50%) scale(1); } }
+    @keyframes shakeLeve {
+      0%   { transform: translateX(-50%) translateY(-4px) scale(1.04); }
+      50%  { transform: translateX(calc(-50% + 4px)) translateY(2px) scale(1.02); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+    @keyframes shakeMedio {
+      0%   { transform: translateX(-50%) translateY(-7px) scale(1.07); }
+      35%  { transform: translateX(calc(-50% - 6px)) rotate(-1deg) scale(1.04); }
+      70%  { transform: translateX(calc(-50% + 5px)) rotate(1deg) scale(1.02); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+    @keyframes shakeGalaxia {
+      0%   { transform: translateX(-50%) scale(1.13); }
+      25%  { transform: translateX(calc(-50% - 9px)) rotate(-1.4deg) scale(1.08); }
+      55%  { transform: translateX(calc(-50% + 9px)) rotate(1.4deg) scale(1.06); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
 
     #area-alerta {
-      position: absolute; top: 245px; left: 50%; transform: translateX(-50%) scale(0.92);
+      position: absolute; top: 255px; left: 50%; transform: translateX(-50%) scale(0.92);
       z-index: 8; display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none;
     }
     #area-alerta.visivel { opacity: 1; transform: translateX(-50%) scale(1); }
@@ -218,27 +311,35 @@
     #alerta-detalhe.em-combo { margin-top: 8px; padding: 6px 20px; background: rgba(15, 23, 42, 0.84); border: 2px solid rgba(74, 222, 128, 0.85); color: #bbf7d0; }
     #alerta-detalhe .qtd-badge { font-weight: 800; }
 
-    .tempo-flutuante { position: absolute; top: -22px; z-index: 9; font-size: 38px; font-weight: 800; color: #4ade80; white-space: nowrap; pointer-events: none; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85); animation: subirEvaporar 1.05s ease-out forwards; }
-    @keyframes subirEvaporar { 0% { opacity: 1; transform: translateY(0) scale(0.92); } 100% { opacity: 0; transform: translateY(-66px) scale(1.04); } }
-
-    /* Modo seco (prévia interna do painel) */
-    body.modo-seco #timer-fx-layer,
-    body.modo-seco #timer-particles,
-    body.modo-seco .tempo-flutuante {
-      display: none !important;
+    .tempo-flutuante {
+      position: absolute;
+      top: -128px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      font-size: 44px;
+      font-weight: 900;
+      color: #4ade80;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.92);
+      animation: subirEvaporar 1.15s ease-out forwards;
     }
-    body.modo-seco #cronometro,
-    body.modo-seco #area-alerta,
-    body.modo-seco .avatar-wrap,
-    body.modo-seco .chama,
-    body.modo-seco .anim-padrao {
-      animation: none !important;
+    @keyframes subirEvaporar {
+      0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.88); }
+      20%  { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -62px) scale(1.02); }
     }
   </style>
 </head>
 <body>
+  <div id="timer-impact-overlay" aria-hidden="true"></div>
+
   <div id="cronometro">
-    <div id="timer-fx-layer" aria-hidden="true"></div>
+    <div id="timer-fx-layer" aria-hidden="true">
+      <div class="via-lactea-nebula"></div>
+      <div class="via-lactea-poeira"></div>
+    </div>
     <div id="timer-particles" aria-hidden="true"></div>
     <span id="cronometro-texto">01:00</span>
   </div>
@@ -255,18 +356,14 @@
 
   <script>
     const paramsUrl = new URLSearchParams(window.location.search);
-    const IS_PREVIEW_MODO =
+    const IS_PREVIEW_MUDO =
       paramsUrl.get('preview') === '1' ||
       paramsUrl.get('muted') === '1' ||
-      paramsUrl.get('noanim') === '1' ||
       paramsUrl.get('mode') === 'preview';
-
-    if (IS_PREVIEW_MODO) {
-      document.body.classList.add('modo-seco');
-    }
 
     const cronometroEl = document.getElementById('cronometro');
     const timerParticlesEl = document.getElementById('timer-particles');
+    const timerImpactEl = document.getElementById('timer-impact-overlay');
     const cronometroTextoEl = document.getElementById('cronometro-texto');
     const areaAlerta = document.getElementById('area-alerta');
     const alertaAvatarWrap = document.getElementById('alerta-avatar-wrap');
@@ -274,9 +371,7 @@
     const alertaNome = document.getElementById('alerta-nome');
     const alertaDetalhe = document.getElementById('alerta-detalhe');
 
-    const DURACAO_PRESENTES_MS = IS_PREVIEW_MODO
-      ? { pequeno: 450, medio: 700, grande: 900, galaxia: 1200 }
-      : { pequeno: 700, medio: 1150, grande: 1450, galaxia: 2000 };
+    const DURACAO_PRESENTES_MS = { pequeno: 850, medio: 1300, grande: 1650, galaxia: 2300 };
 
     let tempoRestante = 60;
     let pausadoManual = false;
@@ -289,74 +384,115 @@
     let estadoInicialSincronizado = false;
     let regrasTempo = { segundosPorMoeda: 1, segundosPorSeguidor: 1 };
 
-    let fxTierAtivo = 0;
-    let fxExpiraEm = 0;
-    let fxInterval = null;
+    let viaLacteaAte = 0;
+    let viaLacteaInterval = null;
+    let estiloBaseCronometro = null;
 
-    function limparParticulasTimer() {
+    function limparEstrelasInternas() {
       if (timerParticlesEl) timerParticlesEl.innerHTML = '';
     }
 
-    function aplicarFxCronometro(tier, duracaoMs = 8000) {
-      if (IS_PREVIEW_MODO || tier <= 0) return;
-      const agora = Date.now();
-      fxTierAtivo = Math.max(fxTierAtivo, tier);
-      fxExpiraEm = Math.max(fxExpiraEm, agora + duracaoMs);
+    function ativarViaLactea(duracaoMs = 9000) {
+      viaLacteaAte = Math.max(viaLacteaAte, Date.now() + duracaoMs);
+      cronometroEl.classList.add('fx-via-lactea');
 
-      cronometroEl.classList.remove('fx-vulcao', 'fx-meteoros', 'fx-galaxia');
-      if (fxTierAtivo === 1) cronometroEl.classList.add('fx-vulcao');
-      else if (fxTierAtivo === 2) cronometroEl.classList.add('fx-meteoros');
-      else if (fxTierAtivo >= 3) cronometroEl.classList.add('fx-galaxia');
-
-      if (!fxInterval) {
-        fxInterval = setInterval(() => {
-          if (Date.now() > fxExpiraEm) {
-            fxTierAtivo = 0;
-            fxExpiraEm = 0;
-            cronometroEl.classList.remove('fx-vulcao', 'fx-meteoros', 'fx-galaxia');
-            limparParticulasTimer();
-            clearInterval(fxInterval);
-            fxInterval = null;
+      if (!viaLacteaInterval) {
+        viaLacteaInterval = setInterval(() => {
+          if (Date.now() > viaLacteaAte) {
+            viaLacteaAte = 0;
+            cronometroEl.classList.remove('fx-via-lactea');
+            limparEstrelasInternas();
+            if (estiloBaseCronometro) aplicarEstiloCronometro(estiloBaseCronometro, false);
+            clearInterval(viaLacteaInterval);
+            viaLacteaInterval = null;
             return;
           }
-          emitirParticulaTimer(fxTierAtivo);
-        }, 160);
+          const star = document.createElement('span');
+          star.className = 'fx-estrela-interna';
+          const size = 2 + Math.random() * 3.5;
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.left = `${Math.random() * (cronometroEl.clientWidth || 380)}px`;
+          star.style.top = `${Math.random() * (cronometroEl.clientHeight || 120)}px`;
+          star.style.setProperty('--dur', `${(1.0 + Math.random() * 1.4).toFixed(2)}s`);
+          timerParticlesEl.appendChild(star);
+          setTimeout(() => star.remove(), 1700);
+        }, 180);
       }
     }
 
-    function emitirParticulaTimer(tier) {
-      if (IS_PREVIEW_MODO || !timerParticlesEl) return;
-      const w = cronometroEl.clientWidth || 360;
-      const h = cronometroEl.clientHeight || 110;
-
-      if (tier === 1 || tier === 2) {
-        const brasa = document.createElement('span');
-        brasa.className = 'fx-brasa';
-        brasa.style.left = `${Math.random() * w}px`;
-        brasa.style.setProperty('--dx', `${(Math.random() - 0.5) * 44}px`);
-        brasa.style.setProperty('--dur', `${(0.9 + Math.random() * 0.7).toFixed(2)}s`);
-        timerParticlesEl.appendChild(brasa);
-        setTimeout(() => brasa.remove(), 1600);
+    function dispararMeteorosNoTimer(qtd = 5) {
+      const total = Math.min(14, Math.max(1, qtd));
+      for (let i = 0; i < total; i++) {
+        setTimeout(() => {
+          const m = document.createElement('span');
+          m.className = 'meteoro-queda';
+          m.style.left = `${140 + Math.random() * 440}px`;
+          m.style.top = `${Math.random() * 55}px`;
+          m.style.setProperty('--dx', `${(-95 - Math.random() * 65).toFixed(0)}px`);
+          m.style.setProperty('--dy', `${(110 + Math.random() * 55).toFixed(0)}px`);
+          m.style.setProperty('--dur', `${(0.55 + Math.random() * 0.3).toFixed(2)}s`);
+          timerImpactEl.appendChild(m);
+          setTimeout(() => m.remove(), 950);
+        }, i * 85);
       }
+    }
 
-      if (tier === 2) {
-        const meteoro = document.createElement('span');
-        meteoro.className = 'fx-meteoro';
-        meteoro.style.left = `${40 + Math.random() * (w - 40)}px`;
-        meteoro.style.top = `${Math.random() * (h * 0.45)}px`;
-        meteoro.style.setProperty('--dur', `${(0.45 + Math.random() * 0.35).toFixed(2)}s`);
-        timerParticlesEl.appendChild(meteoro);
-        setTimeout(() => meteoro.remove(), 850);
+    function dispararRaiosNoTimer(qtd = 3) {
+      const total = Math.min(8, Math.max(1, qtd));
+      const flash = document.createElement('div');
+      flash.className = 'flash-impacto-timer';
+      timerImpactEl.appendChild(flash);
+      setTimeout(() => flash.remove(), 420);
+
+      for (let i = 0; i < total; i++) {
+        setTimeout(() => {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 44 112');
+          svg.classList.add('raio-golpe');
+          svg.style.left = `${150 + Math.random() * 340}px`;
+          svg.style.top = `${15 + Math.random() * 35}px`;
+          svg.style.setProperty('--dur', `${(0.28 + Math.random() * 0.16).toFixed(2)}s`);
+
+          const poly = document.createElementNS(svgNS, 'polyline');
+          poly.setAttribute('points', '24,2 10,44 28,48 12,108 36,42 18,38 32,2');
+          poly.setAttribute('fill', '#e0f2fe');
+          poly.setAttribute('stroke', '#38bdf8');
+          poly.setAttribute('stroke-width', '2');
+          svg.appendChild(poly);
+          timerImpactEl.appendChild(svg);
+          setTimeout(() => svg.remove(), 500);
+
+          for (let c = 0; c < 4; c++) {
+            const spark = document.createElement('span');
+            spark.className = 'raio-chispa';
+            spark.style.left = `${170 + Math.random() * 300}px`;
+            spark.style.top = `${110 + Math.random() * 45}px`;
+            spark.style.setProperty('--dx', `${((Math.random() - 0.5) * 90).toFixed(0)}px`);
+            spark.style.setProperty('--dy', `${(-15 - Math.random() * 55).toFixed(0)}px`);
+            timerImpactEl.appendChild(spark);
+            setTimeout(() => spark.remove(), 460);
+          }
+        }, i * 95);
       }
+    }
 
-      if (tier >= 3) {
-        const estrela = document.createElement('span');
-        estrela.className = 'fx-estrela';
-        estrela.style.left = `${Math.random() * w}px`;
-        estrela.style.top = `${Math.random() * h}px`;
-        estrela.style.setProperty('--dur', `${(0.9 + Math.random() * 1.1).toFixed(2)}s`);
-        timerParticlesEl.appendChild(estrela);
-        setTimeout(() => estrela.remove(), 1400);
+    function animarAumentoTempo(moedas = 1, nomePresente = '') {
+      const n = String(nomePresente || '').toLowerCase();
+      if (moedas >= 499 || n.includes('galaxy') || n.includes('galáxia') || n.includes('universe')) {
+        ativarViaLactea(12000);
+        dispararMeteorosNoTimer(10);
+        dispararRaiosNoTimer(5);
+        dispararImpactoCronometro(3);
+      } else if (moedas >= 10) {
+        dispararMeteorosNoTimer(6);
+        dispararRaiosNoTimer(2);
+        dispararImpactoCronometro(2);
+      } else {
+        dispararRaiosNoTimer(3);
+        dispararMeteorosNoTimer(2);
+        dispararImpactoCronometro(1);
       }
     }
 
@@ -385,12 +521,14 @@
       return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(100, opacidadePercent)) / 100})`;
     }
 
-    function aplicarEstiloCronometro(estilo) {
+    function aplicarEstiloCronometro(estilo, salvarBase = true) {
       if (!estilo) return;
+      if (salvarBase) estiloBaseCronometro = { ...estilo };
       if (estilo.fonte) cronometroEl.style.fontFamily = estilo.fonte;
       if (estilo.tamanho) cronometroEl.style.fontSize = `${Math.round(Number(estilo.tamanho) * 2)}px`;
       if (estilo.corTexto) cronometroEl.style.color = estilo.corTexto;
       if (typeof estilo.bordaArredondada === 'number') cronometroEl.style.borderRadius = `${estilo.bordaArredondada}px`;
+      if (Date.now() <= viaLacteaAte) return;
       if (estilo.mostrarFundo === false) {
         cronometroEl.style.background = 'transparent';
         cronometroEl.style.borderColor = 'transparent';
@@ -398,7 +536,7 @@
       } else {
         cronometroEl.style.background = hexParaRgba(estilo.corFundo || '#2563eb', estilo.opacidadeFundo ?? 100);
         cronometroEl.style.borderColor = estilo.corBorda || '#60a5fa';
-        cronometroEl.style.boxShadow = '0 10px 26px rgba(0, 0, 0, 0.55)';
+        cronometroEl.style.boxShadow = '0 12px 30px rgba(0, 0, 0, 0.6)';
       }
     }
 
@@ -420,13 +558,13 @@
       return resto > 0 ? `+${min}m ${formatarDecimalCurto(resto)}s` : `+${min}m`;
     }
 
-    let volumeSom = IS_PREVIEW_MODO ? 0 : 0.55;
-    let somAtivo = !IS_PREVIEW_MODO;
+    let volumeSom = IS_PREVIEW_MUDO ? 0 : 0.55;
+    let somAtivo = !IS_PREVIEW_MUDO;
     let audioCtx = null;
     let ultimoSomEm = 0;
 
     function garantirAudio() {
-      if (IS_PREVIEW_MODO || !somAtivo || volumeSom <= 0) return null;
+      if (IS_PREVIEW_MUDO || !somAtivo || volumeSom <= 0) return null;
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!AudioContext) return null;
@@ -437,19 +575,19 @@
     }
 
     function podeTocarSom(cooldown = 280) {
-      if (IS_PREVIEW_MODO) return false;
+      if (IS_PREVIEW_MUDO) return false;
       const agora = Date.now();
       if (agora - ultimoSomEm < cooldown) return false;
       ultimoSomEm = agora;
       return true;
     }
 
-    if (!IS_PREVIEW_MODO) {
+    if (!IS_PREVIEW_MUDO) {
       window.addEventListener('pointerdown', () => { garantirAudio(); }, { once: true });
     }
 
     function tocarTom(ctx, tipo, freqIni, freqFim, duracao, ganhoMax) {
-      if (IS_PREVIEW_MODO) return;
+      if (IS_PREVIEW_MUDO) return;
       const agora = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -480,11 +618,10 @@
 
     function tocarImpactoSom(nivel) {
       const ctx = garantirAudio();
-      if (!ctx || !podeTocarSom(nivel >= 8 ? 600 : 280)) return;
-      if (nivel >= 8) tocarTom(ctx, 'sine', 220, 520, 0.35, 0.14);
-      else if (nivel >= 6) tocarTom(ctx, 'triangle', 400, 160, 0.24, 0.13);
-      else if (nivel >= 4) tocarTom(ctx, 'triangle', 540, 260, 0.16, 0.12);
-      else tocarTom(ctx, 'sine', 780, 1160, 0.08, 0.1);
+      if (!ctx || !podeTocarSom(nivel >= 3 ? 520 : 240)) return;
+      if (nivel >= 3) tocarTom(ctx, 'sine', 220, 540, 0.36, 0.15);
+      else if (nivel === 2) tocarTom(ctx, 'triangle', 460, 170, 0.22, 0.14);
+      else tocarTom(ctx, 'sine', 820, 1180, 0.1, 0.12);
     }
 
     function atualizarEstadoVisualFinal() {
@@ -522,7 +659,7 @@
       if (modoInfinito) { cronometroTravado = false; pausadoPorZero = true; }
       else cronometroTravado = true;
       atualizarCronometro();
-      if (!IS_PREVIEW_MODO && ws && ws.readyState === WebSocket.OPEN) {
+      if (!IS_PREVIEW_MUDO && ws && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({ tipo: 'cronometro_zerado' }));
       }
     }
@@ -536,11 +673,9 @@
       if (pausadoPorZero) pausadoPorZero = false;
       if (modoInfinito) cronometroTravado = false;
       atualizarCronometro();
-      if (!IS_PREVIEW_MODO) {
-        cronometroEl.classList.add('pulso');
-        clearTimeout(pulsoTimeout);
-        pulsoTimeout = setTimeout(() => cronometroEl.classList.remove('pulso'), 200);
-      }
+      cronometroEl.classList.add('pulso');
+      clearTimeout(pulsoTimeout);
+      pulsoTimeout = setTimeout(() => cronometroEl.classList.remove('pulso'), 220);
       return true;
     }
 
@@ -565,17 +700,15 @@
     }
     cicloCronometro();
 
-    const CLASSES_NIVEIS = ['nivel-1','nivel-2','nivel-3','nivel-4','nivel-5','nivel-6','nivel-7','nivel-8'];
-    function dispararImpactoCronometro(valor) {
-      if (IS_PREVIEW_MODO || !valor || valor <= 0) return;
-      const nivel = valor >= 1000 ? 8 : valor >= 300 ? 7 : valor >= 100 ? 6 : valor >= 30 ? 5 : valor >= 10 ? 4 : valor >= 5 ? 3 : valor >= 2 ? 2 : 1;
+    const CLASSES_NIVEIS = ['nivel-1', 'nivel-2', 'nivel-3'];
+    function dispararImpactoCronometro(nivel = 1) {
       tocarImpactoSom(nivel);
       cronometroEl.classList.remove(...CLASSES_NIVEIS);
       void cronometroEl.offsetWidth;
-      const classe = `nivel-${nivel}`;
+      const classe = `nivel-${Math.min(3, Math.max(1, nivel))}`;
       cronometroEl.classList.add(classe);
       clearTimeout(impactoTimeout);
-      impactoTimeout = setTimeout(() => cronometroEl.classList.remove(classe), 650);
+      impactoTimeout = setTimeout(() => cronometroEl.classList.remove(classe), 780);
     }
 
     function renderizarEmblemaSeguidor(el, usuario, avatarUrl, classeExtra = '') {
@@ -598,7 +731,7 @@
         const img = document.createElement('img');
         img.src = iconeUrl;
         img.alt = '';
-        img.className = IS_PREVIEW_MODO ? 'icone-presente-emblema' : 'icone-presente-emblema anim-padrao';
+        img.className = 'icone-presente-emblema anim-padrao';
         img.onerror = () => renderizarEmblemaSeguidor(el, usuario, avatarUrl, 'avatar-presente-fallback');
         el.appendChild(img);
       } else {
@@ -607,12 +740,11 @@
     }
 
     function animarTempoSubindo(texto) {
-      if (IS_PREVIEW_MODO) return;
       const span = document.createElement('div');
       span.className = 'tempo-flutuante';
       span.textContent = texto;
       areaAlerta.appendChild(span);
-      setTimeout(() => span.remove(), 1050);
+      setTimeout(() => span.remove(), 1180);
     }
 
     let alertaAtual = null;
@@ -626,18 +758,6 @@
       const diretas = Number(dados.moedas ?? dados.coins ?? dados.diamondCount ?? dados.valor);
       if (Number.isFinite(diretas) && diretas > 0) return diretas;
       return Math.max(1, Math.round(segsTotal / (Number(regrasTempo.segundosPorMoeda) || 1)));
-    }
-
-    function aplicarFxPorMoedas(moedas, nomePresente = '') {
-      if (IS_PREVIEW_MODO) return;
-      const n = String(nomePresente || '').toLowerCase();
-      if (moedas >= 499 || n.includes('galaxy') || n.includes('galáxia') || n.includes('universe')) {
-        aplicarFxCronometro(3, 14000);
-      } else if (moedas >= 100) {
-        aplicarFxCronometro(2, 10000);
-      } else if (moedas >= 10) {
-        aplicarFxCronometro(1, 8000);
-      }
     }
 
     function calcularDuracaoPresente(moedas, nomePresente = '') {
@@ -672,13 +792,12 @@
       const usuario = dados.usuario || 'Alguém';
       const presente = dados.presente || 'Presente';
       const mesmoComboAtivo = alertaAtual && alertaAtual.tipo === 'presente' && alertaAtual.usuario === usuario && alertaAtual.presente === presente;
-
       const moedasAcumuladas = mesmoComboAtivo ? alertaAtual.moedasTotal + moedas : moedas;
-      aplicarFxPorMoedas(moedasAcumuladas, presente);
 
       if (!estaTravado && segs > 0) {
         somarTempoAgora(segs);
-        dispararImpactoCronometro(moedasAcumuladas);
+        animarAumentoTempo(moedasAcumuladas, presente);
+        animarTempoSubindo(formatarTempoGanho(segs));
       }
 
       if (mesmoComboAtivo) {
@@ -689,11 +808,9 @@
         alertaAtual.moedasTotal = moedasAcumuladas;
         alertaAtual.prioridade = 100 + alertaAtual.moedasTotal;
         atualizarTelaAlerta(false);
-        if (!IS_PREVIEW_MODO) {
-          alertaAvatarWrap.classList.remove('pulso-combo');
-          void alertaAvatarWrap.offsetWidth;
-          alertaAvatarWrap.classList.add('pulso-combo');
-        }
+        alertaAvatarWrap.classList.remove('pulso-combo');
+        void alertaAvatarWrap.offsetWidth;
+        alertaAvatarWrap.classList.add('pulso-combo');
         clearTimeout(alertaTimer);
         alertaTimer = setTimeout(finalizarAlerta, calcularDuracaoPresente(alertaAtual.moedasTotal, alertaAtual.presente));
         return;
@@ -718,6 +835,12 @@
       const adicionou = (modoInfinito || !cronometroTravado) && segsSeguro > 0 && somarTempoAgora(segsSeguro);
       tocarSeguidorSom();
 
+      if (adicionou) {
+        dispararRaiosNoTimer(2);
+        dispararMeteorosNoTimer(1);
+        animarTempoSubindo(formatarTempoGanho(segsSeguro));
+      }
+
       const novoItem = {
         tipo: 'seguidor', usuario, avatar: dados.avatar || '', segundos: segsSeguro,
         adicionouTempo: adicionou, prioridade: 1, ordem: contadorOrdem++
@@ -736,9 +859,6 @@
       alertaAtual = item;
       atualizarTelaAlerta(true);
       areaAlerta.classList.add('visivel');
-      if (item.tipo === 'seguidor' && item.adicionouTempo && item.segundos > 0) {
-        animarTempoSubindo(formatarTempoGanho(item.segundos));
-      }
       const duracao = item.tipo === 'seguidor'
         ? (filaAlertas.length >= 2 ? 550 : 1100)
         : calcularDuracaoPresente(item.moedasTotal, item.presente);
@@ -763,7 +883,7 @@
         alertaDetalhe.innerHTML = `<span class="qtd-badge">${alertaAtual.quantidade}x</span><span>${alertaAtual.presente}</span>`;
         if (alertaAtual.quantidade >= 2) alertaDetalhe.classList.add('em-combo');
       }
-      if (animarEntrada && !IS_PREVIEW_MODO) {
+      if (animarEntrada) {
         areaAlerta.classList.remove('saida-moderna', 'entrada-bonita');
         void areaAlerta.offsetWidth;
         areaAlerta.classList.add('entrada-bonita');
@@ -772,18 +892,15 @@
 
     function finalizarAlerta() {
       if (!alertaAtual || finalizandoCombo) return;
-      if (alertaAtual.tipo === 'presente' && alertaAtual.segundosTotal > 0) {
-        animarTempoSubindo(formatarTempoGanho(alertaAtual.segundosTotal));
-      }
       finalizandoCombo = true;
       areaAlerta.classList.remove('entrada-bonita');
-      if (!IS_PREVIEW_MODO) areaAlerta.classList.add('saida-moderna');
+      areaAlerta.classList.add('saida-moderna');
       saidaTimer = setTimeout(() => {
         finalizandoCombo = false;
         alertaAtual = null;
         areaAlerta.classList.remove('visivel', 'saida-moderna');
         drenarFilaSeLivre();
-      }, IS_PREVIEW_MODO ? 120 : 220);
+      }, 220);
     }
 
     setInterval(drenarFilaSeLivre, 400);
@@ -812,7 +929,7 @@
         try {
           const dados = JSON.parse(evento.data);
           if (dados.tipo === 'pong') return;
-          if (dados.tipo === 'estilo_timer') return aplicarEstiloCronometro(dados.estilo);
+          if (dados.tipo === 'estilo_timer') return aplicarEstiloCronometro(dados.estilo, true);
           if (dados.tipo === 'regras_tempo' && dados.regras) {
             regrasTempo.segundosPorMoeda = Math.max(0, Number(dados.regras.segundosPorMoeda ?? 1));
             regrasTempo.segundosPorSeguidor = Math.max(0, Number(dados.regras.segundosPorSeguidor ?? 1));
@@ -838,10 +955,16 @@
             if (dados.acao === 'continuar') { pausadoManual = false; pausadoPorZero = false; }
             if (dados.acao === 'zerar') travarNoZero();
             if (dados.acao === 'ajustar') {
-              tempoRestante = Math.max(0, Number((tempoRestante + (Number(dados.delta) || 0)).toFixed(2)));
+              const delta = Number(dados.delta) || 0;
+              tempoRestante = Math.max(0, Number((tempoRestante + delta).toFixed(2)));
               cronometroTravado = tempoRestante === 0 && !modoInfinito;
               if (tempoRestante > 0) pausadoPorZero = false;
               atualizarCronometro();
+              if (delta > 0) {
+                dispararMeteorosNoTimer(4);
+                dispararRaiosNoTimer(2);
+                animarTempoSubindo(formatarTempoGanho(delta));
+              }
             }
             if (dados.acao === 'redefinir') {
               tempoRestante = Math.max(0, Number(dados.segundos) || 0);
@@ -852,7 +975,7 @@
             return;
           }
           if (dados.tipo === 'comando_som') {
-            if (IS_PREVIEW_MODO) { volumeSom = 0; somAtivo = false; return; }
+            if (IS_PREVIEW_MUDO) { volumeSom = 0; somAtivo = false; return; }
             if (typeof dados.volume === 'number') volumeSom = Math.max(0, Math.min(1, dados.volume));
             if (typeof dados.ativo === 'boolean') somAtivo = dados.ativo;
             return;
