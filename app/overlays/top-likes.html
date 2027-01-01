@@ -38,7 +38,7 @@
     .item {
       position: relative;
       display: grid;
-      grid-template-columns: 24px 36px minmax(0, 1fr) auto;
+      grid-template-columns: 26px 36px minmax(0, 1fr) auto;
       align-items: center;
       gap: 8px;
       height: 44px;
@@ -73,6 +73,60 @@
       animation: pulsoLinha 0.35s ease-out;
     }
 
+    /* Linha neon rosa + vermelha girando ao redor da borda quando sobe de patamar */
+    .item.subiu-rank {
+      border-color: rgba(255, 46, 126, 0.55);
+      box-shadow:
+        0 0 12px rgba(255, 30, 98, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .neon-borda {
+      position: absolute;
+      inset: -2px;
+      border-radius: 14px;
+      padding: 2px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .neon-borda::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 340px;
+      height: 340px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 160deg,
+        #ff1744 215deg,
+        #ff2e93 265deg,
+        #ff85c0 300deg,
+        #ff1744 335deg,
+        transparent 360deg
+      );
+      transform: translate(-50%, -50%) rotate(0deg);
+      animation: girarNeon 1.2s linear 2 forwards;
+      filter: drop-shadow(0 0 6px rgba(255, 46, 147, 0.95));
+    }
+
+    @keyframes girarNeon {
+      0%   { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
+      85%  { transform: translate(-50%, -50%) rotate(612deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) rotate(720deg); opacity: 0; }
+    }
+
     @keyframes pulsoLinha {
       0%   { transform: scale(1); }
       45%  { transform: scale(1.03); }
@@ -90,7 +144,7 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     }
 
-    .item.top1 .pos { color: #fde047; }
+    .item.top1 .pos { color: #fde047; font-size: 14px; }
     .item.top2 .pos { color: #f1f5f9; }
     .item.top3 .pos { color: #fdba74; }
 
@@ -301,6 +355,7 @@
     }
 
     body.no-anim .item,
+    body.no-anim .neon-borda::before,
     body.no-anim .avatar-wrap::before,
     body.no-anim .coroa-topo,
     body.no-anim .coracao-icone,
@@ -316,6 +371,7 @@
 
   <script>
     const DURACAO_AURA_TOP1_MS = 6000;
+    const DURACAO_NEON_SUBIDA_MS = 2400;
     const params = new URLSearchParams(window.location.search);
     const salaId = params.get('sala') || 'seila-admin';
     const isPreview = params.get('preview') === '1' || params.get('mode') === 'preview';
@@ -326,6 +382,8 @@
     const listaEl = document.getElementById('lista-likes');
     const rankingLikes = new Map();
     const eventosVistos = new Map();
+    const posicoesAnteriores = new Map();
+    const neonSubidaAte = new Map();
 
     let usandoDemo = false;
     let ultimoAtualizadoKey = '';
@@ -395,19 +453,6 @@
       return svg;
     }
 
-    function criarIconeCoroaMini() {
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('width', '15');
-      svg.setAttribute('height', '15');
-      svg.setAttribute('fill', 'currentColor');
-      const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', 'M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z');
-      svg.appendChild(path);
-      return svg;
-    }
-
     function criarIconeCoracao() {
       const span = document.createElement('span');
       span.className = 'coracao-icone';
@@ -425,6 +470,7 @@
     }
 
     function renderizar() {
+      const agora = Date.now();
       const top = [...rankingLikes.entries()]
         .map(([chave, item]) => ({ chave, ...item }))
         .sort((a, b) => b.total - a.total)
@@ -434,11 +480,37 @@
 
       if (!top.length) {
         top1AtualKey = '';
+        posicoesAnteriores.clear();
+        neonSubidaAte.clear();
         const vazio = document.createElement('div');
         vazio.className = 'vazio';
         vazio.textContent = 'Aguardando curtidas...';
         listaEl.appendChild(vazio);
         return;
+      }
+
+      // Detecta quem subiu de patamar (ex: #10 -> #9) para girar a linha neon rosa/vermelha
+      const novasPosicoes = new Map();
+      top.forEach((u, idx) => {
+        const rankNovo = idx + 1;
+        novasPosicoes.set(u.chave, rankNovo);
+        if (!noAnim && posicoesAnteriores.size > 0) {
+          const rankAntigo = posicoesAnteriores.get(u.chave);
+          if (rankAntigo !== undefined && rankNovo < rankAntigo) {
+            neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
+          } else if (rankAntigo === undefined && rankNovo < 10) {
+            neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
+          }
+        }
+      });
+
+      posicoesAnteriores.clear();
+      for (const [k, r] of novasPosicoes.entries()) {
+        posicoesAnteriores.set(k, r);
+      }
+
+      for (const [k, fim] of neonSubidaAte.entries()) {
+        if (fim <= agora) neonSubidaAte.delete(k);
       }
 
       // Dispara a aura vermelha na foto por 6s quando alguém assume o Top 1
@@ -447,7 +519,7 @@
         top1AtualKey = novoTop1Key;
         if (!noAnim) dispararAuraTop1();
       }
-      const auraAtivaAgora = !noAnim && Date.now() < auraTop1Ate;
+      const auraAtivaAgora = !noAnim && agora < auraTop1Ate;
 
       const frag = document.createDocumentFragment();
 
@@ -456,13 +528,26 @@
         const item = document.createElement('div');
         item.className = 'item';
         if (rank <= 3) item.classList.add(`top${rank}`);
+
         const subiu = !noAnim && u.chave === ultimoAtualizadoKey && ultimoDelta > 0;
         if (subiu) item.classList.add('pulso-item');
 
+        const fimNeon = neonSubidaAte.get(u.chave) || 0;
+        const comNeon = !noAnim && fimNeon > agora;
+        if (comNeon) {
+          item.classList.add('subiu-rank');
+          const bordaNeon = document.createElement('div');
+          bordaNeon.className = 'neon-borda';
+          item.appendChild(bordaNeon);
+          setTimeout(() => {
+            if (bordaNeon.parentNode) bordaNeon.remove();
+            item.classList.remove('subiu-rank');
+          }, Math.max(50, fimNeon - agora));
+        }
+
         const pos = document.createElement('div');
         pos.className = 'pos';
-        if (rank === 1) pos.appendChild(criarIconeCoroaMini());
-        else pos.textContent = `#${rank}`;
+        pos.textContent = `#${rank}`;
 
         const avatarWrap = document.createElement('div');
         avatarWrap.className = 'avatar-wrap';
@@ -528,6 +613,8 @@
     function limparDemoSeAtivo() {
       if (usandoDemo) {
         rankingLikes.clear();
+        posicoesAnteriores.clear();
+        neonSubidaAte.clear();
         usandoDemo = false;
       }
     }
@@ -678,6 +765,8 @@
           if (d.tipo === 'reset_tops' || d.tipo === 'limpar_tops' || d.tipo === 'resetar_tops') {
             usandoDemo = false;
             rankingLikes.clear();
+            posicoesAnteriores.clear();
+            neonSubidaAte.clear();
             top1AtualKey = '';
             auraTop1Ate = 0;
             renderizar();
