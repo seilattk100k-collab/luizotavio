@@ -952,7 +952,8 @@ async function conectarLive(sala, usuarioInput) {
     }
 
     const conn = new TikTokLiveConnection(username, {
-      enableExtendedGiftInfo: true
+      enableExtendedGiftInfo: true,
+      signApiKey: process.env.EULERSTREAM_API_KEY || undefined
     });
 
     conn.on(WebcastEvent.ROOM_USER, (data) => {
