@@ -32,6 +32,8 @@ const pastaEstadosSalas = path.join(__dirname, '..', 'storage', 'estados');
 const caminhoLogin = path.join(pastaRaiz, 'app', 'panel', 'login.html');
 const caminhoPainel = path.join(pastaRaiz, 'app', 'panel', 'painel.html');
 const caminhoOverlay = path.join(pastaRaiz, 'app', 'overlays', 'overlay-teste.html');
+const caminhoTopLikes = path.join(pastaRaiz, 'app', 'overlays', 'top-likes.html');
+const caminhoTopCoins = path.join(pastaRaiz, 'app', 'overlays', 'top-coins.html');
 
 const TEMPO_PADRAO_SEGUNDOS = 60;
 
@@ -982,6 +984,12 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && (rota === '/overlay' || rota === '/overlays/overlay-teste.html')) {
     return servirArquivoHtml(res, caminhoOverlay);
   }
+  if (req.method === 'GET' && (rota === '/overlay-top-likes' || rota === '/overlays/top-likes.html')) {
+    return servirArquivoHtml(res, caminhoTopLikes);
+  }
+  if (req.method === 'GET' && (rota === '/overlay-top-coins' || rota === '/overlays/top-coins.html')) {
+    return servirArquivoHtml(res, caminhoTopCoins);
+  }
 
   if (req.method === 'GET' && rota === '/api/atalho') {
     const salaId = url.searchParams.get('sala') || 'seila-admin';
@@ -1255,6 +1263,30 @@ wss.on('connection', (ws, req) => {
         return;
       }
 
+      if (dados.tipo === 'curtida') {
+        const usuario = String(dados.usuario || 'Anônimo');
+        const avatar = String(dados.avatar || '');
+        const qtd = Math.max(1, Number(dados.quantidade ?? dados.delta) || 1);
+        sala.statsLive.likes += qtd;
+        registrarTopCurtida(sala, usuario, avatar, qtd);
+        registrarRecente(sala, 'like', `${usuario} curtiu (+${qtd} likes)`);
+        enviarStats(sala);
+        enviarTops(sala);
+        agendarSaveSala(sala);
+        enviarParaSala(sala, { tipo: 'curtida', usuario, avatar, quantidade: qtd });
+        console.log(`[TOPS][${sala.id}] Curtida simulada: ${usuario} (+${qtd})`);
+        return;
+      }
+
+      if (dados.tipo === 'reset_tops') {
+        sala.tops = { curtidas: [], presentes: [] };
+        enviarTops(sala);
+        agendarSaveSala(sala, 100);
+        enviarParaSala(sala, { tipo: 'reset_tops' });
+        console.log(`[TOPS][${sala.id}] Rankings zerados.`);
+        return;
+      }
+
       if (dados.tipo === 'atualizar_estilo_timer' && dados.estilo) {
         sala.estiloTimer = { ...sala.estiloTimer, ...dados.estilo };
         enviarEstiloTimer(sala);
@@ -1412,9 +1444,11 @@ garantirAdminInicial();
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`SL Infinite rodando em http://0.0.0.0:${PORT}`);
-  console.log(`- Login:   /login`);
-  console.log(`- Painel:  /painel`);
-  console.log(`- Overlay: /overlay?sala=seila-admin`);
-  console.log(`- Health:  /health`);
-  console.log(`- Estado:  /api/estado?sala=seila-admin`);
+  console.log(`- Login:     /login`);
+  console.log(`- Painel:    /painel`);
+  console.log(`- Overlay:   /overlay?sala=seila-admin`);
+  console.log(`- Top Likes: /overlay-top-likes?sala=seila-admin`);
+  console.log(`- Top Coins: /overlay-top-coins?sala=seila-admin`);
+  console.log(`- Health:    /health`);
+  console.log(`- Estado:    /api/estado?sala=seila-admin`);
 });

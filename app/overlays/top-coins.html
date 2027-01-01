@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top 10 Coins — SL Infinite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      background: transparent;
+      overflow-x: hidden;
+      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(9, 13, 24, 0.9);
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+    }
+
+    .titulo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .titulo-icone {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(250, 204, 21, 0.16);
+      color: #facc15;
+      flex-shrink: 0;
+    }
+
+    .titulo {
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #fde047;
+      white-space: nowrap;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+    .status-dot.online {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+    }
+    .status-dot.offline {
+      background: #ef4444;
+    }
+
+    .lista {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 38px 38px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 13px;
+      background: rgba(23, 32, 51, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .item.top1 {
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.3), rgba(23, 32, 51, 0.9));
+      border-color: #facc15;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.16);
+    }
+    .item.top2 {
+      background: linear-gradient(90deg, rgba(203, 213, 225, 0.18), rgba(23, 32, 51, 0.88));
+      border-color: rgba(203, 213, 225, 0.55);
+    }
+    .item.top3 {
+      background: linear-gradient(90deg, rgba(217, 119, 6, 0.24), rgba(23, 32, 51, 0.88));
+      border-color: rgba(251, 146, 60, 0.55);
+    }
+
+    .item.pulso-item {
+      animation: pulsoLinha 0.4s ease-out;
+    }
+    @keyframes pulsoLinha {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.03); border-color: #fef08a; }
+      100% { transform: scale(1); }
+    }
+
+    .pos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .item.top1 .pos { color: #fde047; }
+    .item.top2 .pos { color: #e2e8f0; }
+    .item.top3 .pos { color: #fdba74; }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fde68a;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .item.top1 .avatar { border-color: #facc15; }
+    .item.top2 .avatar { border-color: #cbd5e1; }
+    .item.top3 .avatar { border-color: #fb923c; }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nome {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .valor {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fef08a;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vazio {
+      text-align: center;
+      padding: 26px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #94a3b8;
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      border-radius: 13px;
+    }
+
+    body.no-anim .item,
+    body.no-anim .item.pulso-item {
+      animation: none !important;
+      transition: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="topo">
+      <div class="titulo-wrap">
+        <div class="titulo-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="titulo">TOP 10 COINS</div>
+      </div>
+      <div class="meta">
+        <span id="meta-widget"></span>
+        <span id="status-dot" class="status-dot" title="Status WebSocket"></span>
+      </div>
+    </div>
+    <div class="lista" id="lista-coins"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const salaId = params.get('sala') || 'seila-admin';
+    const widgetId = params.get('widget') || 'top-coins-1';
+    const isPreview = params.get('preview') === '1' || params.get('mode') === 'preview';
+    const noAnim = params.get('noanim') === '1';
+
+    if (noAnim) document.body.classList.add('no-anim');
+
+    const metaWidgetEl = document.getElementById('meta-widget');
+    const statusDotEl = document.getElementById('status-dot');
+    const listaEl = document.getElementById('lista-coins');
+    metaWidgetEl.textContent = `#${widgetId}`;
+
+    const rankingCoins = new Map();
+    const eventosVistos = new Map();
+    let usandoDemo = false;
+    let ultimoAtualizadoKey = '';
+
+    function urlAvatarSegura(url) {
+      const s = String(url || '').trim();
+      return /^https?:\/\//i.test(s) || s.startsWith('/') ? s : '';
+    }
+
+    function chaveUsuario(nome) {
+      return String(nome || '').trim().toLowerCase();
+    }
+
+    function ehDuplicado(chave, janelaMs = 4000) {
+      const agora = Date.now();
+      for (const [k, ts] of eventosVistos.entries()) {
+        if (agora - ts > 8000) eventosVistos.delete(k);
+      }
+      const ultimo = eventosVistos.get(chave);
+      if (ultimo && agora - ultimo < janelaMs) return true;
+      eventosVistos.set(chave, agora);
+      return false;
+    }
+
+    function criarIconeCoroa() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('width', '18');
+      svg.setAttribute('height', '18');
+      svg.setAttribute('fill', 'currentColor');
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', 'M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z');
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function criarIconeMoeda() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('width', '14');
+      svg.setAttribute('height', '14');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2.3');
+      const c = document.createElementNS(svgNS, 'circle');
+      c.setAttribute('cx', '12');
+      c.setAttribute('cy', '12');
+      c.setAttribute('r', '9');
+      const p = document.createElementNS(svgNS, 'path');
+      p.setAttribute('d', 'M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4');
+      p.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(c);
+      svg.appendChild(p);
+      return svg;
+    }
+
+    function renderizar() {
+      const top = [...rankingCoins.entries()]
+        .map(([chave, item]) => ({ chave, ...item }))
+        .sort((a, b) => b.total - a.total)
+        .slice(0, 10);
+
+      listaEl.textContent = '';
+
+      if (!top.length) {
+        const vazio = document.createElement('div');
+        vazio.className = 'vazio';
+        vazio.textContent = 'Aguardando moedas na live...';
+        listaEl.appendChild(vazio);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+
+      top.forEach((u, idx) => {
+        const rank = idx + 1;
+        const item = document.createElement('div');
+        item.className = 'item';
+        if (rank <= 3) item.classList.add(`top${rank}`);
+        if (!noAnim && u.chave === ultimoAtualizadoKey) item.classList.add('pulso-item');
+
+        const pos = document.createElement('div');
+        pos.className = 'pos';
+        if (rank === 1) pos.appendChild(criarIconeCoroa());
+        else pos.textContent = `#${rank}`;
+
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        const inicial = (u.usuario || '?').charAt(0).toUpperCase();
+        const urlSegura = urlAvatarSegura(u.avatar);
+        if (urlSegura) {
+          const img = document.createElement('img');
+          img.src = urlSegura;
+          img.alt = '';
+          img.onerror = () => {
+            avatar.textContent = inicial;
+          };
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = inicial;
+        }
+
+        const nome = document.createElement('div');
+        nome.className = 'nome';
+        nome.textContent = u.usuario;
+
+        const valor = document.createElement('div');
+        valor.className = 'valor';
+        valor.appendChild(criarIconeMoeda());
+        const num = document.createElement('span');
+        num.textContent = Math.floor(u.total).toLocaleString('pt-BR');
+        valor.appendChild(num);
+
+        item.append(pos, avatar, nome, valor);
+        frag.appendChild(item);
+      });
+
+      listaEl.appendChild(frag);
+      ultimoAtualizadoKey = '';
+    }
+
+    function limparDemoSeAtivo() {
+      if (usandoDemo) {
+        rankingCoins.clear();
+        usandoDemo = false;
+      }
+    }
+
+    function aplicarListaSincronizada(lista) {
+      limparDemoSeAtivo();
+      rankingCoins.clear();
+      lista.forEach((entry, i) => {
+        if (!entry) return;
+        const usuario = String(entry.usuario || entry.nickname || entry.uniqueId || `Top ${i + 1}`).trim();
+        const total = Math.max(0, Number(entry.total ?? entry.coins ?? entry.moedas ?? entry.valor ?? 0) || 0);
+        if (total <= 0) return;
+        rankingCoins.set(chaveUsuario(usuario), {
+          usuario,
+          total,
+          avatar: urlAvatarSegura(entry.avatar || entry.foto || '')
+        });
+      });
+      renderizar();
+    }
+
+    function registrarMoedas(usuarioRaw, coinsRaw, avatarRaw = '') {
+      const usuario = String(usuarioRaw || 'Espectador').trim();
+      const valor = Math.max(0, Number(coinsRaw) || 0);
+      if (!valor) return;
+
+      limparDemoSeAtivo();
+      const chave = chaveUsuario(usuario);
+      const atual = rankingCoins.get(chave) || { usuario, total: 0, avatar: '' };
+      atual.usuario = usuario;
+      atual.total += valor;
+      const av = urlAvatarSegura(avatarRaw);
+      if (av) atual.avatar = av;
+      rankingCoins.set(chave, atual);
+      ultimoAtualizadoKey = chave;
+      renderizar();
+    }
+
+    function carregarDemoPreview() {
+      usandoDemo = true;
+      const demo = [
+        ['Rafael', 2850],
+        ['Camila', 1940],
+        ['Bruno', 1320],
+        ['Juliana', 980],
+        ['Diego', 750],
+        ['Fernanda', 540],
+        ['Mateus', 380],
+        ['Larissa', 250],
+        ['Tiago', 140],
+        ['Beatriz', 75]
+      ];
+      demo.forEach(([usuario, total]) => {
+        rankingCoins.set(chaveUsuario(usuario), { usuario, total, avatar: '' });
+      });
+      renderizar();
+    }
+
+    function atualizarStatus(estado) {
+      statusDotEl.className = 'status-dot';
+      if (estado === 'online') statusDotEl.classList.add('online');
+      else if (estado === 'offline') statusDotEl.classList.add('offline');
+    }
+
+    const isFile = window.location.protocol === 'file:';
+    const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
+    const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
+
+    let ws = null;
+    let timerPing = null;
+    let timerReconexao = null;
+
+    function conectarWebSocket() {
+      if (timerReconexao) clearTimeout(timerReconexao);
+      if (timerPing) clearInterval(timerPing);
+
+      try {
+        ws = new WebSocket(urlWs);
+      } catch (_) {
+        atualizarStatus('offline');
+        timerReconexao = setTimeout(conectarWebSocket, 3000);
+        return;
+      }
+
+      ws.onopen = () => {
+        atualizarStatus('online');
+        timerPing = setInterval(() => {
+          if (ws && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ tipo: 'ping' }));
+          }
+        }, 25000);
+      };
+
+      ws.onerror = () => {
+        atualizarStatus('offline');
+      };
+
+      ws.onclose = () => {
+        atualizarStatus('offline');
+        clearInterval(timerPing);
+        timerReconexao = setTimeout(conectarWebSocket, 3000);
+      };
+
+      ws.onmessage = (ev) => {
+        try {
+          const d = JSON.parse(ev.data);
+          if (!d || d.tipo === 'pong') return;
+
+          if ((d.tipo === 'ranking_coins' || d.tipo === 'top_coins') && Array.isArray(d.lista || d.coins)) {
+            aplicarListaSincronizada(d.lista || d.coins);
+            return;
+          }
+
+          if (d.tipo === 'atualizar_tops' && Array.isArray(d.coins || d.topCoins)) {
+            aplicarListaSincronizada(d.coins || d.topCoins);
+            return;
+          }
+
+          if (d.tipo === 'presente' && !d._fake) {
+            const idEv = d.id || d.msgId || d.eventId;
+            if (idEv && ehDuplicado(`c-id:${idEv}`)) return;
+            const coins = Number(d.moedas ?? d.coins ?? d.diamondCount ?? d.valor ?? 0);
+            if (coins > 0) {
+              registrarMoedas(d.usuario || d.nickname || d.uniqueId, coins, d.avatar || '');
+            }
+            return;
+          }
+
+          if (d.tipo === 'reset_tops' || d.tipo === 'limpar_tops' || d.tipo === 'resetar_tops') {
+            usandoDemo = false;
+            rankingCoins.clear();
+            renderizar();
+          }
+        } catch (err) {
+          console.error('Erro WebSocket Top Coins:', err);
+        }
+      };
+    }
+
+    if (isPreview) carregarDemoPreview();
+    else renderizar();
+
+    conectarWebSocket();
+  </script>
+</body>
+</html>
