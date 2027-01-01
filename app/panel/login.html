@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SL Infinite — Entrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #090a10;
+      --bg-surface: rgba(20, 22, 34, 0.86);
+      --bg-input: #0b0d15;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #6366f1;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+      animation: flutuarBg 14s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      top: -140px;
+      left: -80px;
+    }
+
+    body::after {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
+      bottom: -140px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    @keyframes flutuarBg {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.1); }
+    }
+
+    .auth-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 30px 28px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+      animation: entrarCard 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes entrarCard {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.45));
+    }
+
+    .subtitulo {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn.ativa {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    form {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    form.ativo {
+      display: flex;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .campo input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .btn-submit {
+      margin-top: 6px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 10px 26px rgba(59, 130, 246, 0.5);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.97);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .mensagem {
+      min-height: 20px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .mensagem.erro { color: #fca5a5; }
+    .mensagem.sucesso { color: #86efac; }
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <div class="logo-wrap">
+      <div class="logo">SL INFINITE</div>
+      <div class="subtitulo">Cada streamer com seu painel e overlay próprio</div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn ativa" id="tab-login" onclick="trocarModo('login')">Entrar</button>
+      <button type="button" class="tab-btn" id="tab-cadastro" onclick="trocarModo('cadastro')">Criar conta</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="form-login" class="ativo" onsubmit="enviarLogin(event)">
+      <div class="campo">
+        <label for="login-usuario">E-mail ou @usuário</label>
+        <input type="text" id="login-usuario" placeholder="Ex: @seilamcpe1" required />
+      </div>
+      <div class="campo">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" placeholder="Sua senha" required />
+      </div>
+      <button type="submit" class="btn-submit" id="btn-login">Entrar no Painel</button>
+    </form>
+
+    <!-- CADASTRO -->
+    <form id="form-cadastro" onsubmit="enviarCadastro(event)">
+      <div class="campo">
+        <label for="cad-nome">Nome ou nome do canal</label>
+        <input type="text" id="cad-nome" placeholder="Ex: Sei Lá" required />
+      </div>
+      <div class="campo">
+        <label for="cad-tiktok">Seu @ do TikTok</label>
+        <input type="text" id="cad-tiktok" placeholder="Ex: @seilamcpe1" required />
+      </div>
+      <div class="campo">
+        <label for="cad-email">E-mail</label>
+        <input type="email" id="cad-email" placeholder="seuemail@exemplo.com" required />
+      </div>
+      <div class="campo">
+        <label for="cad-senha">Criar senha (mín. 6 caracteres)</label>
+        <input type="password" id="cad-senha" placeholder="••••••••" minlength="6" required />
+      </div>
+      <button type="submit" class="btn-submit" id="btn-cadastro">Criar Minha Conta</button>
+    </form>
+
+    <div id="mensagem" class="mensagem"></div>
+  </main>
+
+  <script>
+    const mensagemEl = document.getElementById('mensagem');
+
+    function trocarModo(modo) {
+      mensagemEl.textContent = '';
+      mensagemEl.className = 'mensagem';
+
+      document.getElementById('tab-login').classList.toggle('ativa', modo === 'login');
+      document.getElementById('tab-cadastro').classList.toggle('ativa', modo === 'cadastro');
+      document.getElementById('form-login').classList.toggle('ativo', modo === 'login');
+      document.getElementById('form-cadastro').classList.toggle('ativo', modo === 'cadastro');
+    }
+
+    function mostrarMensagem(texto, tipo) {
+      mensagemEl.textContent = texto;
+      mensagemEl.className = `mensagem ${tipo || ''}`;
+    }
+
+    async function lerRespostaJson(resp) {
+      const texto = await resp.text();
+      try {
+        return texto ? JSON.parse(texto) : {};
+      } catch {
+        return { erro: `O servidor respondeu de forma inesperada (HTTP ${resp.status}). Aguarde alguns segundos e tente novamente.` };
+      }
+    }
+
+    function montarDestinoPainel(dados) {
+      const sala =
+        (dados && dados.usuario && (dados.usuario.sala || dados.usuario.salaId)) ||
+        (dados && (dados.sala || dados.salaId)) ||
+        '';
+      return sala ? `/painel?sala=${encodeURIComponent(sala)}` : '/painel';
+    }
+
+    async function enviarLogin(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btn-login');
+      const identificador = document.getElementById('login-usuario').value.trim();
+      const senha = document.getElementById('login-senha').value;
+
+      btn.disabled = true;
+      mostrarMensagem('Entrando...', '');
+
+      const timerAcordar = setTimeout(() => {
+        mostrarMensagem('O servidor está acordando (pode levar até 1 minuto)...', '');
+      }, 4000);
+
+      try {
+        const resp = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identificador, senha })
+        });
+        const dados = await lerRespostaJson(resp);
+
+        if (!resp.ok) {
+          mostrarMensagem(dados.erro || 'Usuário ou senha inválidos.', 'erro');
+          return;
+        }
+
+        if (dados.token) localStorage.setItem('sl_infinite_token', dados.token);
+        if (dados.usuario) localStorage.setItem('sl_infinite_usuario', JSON.stringify(dados.usuario));
+        mostrarMensagem('Login realizado! Abrindo painel...', 'sucesso');
+        const destino = montarDestinoPainel(dados);
+        setTimeout(() => { window.location.href = destino; }, 500);
+      } catch (err) {
+        mostrarMensagem('Não foi possível conectar ao servidor. Tente novamente em alguns segundos.', 'erro');
+      } finally {
+        clearTimeout(timerAcordar);
+        btn.disabled = false;
+      }
+    }
+
+    async function enviarCadastro(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btn-cadastro');
+      const nome = document.getElementById('cad-nome').value.trim();
+      const tiktok = document.getElementById('cad-tiktok').value.trim();
+      const email = document.getElementById('cad-email').value.trim();
+      const senha = document.getElementById('cad-senha').value;
+
+      btn.disabled = true;
+      mostrarMensagem('Criando sua conta...', '');
+
+      const timerAcordar = setTimeout(() => {
+        mostrarMensagem('O servidor está acordando (pode levar até 1 minuto)...', '');
+      }, 4000);
+
+      try {
+        const resp = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome, tiktok, email, senha })
+        });
+        const dados = await lerRespostaJson(resp);
+
+        if (!resp.ok) {
+          mostrarMensagem(dados.erro || 'Não foi possível criar a conta.', 'erro');
+          return;
+        }
+
+        if (dados.token) localStorage.setItem('sl_infinite_token', dados.token);
+        if (dados.usuario) localStorage.setItem('sl_infinite_usuario', JSON.stringify(dados.usuario));
+        mostrarMensagem('Conta criada! Abrindo seu painel...', 'sucesso');
+        const destino = montarDestinoPainel(dados);
+        setTimeout(() => { window.location.href = destino; }, 600);
+      } catch (err) {
+        mostrarMensagem('Não foi possível conectar ao servidor. Tente novamente em alguns segundos.', 'erro');
+      } finally {
+        clearTimeout(timerAcordar);
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
