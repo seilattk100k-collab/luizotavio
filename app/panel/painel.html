@@ -36,7 +36,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* FUNDO ANIMADO SUTIL COM BRILHOS */
     body::before,
     body::after {
       content: '';
@@ -70,18 +69,14 @@
       100% { transform: translate(40px, 30px) scale(1.12); }
     }
 
-    /* SCROLLBAR BONITA */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.25);
       border-radius: 999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-    /* EFEITO RIPPLE DE CLIQUE */
     .ripple-onda {
       position: absolute;
       border-radius: 50%;
@@ -91,13 +86,9 @@
       animation: rippleAnim 0.55s ease-out forwards;
     }
     @keyframes rippleAnim {
-      to {
-        transform: scale(3.2);
-        opacity: 0;
-      }
+      to { transform: scale(3.2); opacity: 0; }
     }
 
-    /* MENU LATERAL */
     .sidebar {
       position: relative;
       z-index: 2;
@@ -184,7 +175,6 @@
 
     .nav-spacer { flex: 1; }
 
-    /* ÁREA PRINCIPAL */
     .conteudo {
       position: relative;
       z-index: 1;
@@ -271,7 +261,6 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* PAINEL PRINCIPAL EM 2 COLUNAS */
     #pagina-painel { max-width: 100%; }
 
     .painel-grid {
@@ -292,7 +281,6 @@
       height: calc(100vh - 115px);
     }
 
-    /* CRONÔMETRO EM 2 COLUNAS (SIMULADOR NA DIREITA) */
     #pagina-cronometro { max-width: 100%; }
 
     .cronometro-grid {
@@ -318,9 +306,7 @@
     }
 
     .simulador-card-lateral .linha,
-    .simulador-card-lateral .abas {
-      flex-shrink: 0;
-    }
+    .simulador-card-lateral .abas { flex-shrink: 0; }
 
     .simulador-card-lateral #busca-presente {
       flex: 0 0 auto;
@@ -350,7 +336,6 @@
       .chat-card { position: static; height: 360px; }
     }
 
-    /* CARDS */
     .card {
       background: var(--bg-surface);
       backdrop-filter: blur(12px);
@@ -381,7 +366,6 @@
       align-items: center;
     }
 
-    /* INPUTS E SELECTS */
     input[type="text"],
     input[type="number"],
     select {
@@ -419,11 +403,8 @@
       color: var(--text-muted);
       margin-bottom: 6px;
     }
-    .regra-item input[type="number"] {
-      width: 100%;
-    }
+    .regra-item input[type="number"] { width: 100%; }
 
-    /* ATALHOS PERSONALIZADOS */
     .atalhos-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -440,17 +421,8 @@
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
     }
-    .atalho-nome {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .atalho-acoes {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .atalho-nome { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .atalho-acoes { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .atalho-btn {
       padding: 6px 10px;
       min-width: 78px;
@@ -462,11 +434,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .atalho-btn:hover {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.12);
     }
     .atalho-btn.gravando {
       border-color: #f59e0b;
@@ -484,12 +451,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .atalho-limpar:hover {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.45);
-    }
 
-    /* CONTROLE DE VOLUME / SLIDERS */
     .controle-som-wrap {
       display: flex;
       align-items: center;
@@ -519,15 +481,8 @@
       border: 2px solid #fff;
       box-shadow: 0 0 12px var(--accent);
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.22); }
-
-    input[type="range"].slider-volume {
-      flex: 1;
-      min-width: 160px;
-      max-width: 320px;
-    }
+    input[type="range"].slider-volume { flex: 1; min-width: 160px; max-width: 320px; }
 
     .badge-volume {
       min-width: 48px;
@@ -541,7 +496,6 @@
       padding: 4px 8px;
     }
 
-    /* BOTÕES */
     button.acao {
       position: relative;
       overflow: hidden;
@@ -558,51 +512,15 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.22s ease, filter 0.2s ease;
     }
-
-    button.acao::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: skewX(-22deg);
-      pointer-events: none;
-    }
-    button.acao:hover::after { animation: shimmerBtn 0.65s ease; }
-    @keyframes shimmerBtn { to { left: 160%; } }
-
-    button.acao:hover {
-      transform: translateY(-2px) scale(1.025);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px var(--accent);
-      filter: brightness(1.08);
-    }
+    button.acao:hover { transform: translateY(-2px) scale(1.025); filter: brightness(1.08); }
     button.acao:active { transform: scale(0.94); }
-
     button.acao.vermelho { background: linear-gradient(135deg, #dc2626, #e11d48); }
-    button.acao.vermelho:hover { box-shadow: 0 8px 24px rgba(239, 68, 68, 0.55); }
-
     button.acao.verde { background: linear-gradient(135deg, #16a34a, #059669); }
-    button.acao.verde:hover { box-shadow: 0 8px 24px rgba(34, 197, 94, 0.55); }
-
     button.acao.amarelo { background: linear-gradient(135deg, #d97706, #ea580c); }
-    button.acao.amarelo:hover { box-shadow: 0 8px 24px rgba(245, 158, 11, 0.55); }
-
     button.acao.cinza {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(148, 163, 184, 0.22);
       color: var(--text-main);
-    }
-    button.acao.cinza:hover {
-      background: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    #btn-conectar-live { animation: pulsoSuaveBtn 2.6s ease-in-out infinite; }
-    @keyframes pulsoSuaveBtn {
-      0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
-      50%      { box-shadow: 0 4px 24px var(--accent), 0 0 0 3px rgba(255, 255, 255, 0.08); }
     }
 
     .btn-pulso-clique { animation: btnPulsoClique 0.32s cubic-bezier(0.22, 1.35, 0.36, 1); }
@@ -612,17 +530,13 @@
       100% { transform: scale(1); }
     }
 
-    /* CARDS DE MÉTRICAS DA LIVE (3 COLUNAS) */
     .grade-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(130px, 1fr));
       gap: 12px;
       margin-top: 6px;
     }
-
-    @media (max-width: 720px) {
-      .grade-stats { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 720px) { .grade-stats { grid-template-columns: 1fr; } }
 
     .stat-box {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.28));
@@ -633,16 +547,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .stat-box:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    }
-    .stat-box.seguidores:hover { border-color: #4ade80; }
-    .stat-box.likes:hover { border-color: #fe2c55; }
-
     .stat-icone {
       position: relative;
       width: 46px;
@@ -656,25 +561,9 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .stat-icone svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .stat-box.seguidores .stat-icone {
-      background: rgba(34, 197, 94, 0.15);
-      border-color: rgba(74, 222, 128, 0.35);
-      color: #4ade80;
-    }
-    .stat-box.likes .stat-icone {
-      background: rgba(254, 44, 85, 0.15);
-      border-color: rgba(254, 44, 85, 0.42);
-      color: #fe2c55;
-    }
+    .stat-icone svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.1; }
+    .stat-box.seguidores .stat-icone { background: rgba(34, 197, 94, 0.15); border-color: rgba(74, 222, 128, 0.35); color: #4ade80; }
+    .stat-box.likes .stat-icone { background: rgba(254, 44, 85, 0.15); border-color: rgba(254, 44, 85, 0.42); color: #fe2c55; }
 
     .ponto-live {
       position: absolute;
@@ -685,33 +574,14 @@
       border-radius: 50%;
       background: #ef4444;
       border: 2px solid var(--bg-base);
-      box-shadow: 0 0 10px #ef4444;
       animation: statusPulse 1.2s ease-in-out infinite;
     }
 
-    .stat-info { text-align: left; }
-
-    .stat-valor {
-      display: inline-block;
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1.05;
-      color: #60a5fa;
-      transition: transform 0.18s ease;
-    }
+    .stat-valor { display: inline-block; font-size: 28px; font-weight: 900; line-height: 1.05; color: #60a5fa; }
     .stat-box.seguidores .stat-valor { color: #4ade80; }
     .stat-box.likes .stat-valor { color: #fb7185; }
-
-    .stat-valor.pop { animation: statPop 0.35s cubic-bezier(0.22, 1.4, 0.36, 1); }
-    @keyframes statPop {
-      0%   { transform: scale(1); }
-      45%  { transform: scale(1.22); filter: brightness(1.3); }
-      100% { transform: scale(1); }
-    }
-
     .stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
-    /* CHAT, RECENTES (FIXO SEM TREMEDEIRA) E LOGS */
     #chat-live, #lista-recentes, #log {
       background: var(--bg-input);
       border: 1px solid rgba(148, 163, 184, 0.12);
@@ -720,11 +590,8 @@
       overflow-y: auto;
       line-height: 1.65;
     }
-
     #chat-live { font-size: 13px; flex: 1; color: var(--text-main); }
-
     .chat-linha { padding: 3px 6px; border-radius: 6px; }
-    .chat-linha:hover { background: rgba(255, 255, 255, 0.05); }
     .chat-linha strong { color: var(--accent); margin-right: 6px; }
 
     #lista-recentes {
@@ -733,10 +600,8 @@
       min-height: 185px;
       max-height: 185px;
       color: var(--text-main);
-      overflow-y: auto;
       contain: strict;
     }
-
     .recente-item {
       padding: 4px 8px;
       margin-bottom: 3px;
@@ -755,7 +620,6 @@
 
     #log { font-size: 12px; height: 155px; color: var(--text-muted); }
 
-    /* PRÉVIA + PERSONALIZADOR LADO A LADO */
     .preview-personalizar-grid {
       display: grid;
       grid-template-columns: minmax(0, 640px) minmax(260px, 1fr);
@@ -763,7 +627,6 @@
       align-items: start;
       margin-top: 8px;
     }
-
     @media (max-width: 1380px) { .preview-personalizar-grid { grid-template-columns: 1fr; } }
 
     .preview-container {
@@ -776,6 +639,21 @@
       overflow: hidden;
       position: relative;
       box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .preview-badge-mudo {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(9, 10, 16, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      pointer-events: none;
     }
 
     .preview-iframe {
@@ -796,21 +674,9 @@
       flex-direction: column;
       gap: 11px;
     }
+    .personalizar-box h4 { font-size: 14px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
 
-    .personalizar-box h4 {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.2px;
-      margin-bottom: 2px;
-    }
-
-    .presets-timer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
+    .presets-timer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .preset-timer-btn {
       padding: 7px 6px;
       border-radius: 8px;
@@ -821,143 +687,41 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .preset-timer-btn:hover {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateY(-1px);
     }
 
-    .campo-estilo label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .campo-estilo input[type="range"] { width: 100%; }
-    .campo-estilo select { width: 100%; padding: 8px 10px; font-size: 13px; }
-
+    .campo-estilo label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .campo-estilo input[type="range"], .campo-estilo select { width: 100%; }
     .cores-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cores-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+    .cor-item label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; text-align: center; }
+    .cor-item input[type="color"] { width: 100%; height: 36px; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; background: var(--bg-input); cursor: pointer; }
+    .check-estilo { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
-    .cor-item label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      text-align: center;
-    }
-
-    .cor-item input[type="color"] {
-      width: 100%;
-      height: 36px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 8px;
-      background: var(--bg-input);
-      cursor: pointer;
-      padding: 2px;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .cor-item input[type="color"]:hover { transform: scale(1.06); border-color: var(--accent); }
-
-    .check-estilo {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      user-select: none;
-    }
-    .check-estilo input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
-
-    /* TEMAS PRONTOS */
     .temas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 8px; }
-
     .tema-btn {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-main);
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .tema-btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
     .tema-bolinha { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.35); }
 
-    /* ABAS DO SIMULADOR */
     .abas { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
     .aba {
-      position: relative;
-      overflow: hidden;
-      padding: 8px 15px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      padding: 8px 15px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid var(--border-subtle);
     }
-    .aba:hover { color: #fff; border-color: var(--accent); transform: translateY(-2px); }
-    .aba:active { transform: scale(0.94); }
-    .aba.ativa {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.4);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px var(--accent);
-    }
+    .aba.ativa { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
 
-    /* BOTÕES DE PRESENTES */
     .grade-botoes {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 9px;
-      max-height: 330px;
-      overflow-y: auto;
-      padding: 2px 4px 4px 2px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 9px;
+      max-height: 330px; overflow-y: auto; padding: 2px 4px 4px 2px;
     }
-
     button.presente {
-      position: relative;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      color: var(--text-main);
-      font-family: inherit;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 11px;
-      min-height: 56px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-      transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 12px;
+      color: var(--text-main); font-family: inherit; text-align: left; display: flex; align-items: center;
+      gap: 10px; padding: 9px 11px; min-height: 56px; cursor: pointer; font-weight: 700; font-size: 13px;
     }
-    button.presente:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--accent); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); transform: translateY(-2px) scale(1.015); }
-    button.presente:active { transform: scale(0.95); }
-    button.presente img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)); transition: transform 0.18s ease; }
-    button.presente:hover img { transform: scale(1.14) rotate(-4deg); }
+    button.presente img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
     .info-presente { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
 
     .box-url { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
@@ -966,39 +730,27 @@
 </head>
 <body>
 
-  <!-- BARRA LATERAL -->
   <aside class="sidebar">
     <div class="logo">SL<br>INFINITE</div>
 
     <button class="nav-btn ativa" data-pagina="painel" onclick="abrirPagina('painel', this)">
-      <svg viewBox="0 0 24 24">
-        <path d="M3 10.5 12 3l9 7.5" />
-        <path d="M5 9.5V20h14V9.5" />
-      </svg>
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /></svg>
       Painel
     </button>
 
     <button class="nav-btn" data-pagina="cronometro" onclick="abrirPagina('cronometro', this)">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="13" r="8" />
-        <path d="M12 9v4l2.5 2.5" />
-        <path d="M9 2h6" />
-      </svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M9 2h6" /></svg>
       Cronômetro
     </button>
 
     <div class="nav-spacer"></div>
 
     <button class="nav-btn" data-pagina="config" onclick="abrirPagina('config', this)" title="Personalizar aparência do painel">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-      </svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
       Config
     </button>
   </aside>
 
-  <!-- CONTEÚDO PRINCIPAL -->
   <main class="conteudo">
     <div class="header">
       <h1 id="titulo-pagina">Painel de Controle</h1>
@@ -1008,7 +760,6 @@
       </div>
     </div>
 
-    <!-- ABA 1: PAINEL DE CONTROLE -->
     <section id="pagina-painel" class="pagina ativa">
       <div class="painel-grid">
         <div class="painel-coluna-esquerda">
@@ -1025,46 +776,16 @@
             <h3>Resumo da Live ao Vivo</h3>
             <div class="grade-stats">
               <div class="stat-box">
-                <div class="stat-icone" title="Pessoas assistindo agora">
-                  <span class="ponto-live"></span>
-                  <svg viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                </div>
-                <div class="stat-info">
-                  <div class="stat-valor" id="stat-espectadores">0</div>
-                  <div class="stat-label">Pessoas agora</div>
-                </div>
+                <div class="stat-icone"><span class="ponto-live"></span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg></div>
+                <div class="stat-info"><div class="stat-valor" id="stat-espectadores">0</div><div class="stat-label">Pessoas agora</div></div>
               </div>
-
               <div class="stat-box seguidores">
-                <div class="stat-icone" title="Novos seguidores">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <line x1="19" y1="8" x2="19" y2="14" />
-                    <line x1="16" y1="11" x2="22" y2="11" />
-                  </svg>
-                </div>
-                <div class="stat-info">
-                  <div class="stat-valor" id="stat-seguidores">0</div>
-                  <div class="stat-label">Novos seguidores</div>
-                </div>
+                <div class="stat-icone"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg></div>
+                <div class="stat-info"><div class="stat-valor" id="stat-seguidores">0</div><div class="stat-label">Novos seguidores</div></div>
               </div>
-
               <div class="stat-box likes">
-                <div class="stat-icone" title="Total de likes da live">
-                  <svg viewBox="0 0 24 24" style="fill: currentColor; stroke: none;">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                  </svg>
-                </div>
-                <div class="stat-info">
-                  <div class="stat-valor" id="stat-likes">0</div>
-                  <div class="stat-label">Likes da live</div>
-                </div>
+                <div class="stat-icone"><svg viewBox="0 0 24 24" style="fill: currentColor; stroke: none;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></div>
+                <div class="stat-info"><div class="stat-valor" id="stat-likes">0</div><div class="stat-label">Likes da live</div></div>
               </div>
             </div>
           </div>
@@ -1087,20 +808,19 @@
       </div>
     </section>
 
-    <!-- ABA 2: CRONÔMETRO -->
     <section id="pagina-cronometro" class="pagina">
       <div class="cronometro-grid">
         <div class="cronometro-coluna-esquerda">
           <div class="card">
-            <h3>Visão ao Vivo (Prévia do Overlay)</h3>
+            <h3>Visão ao Vivo (Prévia do Overlay — Sem Áudio)</h3>
             <div class="preview-personalizar-grid">
               <div class="preview-container">
+                <span class="preview-badge-mudo">PREVIEW MUDO</span>
                 <iframe id="preview-iframe" class="preview-iframe" src="about:blank"></iframe>
               </div>
 
               <div class="personalizar-box">
                 <h4>Personalizar Cronômetro</h4>
-
                 <div class="campo-estilo">
                   <label>Predefinições rápidas</label>
                   <div class="presets-timer-grid">
@@ -1126,41 +846,23 @@
                 </div>
 
                 <div class="campo-estilo">
-                  <label for="opt-tamanho">
-                    <span>Tamanho da Fonte</span>
-                    <span id="lbl-tamanho">48px</span>
-                  </label>
+                  <label for="opt-tamanho"><span>Tamanho da Fonte</span><span id="lbl-tamanho">48px</span></label>
                   <input type="range" id="opt-tamanho" min="24" max="96" value="48" oninput="enviarEstiloTimer()" />
                 </div>
 
                 <div class="cores-grid">
-                  <div class="cor-item">
-                    <label for="opt-cor-texto">Texto</label>
-                    <input type="color" id="opt-cor-texto" value="#ffffff" oninput="enviarEstiloTimer()" />
-                  </div>
-                  <div class="cor-item">
-                    <label for="opt-cor-fundo">Fundo</label>
-                    <input type="color" id="opt-cor-fundo" value="#2563eb" oninput="enviarEstiloTimer()" />
-                  </div>
-                  <div class="cor-item">
-                    <label for="opt-cor-borda">Borda</label>
-                    <input type="color" id="opt-cor-borda" value="#60a5fa" oninput="enviarEstiloTimer()" />
-                  </div>
+                  <div class="cor-item"><label for="opt-cor-texto">Texto</label><input type="color" id="opt-cor-texto" value="#ffffff" oninput="enviarEstiloTimer()" /></div>
+                  <div class="cor-item"><label for="opt-cor-fundo">Fundo</label><input type="color" id="opt-cor-fundo" value="#2563eb" oninput="enviarEstiloTimer()" /></div>
+                  <div class="cor-item"><label for="opt-cor-borda">Borda</label><input type="color" id="opt-cor-borda" value="#60a5fa" oninput="enviarEstiloTimer()" /></div>
                 </div>
 
                 <div class="campo-estilo">
-                  <label for="opt-opacidade">
-                    <span>Opacidade do Fundo</span>
-                    <span id="lbl-opacidade">100%</span>
-                  </label>
+                  <label for="opt-opacidade"><span>Opacidade do Fundo</span><span id="lbl-opacidade">100%</span></label>
                   <input type="range" id="opt-opacidade" min="0" max="100" value="100" oninput="enviarEstiloTimer()" />
                 </div>
 
                 <div class="campo-estilo">
-                  <label for="opt-borda-raio">
-                    <span>Arredondamento</span>
-                    <span id="lbl-borda-raio">16px</span>
-                  </label>
+                  <label for="opt-borda-raio"><span>Arredondamento</span><span id="lbl-borda-raio">16px</span></label>
                   <input type="range" id="opt-borda-raio" min="0" max="40" value="16" oninput="enviarEstiloTimer()" />
                 </div>
 
@@ -1169,13 +871,11 @@
                   Mostrar caixa de fundo
                 </label>
 
-                <button class="acao cinza" type="button" onclick="restaurarEstiloPadrao()" style="margin-top: 2px;">
-                  Restaurar padrão
-                </button>
+                <button class="acao cinza" type="button" onclick="restaurarEstiloPadrao()">Restaurar padrão</button>
               </div>
             </div>
             <p class="dica">
-              Tudo que acontecer na live ou no simulador ao lado aparece em tempo real aqui e no OBS / TikTok LIVE Studio.
+              A prévia acima já pede <code>preview=1&amp;muted=1</code> para não duplicar som no navegador. O áudio fica no link exportado para o OBS / TikTok LIVE Studio.
             </p>
           </div>
 
@@ -1183,7 +883,7 @@
             <div class="linha" style="justify-content: space-between;">
               <div>
                 <h3 style="margin-bottom: 4px;">Modo Live Infinita</h3>
-                <p class="dica" style="margin-top: 0;">Quando ativado, nunca trava em 00:00, desacelera abaixo de 10s e sobe em saltos progressivos aleatórios com seguidores simulados no padrão do overlay.</p>
+                <p class="dica" style="margin-top: 0;">Quando ativado, nunca trava em 00:00 e sobe em saltos progressivos aleatórios com seguidores simulados.</p>
               </div>
               <button class="acao cinza" id="btn-live-infinita" onclick="alternarLiveInfinita()">Desativado</button>
             </div>
@@ -1204,79 +904,36 @@
 
             <div class="regras-tempo-grid">
               <div class="regra-item">
-                <label for="input-seg-moeda">Segundos por moeda (aceita decimal, ex: 0.5)</label>
+                <label for="input-seg-moeda">Segundos por moeda</label>
                 <input type="number" id="input-seg-moeda" value="1" min="0" step="0.1" oninput="atualizarRegrasTempo()" />
               </div>
               <div class="regra-item">
-                <label for="input-seg-seguidor">Segundos por seguidor (aceita decimal, ex: 0.5)</label>
+                <label for="input-seg-seguidor">Segundos por seguidor</label>
                 <input type="number" id="input-seg-seguidor" value="1" min="0" step="0.1" oninput="atualizarRegrasTempo()" />
               </div>
             </div>
 
             <div class="controle-som-wrap">
               <button class="acao verde" id="btn-mudo" type="button" onclick="alternarSom()">🔊 Som: ON</button>
-              <input
-                id="controle-volume"
-                class="slider-volume"
-                type="range"
-                min="0"
-                max="100"
-                value="60"
-                oninput="enviarConfigSom()"
-              />
+              <input id="controle-volume" class="slider-volume" type="range" min="0" max="100" value="60" oninput="enviarConfigSom()" />
               <span id="valor-volume" class="badge-volume">60%</span>
             </div>
           </div>
 
           <div class="card">
             <h3>Atalhos de Teclado do Cronômetro</h3>
-            <p class="dica" style="margin-top:0;">
-              Clique em <strong>Gravar</strong> e aperte a tecla ou combinação desejada (ex: <code>F6</code>, <code>NumpadAdd</code>, <code>Ctrl+Shift+P</code>). Aperte <code>Esc</code> para cancelar. Funciona com o painel focado (e para funcionar jogando Minecraft, use o AutoHotkey chamando <code>/api/atalho</code>).
-            </p>
             <div class="atalhos-grid">
-              <div class="atalho-item">
-                <span class="atalho-nome">Pausar / Continuar</span>
-                <div class="atalho-acoes">
-                  <button type="button" class="atalho-btn" id="atalho-pausar" onclick="iniciarGravacaoAtalho('pausar')">Gravar</button>
-                  <button type="button" class="atalho-limpar" title="Limpar atalho" onclick="limparAtalho('pausar')">×</button>
-                </div>
-              </div>
-              <div class="atalho-item">
-                <span class="atalho-nome">Zerar</span>
-                <div class="atalho-acoes">
-                  <button type="button" class="atalho-btn" id="atalho-zerar" onclick="iniciarGravacaoAtalho('zerar')">Gravar</button>
-                  <button type="button" class="atalho-limpar" title="Limpar atalho" onclick="limparAtalho('zerar')">×</button>
-                </div>
-              </div>
-              <div class="atalho-item">
-                <span class="atalho-nome">+30 segundos</span>
-                <div class="atalho-acoes">
-                  <button type="button" class="atalho-btn" id="atalho-mais30" onclick="iniciarGravacaoAtalho('mais30')">Gravar</button>
-                  <button type="button" class="atalho-limpar" title="Limpar atalho" onclick="limparAtalho('mais30')">×</button>
-                </div>
-              </div>
-              <div class="atalho-item">
-                <span class="atalho-nome">-30 segundos</span>
-                <div class="atalho-acoes">
-                  <button type="button" class="atalho-btn" id="atalho-menos30" onclick="iniciarGravacaoAtalho('menos30')">Gravar</button>
-                  <button type="button" class="atalho-limpar" title="Limpar atalho" onclick="limparAtalho('menos30')">×</button>
-                </div>
-              </div>
-              <div class="atalho-item">
-                <span class="atalho-nome">Redefinir 1 minuto</span>
-                <div class="atalho-acoes">
-                  <button type="button" class="atalho-btn" id="atalho-redefinir1" onclick="iniciarGravacaoAtalho('redefinir1')">Gravar</button>
-                  <button type="button" class="atalho-limpar" title="Limpar atalho" onclick="limparAtalho('redefinir1')">×</button>
-                </div>
-              </div>
+              <div class="atalho-item"><span class="atalho-nome">Pausar / Continuar</span><div class="atalho-acoes"><button type="button" class="atalho-btn" id="atalho-pausar" onclick="iniciarGravacaoAtalho('pausar')">Gravar</button><button type="button" class="atalho-limpar" onclick="limparAtalho('pausar')">×</button></div></div>
+              <div class="atalho-item"><span class="atalho-nome">Zerar</span><div class="atalho-acoes"><button type="button" class="atalho-btn" id="atalho-zerar" onclick="iniciarGravacaoAtalho('zerar')">Gravar</button><button type="button" class="atalho-limpar" onclick="limparAtalho('zerar')">×</button></div></div>
+              <div class="atalho-item"><span class="atalho-nome">+30 segundos</span><div class="atalho-acoes"><button type="button" class="atalho-btn" id="atalho-mais30" onclick="iniciarGravacaoAtalho('mais30')">Gravar</button><button type="button" class="atalho-limpar" onclick="limparAtalho('mais30')">×</button></div></div>
+              <div class="atalho-item"><span class="atalho-nome">-30 segundos</span><div class="atalho-acoes"><button type="button" class="atalho-btn" id="atalho-menos30" onclick="iniciarGravacaoAtalho('menos30')">Gravar</button><button type="button" class="atalho-limpar" onclick="limparAtalho('menos30')">×</button></div></div>
+              <div class="atalho-item"><span class="atalho-nome">Redefinir 1 minuto</span><div class="atalho-acoes"><button type="button" class="atalho-btn" id="atalho-redefinir1" onclick="iniciarGravacaoAtalho('redefinir1')">Gravar</button><button type="button" class="atalho-limpar" onclick="limparAtalho('redefinir1')">×</button></div></div>
             </div>
           </div>
 
           <div class="card">
             <h3>Link do Overlay (Cronômetro + Ações)</h3>
-            <p class="dica">
-              Copie o link abaixo e adicione como <strong>Fonte de Navegador (1920 × 1080)</strong> no <strong>OBS Studio</strong> ou no <strong>TikTok LIVE Studio</strong>:
-            </p>
+            <p class="dica">Adicione como <strong>Fonte de Navegador (1920 × 1080)</strong> no OBS Studio ou TikTok LIVE Studio:</p>
             <div class="box-url">
               <input type="text" id="url-overlay" value="" readonly />
               <button class="acao" onclick="copiarUrl()">Copiar link</button>
@@ -1289,101 +946,48 @@
         <div class="card simulador-card-lateral">
           <div class="linha" style="justify-content: space-between; margin-bottom: 8px;">
             <h3 style="margin-bottom:0;">Simulador de Eventos (gifts.json)</h3>
-            <div class="linha" style="gap: 6px;">
-              <button class="acao verde" id="btn-simular-seg-2" onclick="enviarSeguidor()">+ Testar Seguidor (+1s)</button>
-            </div>
+            <button class="acao verde" id="btn-simular-seg-2" onclick="enviarSeguidor()">+ Testar Seguidor (+1s)</button>
           </div>
-
           <div class="abas">
             <button class="aba ativa" id="aba-popular" onclick="trocarAba('popular')">Populares (0)</button>
             <button class="aba" id="aba-epico" onclick="trocarAba('epico')">Épicos (0)</button>
           </div>
-
           <input type="text" id="busca-presente" placeholder="Buscar presente pelo nome..." oninput="renderizarPresentes()" />
-
-          <div id="botoes-presentes" class="grade-botoes">
-            <span>Aguardando lista do servidor...</span>
-          </div>
+          <div id="botoes-presentes" class="grade-botoes"><span>Aguardando lista do servidor...</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ABA 3: CONFIGURAÇÕES DO PAINEL -->
     <section id="pagina-config" class="pagina">
       <div class="card">
         <h3>Temas Prontos</h3>
-        <p class="dica" style="margin-top:0; margin-bottom:10px;">
-          Clique em qualquer tema para aplicar na hora em todo o <strong>SL Infinite</strong>. As alterações ficam salvas automaticamente.
-        </p>
         <div class="temas-grid">
-          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('azul')">
-            <span class="tema-bolinha" style="background: linear-gradient(135deg, #3b82f6, #6366f1);"></span>
-            Azul & Roxo
-          </button>
-          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('verde')">
-            <span class="tema-bolinha" style="background: linear-gradient(135deg, #22c55e, #10b981);"></span>
-            Verde Neon
-          </button>
-          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('vermelho')">
-            <span class="tema-bolinha" style="background: linear-gradient(135deg, #ef4444, #f97316);"></span>
-            Fogo / Vermelho
-          </button>
-          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('cyberpunk')">
-            <span class="tema-bolinha" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);"></span>
-            Cyberpunk
-          </button>
-          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('dourado')">
-            <span class="tema-bolinha" style="background: linear-gradient(135deg, #f59e0b, #eab308);"></span>
-            Dourado
-          </button>
-          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('dark')">
-            <span class="tema-bolinha" style="background: linear-gradient(135deg, #64748b, #0f172a);"></span>
-            Dark Puro
-          </button>
+          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('azul')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #3b82f6, #6366f1);"></span>Azul & Roxo</button>
+          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('verde')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #22c55e, #10b981);"></span>Verde Neon</button>
+          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('vermelho')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #ef4444, #f97316);"></span>Fogo / Vermelho</button>
+          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('cyberpunk')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);"></span>Cyberpunk</button>
+          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('dourado')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #f59e0b, #eab308);"></span>Dourado</button>
+          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('dark')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #64748b, #0f172a);"></span>Dark Puro</button>
         </div>
       </div>
 
       <div class="card">
         <h3>Personalizar Cores do Painel</h3>
         <div class="cores-grid-2" style="margin-top:10px;">
-          <div class="cor-item">
-            <label for="cfg-accent">Cor Principal</label>
-            <input type="color" id="cfg-accent" value="#3b82f6" oninput="atualizarTemaCustom()" />
-          </div>
-          <div class="cor-item">
-            <label for="cfg-accent2">Cor Secundária</label>
-            <input type="color" id="cfg-accent2" value="#6366f1" oninput="atualizarTemaCustom()" />
-          </div>
-          <div class="cor-item">
-            <label for="cfg-bg">Fundo do Site</label>
-            <input type="color" id="cfg-bg" value="#090a10" oninput="atualizarTemaCustom()" />
-          </div>
-          <div class="cor-item">
-            <label for="cfg-surface">Cor dos Cards</label>
-            <input type="color" id="cfg-surface" value="#141622" oninput="atualizarTemaCustom()" />
-          </div>
-          <div class="cor-item">
-            <label for="cfg-text">Cor do Texto</label>
-            <input type="color" id="cfg-text" value="#f1f5f9" oninput="atualizarTemaCustom()" />
-          </div>
+          <div class="cor-item"><label for="cfg-accent">Cor Principal</label><input type="color" id="cfg-accent" value="#3b82f6" oninput="atualizarTemaCustom()" /></div>
+          <div class="cor-item"><label for="cfg-accent2">Cor Secundária</label><input type="color" id="cfg-accent2" value="#6366f1" oninput="atualizarTemaCustom()" /></div>
+          <div class="cor-item"><label for="cfg-bg">Fundo do Site</label><input type="color" id="cfg-bg" value="#090a10" oninput="atualizarTemaCustom()" /></div>
+          <div class="cor-item"><label for="cfg-surface">Cor dos Cards</label><input type="color" id="cfg-surface" value="#141622" oninput="atualizarTemaCustom()" /></div>
+          <div class="cor-item"><label for="cfg-text">Cor do Texto</label><input type="color" id="cfg-text" value="#f1f5f9" oninput="atualizarTemaCustom()" /></div>
         </div>
-
         <div class="campo-estilo" style="margin-top:18px;">
-          <label for="cfg-glow">
-            <span>Intensidade do Brilho no Fundo</span>
-            <span id="lbl-cfg-glow">22%</span>
-          </label>
+          <label for="cfg-glow"><span>Intensidade do Brilho no Fundo</span><span id="lbl-cfg-glow">22%</span></label>
           <input type="range" id="cfg-glow" min="0" max="50" value="22" oninput="atualizarTemaCustom()" />
         </div>
-
         <div class="campo-estilo" style="margin-top:14px;">
-          <label for="cfg-radius">
-            <span>Arredondamento dos Cards</span>
-            <span id="lbl-cfg-radius">16px</span>
-          </label>
+          <label for="cfg-radius"><span>Arredondamento dos Cards</span><span id="lbl-cfg-radius">16px</span></label>
           <input type="range" id="cfg-radius" min="4" max="28" value="16" oninput="atualizarTemaCustom()" />
         </div>
-
         <div class="linha" style="margin-top:20px;">
           <button class="acao cinza" type="button" onclick="resetarTemaPainel()">Restaurar Visual Padrão</button>
           <span id="aviso-tema" style="font-size:13px; color:#4ade80; font-weight:600;"></span>
@@ -1393,11 +997,9 @@
   </main>
 
   <script>
-    /* ANIMAÇÃO GLOBAL DE CLIQUE (RIPPLE + PULSO) */
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn) return;
-
       const rect = btn.getBoundingClientRect();
       const size = Math.max(rect.width, rect.height);
       const ripple = document.createElement('span');
@@ -1408,13 +1010,11 @@
       ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
       btn.appendChild(ripple);
       setTimeout(() => ripple.remove(), 560);
-
       btn.classList.remove('btn-pulso-clique');
       void btn.offsetWidth;
       btn.classList.add('btn-pulso-clique');
     });
 
-    /* --- PERSONALIZAÇÃO DO TEMA DO PAINEL --- */
     const TEMAS_PRESET = {
       azul:      { accent: '#3b82f6', accent2: '#6366f1', bg: '#090a10', surface: '#141622', text: '#f1f5f9', glow: 22, radius: 16 },
       verde:     { accent: '#22c55e', accent2: '#10b981', bg: '#060d09', surface: '#0f1c15', text: '#ecfdf5', glow: 24, radius: 16 },
@@ -1423,7 +1023,6 @@
       dourado:   { accent: '#f59e0b', accent2: '#eab308', bg: '#0c0a06', surface: '#1c180f', text: '#fefce8', glow: 20, radius: 14 },
       dark:      { accent: '#64748b', accent2: '#475569', bg: '#050507', surface: '#111216', text: '#f1f5f9', glow: 8,  radius: 12 }
     };
-
     const CHAVE_TEMA = 'sl_infinite_tema_painel';
 
     function hexToRgba(hex, alpha) {
@@ -1453,19 +1052,17 @@
       document.getElementById('cfg-radius').value = tema.radius;
       document.getElementById('lbl-cfg-glow').textContent = `${tema.glow}%`;
       document.getElementById('lbl-cfg-radius').textContent = `${tema.radius}px`;
-
       if (salvar) localStorage.setItem(CHAVE_TEMA, JSON.stringify(tema));
     }
 
     function aplicarTemaPreset(nome) {
-      const preset = TEMAS_PRESET[nome];
-      if (!preset) return;
-      aplicarTemaPainel({ ...preset }, true);
+      if (!TEMAS_PRESET[nome]) return;
+      aplicarTemaPainel({ ...TEMAS_PRESET[nome] }, true);
       mostrarAvisoTema('Tema aplicado e salvo!');
     }
 
     function atualizarTemaCustom() {
-      const tema = {
+      aplicarTemaPainel({
         accent: document.getElementById('cfg-accent').value,
         accent2: document.getElementById('cfg-accent2').value,
         bg: document.getElementById('cfg-bg').value,
@@ -1473,8 +1070,7 @@
         text: document.getElementById('cfg-text').value,
         glow: Number(document.getElementById('cfg-glow').value),
         radius: Number(document.getElementById('cfg-radius').value)
-      };
-      aplicarTemaPainel(tema, true);
+      }, true);
     }
 
     function resetarTemaPainel() {
@@ -1493,7 +1089,6 @@
       if (salvo && salvo.accent) aplicarTemaPainel(salvo, false);
     } catch (e) {}
 
-    /* --- ATALHOS PERSONALIZADOS DO CRONÔMETRO (USANDO e.code) --- */
     const CHAVE_ATALHOS = 'sl_infinite_atalhos_cronometro';
     const ACOES_ATALHOS = ['pausar', 'zerar', 'mais30', 'menos30', 'redefinir1'];
     let atalhos = { pausar: '', zerar: '', mais30: '', menos30: '', redefinir1: '' };
@@ -1506,24 +1101,15 @@
       }
     } catch (e) {}
 
-    function salvarAtalhos() {
-      localStorage.setItem(CHAVE_ATALHOS, JSON.stringify(atalhos));
-    }
+    function salvarAtalhos() { localStorage.setItem(CHAVE_ATALHOS, JSON.stringify(atalhos)); }
 
     function formatarCombinacaoTecla(e) {
       const partes = [];
       if (e.ctrlKey) partes.push('Ctrl');
       if (e.altKey) partes.push('Alt');
       if (e.shiftKey) partes.push('Shift');
-
-      const ehModificador = [
-        'ControlLeft', 'ControlRight',
-        'AltLeft', 'AltRight',
-        'ShiftLeft', 'ShiftRight',
-        'MetaLeft', 'MetaRight'
-      ].includes(e.code);
+      const ehModificador = ['ControlLeft','ControlRight','AltLeft','AltRight','ShiftLeft','ShiftRight','MetaLeft','MetaRight'].includes(e.code);
       if (ehModificador) return null;
-
       partes.push(e.code || e.key);
       return partes.join('+');
     }
@@ -1533,22 +1119,12 @@
         const btn = document.getElementById(`atalho-${acao}`);
         if (!btn) return;
         btn.classList.toggle('gravando', gravandoAtalho === acao);
-        if (gravandoAtalho === acao) btn.textContent = 'Aperte...';
-        else btn.textContent = atalhos[acao] || 'Gravar';
+        btn.textContent = gravandoAtalho === acao ? 'Aperte...' : (atalhos[acao] || 'Gravar');
       });
     }
 
-    function iniciarGravacaoAtalho(acao) {
-      gravandoAtalho = gravandoAtalho === acao ? null : acao;
-      renderizarAtalhos();
-    }
-
-    function limparAtalho(acao) {
-      atalhos[acao] = '';
-      if (gravandoAtalho === acao) gravandoAtalho = null;
-      salvarAtalhos();
-      renderizarAtalhos();
-    }
+    function iniciarGravacaoAtalho(acao) { gravandoAtalho = gravandoAtalho === acao ? null : acao; renderizarAtalhos(); }
+    function limparAtalho(acao) { atalhos[acao] = ''; if (gravandoAtalho === acao) gravandoAtalho = null; salvarAtalhos(); renderizarAtalhos(); }
 
     function executarAcaoAtalho(acao) {
       if (acao === 'pausar') alternarPausa();
@@ -1565,11 +1141,7 @@
     window.addEventListener('keydown', (e) => {
       if (gravandoAtalho) {
         e.preventDefault();
-        if (e.code === 'Escape' || e.key === 'Escape') {
-          gravandoAtalho = null;
-          renderizarAtalhos();
-          return;
-        }
+        if (e.code === 'Escape' || e.key === 'Escape') { gravandoAtalho = null; renderizarAtalhos(); return; }
         const combo = formatarCombinacaoTecla(e);
         if (!combo) return;
         ACOES_ATALHOS.forEach((a) => { if (atalhos[a] === combo) atalhos[a] = ''; });
@@ -1579,22 +1151,15 @@
         renderizarAtalhos();
         return;
       }
-
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-
       const combo = formatarCombinacaoTecla(e);
       if (!combo) return;
       const acaoEncontrada = ACOES_ATALHOS.find((a) => atalhos[a] && atalhos[a] === combo);
-      if (acaoEncontrada) {
-        e.preventDefault();
-        executarAcaoAtalho(acaoEncontrada);
-      }
+      if (acaoEncontrada) { e.preventDefault(); executarAcaoAtalho(acaoEncontrada); }
     });
-
     renderizarAtalhos();
 
-    /* --- RESTANTE DO PAINEL --- */
     const statusServidor = document.getElementById('status-servidor');
     const statusLive = document.getElementById('status-live');
     const logEl = document.getElementById('log');
@@ -1616,37 +1181,22 @@
     let ultimoEspectadores = 0;
     let ultimoSeguidores = 0;
     let ultimoLikes = 0;
-
-    let regrasTempo = {
-      segundosPorMoeda: 1,
-      segundosPorSeguidor: 1
-    };
+    let ultimoHashRecentes = '';
+    let regrasTempo = { segundosPorMoeda: 1, segundosPorSeguidor: 1 };
 
     const ESTILO_PADRAO = {
-      fonte: "'Fredoka', 'Segoe UI', sans-serif",
-      tamanho: 48,
-      corTexto: '#ffffff',
-      corFundo: '#2563eb',
-      corBorda: '#60a5fa',
-      opacidadeFundo: 100,
-      bordaArredondada: 16,
-      mostrarFundo: true
+      fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#ffffff',
+      corFundo: '#2563eb', corBorda: '#60a5fa', opacidadeFundo: 100, bordaArredondada: 16, mostrarFundo: true
     };
-
     const PRESETS_TIMER = {
-      azul:      { fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#ffffff', corFundo: '#2563eb', corBorda: '#60a5fa', opacidadeFundo: 100, bordaArredondada: 16, mostrarFundo: true },
-      minecraft: { fonte: "'Press Start 2P', monospace",       tamanho: 34, corTexto: '#f8fafc', corFundo: '#166534', corBorda: '#4ade80', opacidadeFundo: 95,  bordaArredondada: 6,  mostrarFundo: true },
-      neon:      { fonte: "'Poppins', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#f5d0fe', corFundo: '#4c1d95', corBorda: '#e879f9', opacidadeFundo: 90,  bordaArredondada: 22, mostrarFundo: true },
-      fogo:      { fonte: "'Arial Black', sans-serif",         tamanho: 48, corTexto: '#fef08a', corFundo: '#9a3412', corBorda: '#fb923c', opacidadeFundo: 95,  bordaArredondada: 14, mostrarFundo: true },
-      dourado:   { fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#fefce8', corFundo: '#713f12', corBorda: '#facc15', opacidadeFundo: 92,  bordaArredondada: 18, mostrarFundo: true },
-      minimal:   { fonte: "'Poppins', 'Segoe UI', sans-serif", tamanho: 56, corTexto: '#ffffff', corFundo: '#000000', corBorda: '#ffffff', opacidadeFundo: 0,   bordaArredondada: 0,  mostrarFundo: false }
+      azul:      { ...ESTILO_PADRAO },
+      minecraft: { fonte: "'Press Start 2P', monospace", tamanho: 34, corTexto: '#f8fafc', corFundo: '#166534', corBorda: '#4ade80', opacidadeFundo: 95, bordaArredondada: 6, mostrarFundo: true },
+      neon:      { fonte: "'Poppins', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#f5d0fe', corFundo: '#4c1d95', corBorda: '#e879f9', opacidadeFundo: 90, bordaArredondada: 22, mostrarFundo: true },
+      fogo:      { fonte: "'Arial Black', sans-serif", tamanho: 48, corTexto: '#fef08a', corFundo: '#9a3412', corBorda: '#fb923c', opacidadeFundo: 95, bordaArredondada: 14, mostrarFundo: true },
+      dourado:   { fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#fefce8', corFundo: '#713f12', corBorda: '#facc15', opacidadeFundo: 92, bordaArredondada: 18, mostrarFundo: true },
+      minimal:   { fonte: "'Poppins', 'Segoe UI', sans-serif", tamanho: 56, corTexto: '#ffffff', corFundo: '#000000', corBorda: '#ffffff', opacidadeFundo: 0, bordaArredondada: 0, mostrarFundo: false }
     };
-
-    const titulos = {
-      painel: 'Painel de Controle',
-      cronometro: 'Cronômetro',
-      config: 'Configurações do Painel'
-    };
+    const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', config: 'Configurações do Painel' };
 
     function formatarSeg(val) {
       const n = Number(val) || 0;
@@ -1665,19 +1215,15 @@
       if (!regras) return;
       regrasTempo.segundosPorMoeda = Number(regras.segundosPorMoeda ?? 1);
       regrasTempo.segundosPorSeguidor = Number(regras.segundosPorSeguidor ?? 1);
-      const inMoeda = document.getElementById('input-seg-moeda');
-      const inSeg = document.getElementById('input-seg-seguidor');
-      if (inMoeda) inMoeda.value = regrasTempo.segundosPorMoeda;
-      if (inSeg) inSeg.value = regrasTempo.segundosPorSeguidor;
+      document.getElementById('input-seg-moeda').value = regrasTempo.segundosPorMoeda;
+      document.getElementById('input-seg-seguidor').value = regrasTempo.segundosPorSeguidor;
       atualizarLabelsSeguidor();
       renderizarPresentes();
     }
 
     function atualizarRegrasTempo() {
-      const segMoeda = Math.max(0, Number(document.getElementById('input-seg-moeda').value) || 0);
-      const segSeg = Math.max(0, Number(document.getElementById('input-seg-seguidor').value) || 0);
-      regrasTempo.segundosPorMoeda = Number(segMoeda.toFixed(2));
-      regrasTempo.segundosPorSeguidor = Number(segSeg.toFixed(2));
+      regrasTempo.segundosPorMoeda = Number((Math.max(0, Number(document.getElementById('input-seg-moeda').value) || 0)).toFixed(2));
+      regrasTempo.segundosPorSeguidor = Number((Math.max(0, Number(document.getElementById('input-seg-seguidor').value) || 0)).toFixed(2));
       atualizarLabelsSeguidor();
       renderizarPresentes();
       enviarEvento({ tipo: 'atualizar_regras_tempo', regras: { ...regrasTempo } });
@@ -1689,25 +1235,17 @@
       alvo.classList.remove('ativa');
       void alvo.offsetWidth;
       alvo.classList.add('ativa');
-
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('ativa'));
       botao.classList.add('ativa');
-
       tituloPagina.textContent = titulos[nome] || 'SL Infinite';
     }
 
     function alternarLiveInfinita() {
       liveInfinitaAtiva = !liveInfinitaAtiva;
       const btn = document.getElementById('btn-live-infinita');
-      if (liveInfinitaAtiva) {
-        btn.textContent = 'Ativado';
-        btn.classList.remove('cinza');
-        btn.classList.add('verde');
-      } else {
-        btn.textContent = 'Desativado';
-        btn.classList.remove('verde');
-        btn.classList.add('cinza');
-      }
+      btn.textContent = liveInfinitaAtiva ? 'Ativado' : 'Desativado';
+      btn.classList.toggle('verde', liveInfinitaAtiva);
+      btn.classList.toggle('cinza', !liveInfinitaAtiva);
       enviarEvento({ tipo: 'alternar_modo_infinito', ativo: liveInfinitaAtiva });
       registrarLog(`Modo Live Infinita: ${liveInfinitaAtiva ? 'ATIVADO' : 'DESATIVADO'}`);
     }
@@ -1715,7 +1253,6 @@
     function enviarConfigSom() {
       const vol = Number(controleVolume.value) / 100;
       valorVolume.textContent = `${controleVolume.value}%`;
-
       if (somPainelAtivo && vol > 0) {
         btnMudo.textContent = '🔊 Som: ON';
         btnMudo.classList.remove('vermelho');
@@ -1725,14 +1262,10 @@
         btnMudo.classList.remove('verde');
         btnMudo.classList.add('vermelho');
       }
-
       enviarEvento({ tipo: 'comando_som', volume: vol, ativo: somPainelAtivo });
     }
 
-    function alternarSom() {
-      somPainelAtivo = !somPainelAtivo;
-      enviarConfigSom();
-    }
+    function alternarSom() { somPainelAtivo = !somPainelAtivo; enviarConfigSom(); }
 
     function atualizarLabelsEstilo(estilo) {
       document.getElementById('lbl-tamanho').textContent = `${estilo.tamanho}px`;
@@ -1758,10 +1291,9 @@
     }
 
     function aplicarPresetTimer(nome) {
-      const preset = PRESETS_TIMER[nome];
-      if (!preset) return;
-      aplicarEstiloNosControles(preset);
-      enviarEvento({ tipo: 'atualizar_estilo_timer', estilo: { ...preset } });
+      if (!PRESETS_TIMER[nome]) return;
+      aplicarEstiloNosControles(PRESETS_TIMER[nome]);
+      enviarEvento({ tipo: 'atualizar_estilo_timer', estilo: { ...PRESETS_TIMER[nome] } });
     }
 
     function enviarEstiloTimer() {
@@ -1802,100 +1334,71 @@
       estaPausado = pausadoAgora;
       const btn = document.getElementById('btn-pausar');
       if (!btn) return;
-      if (estaPausado) { btn.textContent = 'Continuar'; btn.classList.remove('amarelo'); btn.classList.add('verde'); }
-      else { btn.textContent = 'Pausar'; btn.classList.remove('verde'); btn.classList.add('amarelo'); }
+      btn.textContent = estaPausado ? 'Continuar' : 'Pausar';
+      btn.classList.toggle('verde', estaPausado);
+      btn.classList.toggle('amarelo', !estaPausado);
     }
 
     function comandoCronometro(acao, extras = {}) { enviarEvento({ tipo: 'comando_cronometro', acao, ...extras }); }
     function zerarCronometro() { comandoCronometro('zerar'); }
-    function ajustarTempo(delta) {
-      comandoCronometro('ajustar', { delta });
-      registrarLog(`Ajuste manual no cronômetro: ${delta > 0 ? '+' : ''}${delta}s`);
-    }
-
-    function alternarPausa() {
-      sincronizarBotaoPausa(!estaPausado);
-      comandoCronometro(estaPausado ? 'pausar' : 'continuar');
-    }
-
+    function ajustarTempo(delta) { comandoCronometro('ajustar', { delta }); registrarLog(`Ajuste manual no cronômetro: ${delta > 0 ? '+' : ''}${delta}s`); }
+    function alternarPausa() { sincronizarBotaoPausa(!estaPausado); comandoCronometro(estaPausado ? 'pausar' : 'continuar'); }
     function redefinirTempo() {
-      const minutos = Number(document.getElementById('input-minutos').value) || 0;
-      const segundos = Math.round(minutos * 60);
+      const segundos = Math.round((Number(document.getElementById('input-minutos').value) || 0) * 60);
       comandoCronometro('redefinir', { segundos });
       sincronizarBotaoPausa(false);
     }
-
-    function testarCombo30x() {
-      enviarEvento({ tipo: 'simular_combo_30x' });
-      registrarLog('Teste iniciado: Combo 30x (GG) simulado.');
-    }
+    function testarCombo30x() { enviarEvento({ tipo: 'simular_combo_30x' }); registrarLog('Teste iniciado: Combo 30x (GG) simulado.'); }
 
     function copiarUrl() {
       const input = document.getElementById('url-overlay');
       const aviso = document.getElementById('aviso-copia');
       input.select();
-      const finalizarAviso = () => {
-        aviso.textContent = 'Link copiado!';
-        setTimeout(() => { aviso.textContent = ''; }, 2000);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(input.value).then(finalizarAviso).catch(() => {
-          document.execCommand('copy');
-          finalizarAviso();
-        });
-      } else {
-        document.execCommand('copy');
-        finalizarAviso();
-      }
+      const finalizar = () => { aviso.textContent = 'Link copiado!'; setTimeout(() => { aviso.textContent = ''; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(finalizar).catch(() => { document.execCommand('copy'); finalizar(); });
+      else { document.execCommand('copy'); finalizar(); }
     }
 
     function abrirOverlay() { window.open(document.getElementById('url-overlay').value, '_blank'); }
-
-    function animarStat(el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 
     function atualizarStatsUI(stats) {
       if (!stats) return;
       const esp = stats.espectadores || 0;
       const seg = stats.seguidores || 0;
       const likes = stats.likes || 0;
-      const elEsp = document.getElementById('stat-espectadores');
-      const elSeg = document.getElementById('stat-seguidores');
-      const elLikes = document.getElementById('stat-likes');
-
-      elEsp.textContent = esp.toLocaleString('pt-BR');
-      elSeg.textContent = seg.toLocaleString('pt-BR');
-      elLikes.textContent = likes.toLocaleString('pt-BR');
-
-      if (esp !== ultimoEspectadores) { animarStat(elEsp); ultimoEspectadores = esp; }
-      if (seg !== ultimoSeguidores) { animarStat(elSeg); ultimoSeguidores = seg; }
-      if (likes !== ultimoLikes) { animarStat(elLikes); ultimoLikes = likes; }
+      document.getElementById('stat-espectadores').textContent = esp.toLocaleString('pt-BR');
+      document.getElementById('stat-seguidores').textContent = seg.toLocaleString('pt-BR');
+      document.getElementById('stat-likes').textContent = likes.toLocaleString('pt-BR');
 
       if (Array.isArray(stats.recentes) && stats.recentes.length > 0) {
-        listaRecentesEl.innerHTML = '';
-        stats.recentes.forEach((item) => {
-          const div = document.createElement('div');
-          let tipo = 'entrou';
-          let texto = '';
-          if (typeof item === 'object' && item !== null) {
-            tipo = item.tipo || 'entrou';
-            texto = item.texto || '';
-          } else {
-            texto = String(item || '');
-            if (texto.toLowerCase().includes('seguidor')) tipo = 'seguidor';
-            else if (texto.includes('→')) tipo = 'presente';
-            else if (texto.toLowerCase().includes('like')) tipo = 'like';
-          }
-          div.className = `recente-item tipo-${tipo}`;
-          div.textContent = texto;
-          listaRecentesEl.appendChild(div);
-        });
-      } else {
+        const hash = JSON.stringify(stats.recentes);
+        if (hash !== ultimoHashRecentes) {
+          ultimoHashRecentes = hash;
+          const frag = document.createDocumentFragment();
+          stats.recentes.forEach((item) => {
+            const div = document.createElement('div');
+            let tipo = 'entrou';
+            let texto = '';
+            if (typeof item === 'object' && item !== null) { tipo = item.tipo || 'entrou'; texto = item.texto || ''; }
+            else {
+              texto = String(item || '');
+              if (texto.toLowerCase().includes('seguidor')) tipo = 'seguidor';
+              else if (texto.includes('→')) tipo = 'presente';
+              else if (texto.toLowerCase().includes('like')) tipo = 'like';
+            }
+            div.className = `recente-item tipo-${tipo}`;
+            div.textContent = texto;
+            frag.appendChild(div);
+          });
+          listaRecentesEl.replaceChildren(frag);
+        }
+      } else if (ultimoHashRecentes !== '') {
+        ultimoHashRecentes = '';
         listaRecentesEl.textContent = 'Aguardando eventos da live...';
       }
     }
 
-    /* --- URL DINÂMICA DO OVERLAY + PRÉVIA + WEBSOCKET COM RECONEXÃO E PING --- */
+    /* --- URL DO OVERLAY (BROADCAST) vs PRÉVIA (SEMPRE MUDA) --- */
     const paramsUrl = new URLSearchParams(window.location.search);
     const salaId = paramsUrl.get('sala') || 'seila-admin';
     const isFile = window.location.protocol === 'file:';
@@ -1907,17 +1410,15 @@
       ? `http://localhost:8080/overlay?sala=${encodeURIComponent(salaId)}`
       : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}`;
 
+    const urlPreviewMuda = isFile
+      ? `../overlays/overlay-teste.html?sala=${encodeURIComponent(salaId)}&preview=1&muted=1`
+      : `${window.location.origin}/overlay?sala=${encodeURIComponent(salaId)}&preview=1&muted=1`;
+
     const urlOverlayInput = document.getElementById('url-overlay');
-    if (urlOverlayInput) {
-      urlOverlayInput.value = urlOverlayDinamica;
-    }
+    if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
 
     const previewIframe = document.getElementById('preview-iframe');
-    if (previewIframe) {
-      previewIframe.src = isFile
-        ? `../overlays/overlay-teste.html?sala=${encodeURIComponent(salaId)}`
-        : urlOverlayDinamica;
-    }
+    if (previewIframe) previewIframe.src = urlPreviewMuda;
 
     let ws = null;
     let timerPing = null;
@@ -1925,11 +1426,7 @@
     let jaLogouDesconexao = false;
 
     function conectarWebSocket() {
-      if (timerReconexao) {
-        clearTimeout(timerReconexao);
-        timerReconexao = null;
-      }
-
+      if (timerReconexao) { clearTimeout(timerReconexao); timerReconexao = null; }
       ws = new WebSocket(urlWs);
 
       ws.onopen = () => {
@@ -1938,65 +1435,38 @@
         statusServidor.className = 'status conectado';
         registrarLog('Conectado ao servidor.');
         enviarConfigSom();
-
         if (timerPing) clearInterval(timerPing);
         timerPing = setInterval(() => {
-          if (ws && ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ tipo: 'ping' }));
-          }
+          if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' }));
         }, 25000);
       };
 
       ws.onclose = () => {
-        if (timerPing) {
-          clearInterval(timerPing);
-          timerPing = null;
-        }
+        if (timerPing) { clearInterval(timerPing); timerPing = null; }
         statusServidor.textContent = 'Servidor: Reconectando...';
         statusServidor.className = 'status conectando';
         statusLive.textContent = 'Live: Desconectado';
         statusLive.className = 'status';
-
-        if (!jaLogouDesconexao) {
-          registrarLog('Conexão perdida. Reconectando...');
-          jaLogouDesconexao = true;
-        }
-
+        if (!jaLogouDesconexao) { registrarLog('Conexão perdida. Reconectando...'); jaLogouDesconexao = true; }
         timerReconexao = setTimeout(conectarWebSocket, 3000);
       };
 
-      ws.onerror = () => {
-        if (ws && ws.readyState === WebSocket.OPEN) {
-          ws.close();
-        }
-      };
+      ws.onerror = () => { if (ws && ws.readyState === WebSocket.OPEN) ws.close(); };
 
       ws.onmessage = (evento) => {
         try {
           const dados = JSON.parse(evento.data);
-
           if (dados.tipo === 'pong') return;
-
-          if (dados.tipo === 'lista_presentes') {
-            todosPresentes = Object.values(dados.presentes || {});
-            atualizarContadoresAbas();
-            renderizarPresentes();
-          }
+          if (dados.tipo === 'lista_presentes') { todosPresentes = Object.values(dados.presentes || {}); atualizarContadoresAbas(); renderizarPresentes(); }
           if (dados.tipo === 'estilo_timer') aplicarEstiloNosControles(dados.estilo);
           if (dados.tipo === 'regras_tempo') aplicarRegrasNosControles(dados.regras);
           if (dados.tipo === 'estado_cronometro' && dados.cronometro) {
             if (typeof dados.cronometro.modoInfinito === 'boolean') {
               liveInfinitaAtiva = dados.cronometro.modoInfinito;
               const btn = document.getElementById('btn-live-infinita');
-              if (btn) {
-                btn.textContent = liveInfinitaAtiva ? 'Ativado' : 'Desativado';
-                btn.classList.toggle('verde', liveInfinitaAtiva);
-                btn.classList.toggle('cinza', !liveInfinitaAtiva);
-              }
+              if (btn) { btn.textContent = liveInfinitaAtiva ? 'Ativado' : 'Desativado'; btn.classList.toggle('verde', liveInfinitaAtiva); btn.classList.toggle('cinza', !liveInfinitaAtiva); }
             }
-            if (typeof dados.cronometro.pausado === 'boolean') {
-              sincronizarBotaoPausa(dados.cronometro.pausado);
-            }
+            if (typeof dados.cronometro.pausado === 'boolean') sincronizarBotaoPausa(dados.cronometro.pausado);
           }
           if (dados.tipo === 'status_live') {
             statusLive.textContent = 'Live: ' + (dados.mensagem || '');
@@ -2023,10 +1493,8 @@
     conectarWebSocket();
 
     function atualizarContadoresAbas() {
-      const qtdPop = todosPresentes.filter((p) => p.categoria === 'popular').length;
-      const qtdEpi = todosPresentes.filter((p) => p.categoria === 'epico').length;
-      document.getElementById('aba-popular').textContent = `Populares (${qtdPop})`;
-      document.getElementById('aba-epico').textContent = `Épicos (${qtdEpi})`;
+      document.getElementById('aba-popular').textContent = `Populares (${todosPresentes.filter((p) => p.categoria === 'popular').length})`;
+      document.getElementById('aba-epico').textContent = `Épicos (${todosPresentes.filter((p) => p.categoria === 'epico').length})`;
     }
 
     function trocarAba(categoria) {
@@ -2068,7 +1536,6 @@
     function conectarLive() { enviarEvento({ tipo: 'conectar_live', usuario: document.getElementById('input-usuario').value.trim() }); }
     function desconectarLive() { enviarEvento({ tipo: 'desconectar_live' }); }
     function enviarSeguidor() { enviarEvento({ tipo: 'seguidor', usuario: 'Steve_BR', segundos: regrasTempo.segundosPorSeguidor }); }
-
     function enviarPresente(nomePresente, quantidade, segundos, usuario = 'Alex_MC', avatar = '', icone = '') {
       enviarEvento({ tipo: 'presente', usuario, avatar, icone, presente: nomePresente, quantidade, segundos });
     }
