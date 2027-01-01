@@ -261,6 +261,39 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    .tops-em-breve {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .tops-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+    }
+    .tops-titulo {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+    .tops-subtitulo {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
     #pagina-painel { max-width: 100%; }
 
     .painel-grid {
@@ -766,6 +799,11 @@
       Cronômetro
     </button>
 
+    <button class="nav-btn" data-pagina="tops" onclick="abrirPagina('tops', this)" title="Tops da live">
+      <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg>
+      Tops
+    </button>
+
     <div class="nav-spacer"></div>
 
     <button class="nav-btn" data-pagina="config" onclick="abrirPagina('config', this)" title="Personalizar aparência do painel">
@@ -983,6 +1021,14 @@
           <input type="text" id="busca-presente" placeholder="Buscar presente pelo nome..." oninput="renderizarPresentes()" />
           <div id="botoes-presentes" class="grade-botoes"><span>Aguardando lista do servidor...</span></div>
         </div>
+      </div>
+    </section>
+
+    <section id="pagina-tops" class="pagina">
+      <div class="card tops-em-breve">
+        <span class="tops-badge">Em breve</span>
+        <div class="tops-titulo">Em breve</div>
+        <p class="tops-subtitulo">Aqui ficarão os tópicos curtidos da live (e em seguida expandimos os rankings).</p>
       </div>
     </section>
 
@@ -1221,7 +1267,7 @@
       dourado:   { fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#fefce8', corFundo: '#713f12', corBorda: '#facc15', opacidadeFundo: 92, bordaArredondada: 18, mostrarFundo: true },
       minimal:   { fonte: "'Poppins', 'Segoe UI', sans-serif", tamanho: 56, corTexto: '#ffffff', corFundo: '#000000', corBorda: '#ffffff', opacidadeFundo: 0, bordaArredondada: 0, mostrarFundo: false }
     };
-    const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', config: 'Configurações do Painel' };
+    const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', tops: 'Tops', config: 'Configurações do Painel' };
 
     function formatarSeg(val) {
       const n = Number(val) || 0;
@@ -1257,11 +1303,13 @@
     function abrirPagina(nome, botao) {
       document.querySelectorAll('.pagina').forEach((p) => p.classList.remove('ativa'));
       const alvo = document.getElementById('pagina-' + nome);
-      alvo.classList.remove('ativa');
-      void alvo.offsetWidth;
-      alvo.classList.add('ativa');
+      if (alvo) {
+        alvo.classList.remove('ativa');
+        void alvo.offsetWidth;
+        alvo.classList.add('ativa');
+      }
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('ativa'));
-      botao.classList.add('ativa');
+      if (botao) botao.classList.add('ativa');
       tituloPagina.textContent = titulos[nome] || 'SL Infinite';
     }
 
