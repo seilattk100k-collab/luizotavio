@@ -32,7 +32,7 @@
       border-radius: 16px;
       background: rgba(37, 99, 235, 1);
       border: 3px solid #60a5fa;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(59, 130, 246, 0.32);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -45,14 +45,102 @@
       line-height: 1.05;
       color: #f8fafc;
       text-shadow: 0 5px 0 rgba(15, 23, 42, 0.45), 0 8px 18px rgba(0, 0, 0, 0.55);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    #timer-fx-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
-    #timer-particles { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-    #cronometro-texto { position: relative; z-index: 3; display: inline-block; transform-origin: center center; will-change: transform; }
+    #timer-fx-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
 
-    #cronometro.pulso { transform: translateX(-50%) scale(1.05); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58), 0 0 22px rgba(74, 222, 128, 0.4); }
+    #timer-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #cronometro-texto {
+      position: relative;
+      z-index: 3;
+      display: inline-block;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    /* Camadas internas (sem brilho/glow externo) */
+    #cronometro.fx-vulcao #timer-fx-layer {
+      opacity: 0.72;
+      background:
+        radial-gradient(ellipse at 50% 115%, rgba(234, 88, 12, 0.62) 0%, rgba(153, 27, 27, 0.28) 52%, transparent 78%);
+    }
+
+    #cronometro.fx-meteoros #timer-fx-layer {
+      opacity: 0.78;
+      background:
+        linear-gradient(125deg, transparent 20%, rgba(251, 191, 36, 0.22) 48%, transparent 72%),
+        radial-gradient(ellipse at 50% 115%, rgba(194, 65, 12, 0.45) 0%, transparent 75%);
+    }
+
+    #cronometro.fx-galaxia #timer-fx-layer {
+      opacity: 0.9;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(129, 140, 248, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 78% 72%, rgba(168, 85, 247, 0.42) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.55), rgba(49, 46, 129, 0.45));
+    }
+
+    .fx-brasa {
+      position: absolute;
+      bottom: -8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fb923c;
+      pointer-events: none;
+      animation: subirBrasa var(--dur, 1.3s) ease-out forwards;
+    }
+    @keyframes subirBrasa {
+      0%   { opacity: 0.9; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), -95px) scale(0.25); }
+    }
+
+    .fx-meteoro {
+      position: absolute;
+      top: -12px;
+      width: 34px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(251, 191, 36, 0));
+      transform: rotate(32deg);
+      pointer-events: none;
+      animation: cruzarMeteoro var(--dur, 0.65s) linear forwards;
+    }
+    @keyframes cruzarMeteoro {
+      0%   { opacity: 0.95; transform: translate(0, 0) rotate(32deg); }
+      100% { opacity: 0; transform: translate(-150px, 120px) rotate(32deg); }
+    }
+
+    .fx-estrela {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      pointer-events: none;
+      animation: piscarEstrela var(--dur, 1.4s) ease-in-out infinite alternate;
+    }
+    @keyframes piscarEstrela {
+      0%   { opacity: 0.2; transform: scale(0.7); }
+      100% { opacity: 0.95; transform: scale(1.35); }
+    }
+
+    #cronometro.pulso { transform: translateX(-50%) scale(1.05); }
 
     #cronometro.alerta-laranja { animation: alertaLaranja 1.3s ease-in-out infinite !important; }
     @keyframes alertaLaranja {
@@ -159,6 +247,7 @@
       paramsUrl.get('mode') === 'preview';
 
     const cronometroEl = document.getElementById('cronometro');
+    const timerParticlesEl = document.getElementById('timer-particles');
     const cronometroTextoEl = document.getElementById('cronometro-texto');
     const areaAlerta = document.getElementById('area-alerta');
     const alertaAvatarWrap = document.getElementById('alerta-avatar-wrap');
@@ -180,6 +269,80 @@
     let impactoTimeout = null;
     let estadoInicialSincronizado = false;
     let regrasTempo = { segundosPorMoeda: 1, segundosPorSeguidor: 1 };
+
+    // Faixas internas do cronômetro:
+    // - Galáxia: >= 499 moedas
+    // - Brasa / Vulcão: >= 499? Mantido o corte em 499 pedido: 10..498 = vulcão/meteoros, >= 499 = galáxia
+    let fxTierAtivo = 0; // 0 = normal, 1 = vulcão, 2 = meteoros, 3 = galáxia
+    let fxExpiraEm = 0;
+    let fxInterval = null;
+
+    function limparParticulasTimer() {
+      if (timerParticlesEl) timerParticlesEl.innerHTML = '';
+    }
+
+    function aplicarFxCronometro(tier, duracaoMs = 8000) {
+      if (tier <= 0) return;
+      const agora = Date.now();
+      fxTierAtivo = Math.max(fxTierAtivo, tier);
+      fxExpiraEm = Math.max(fxExpiraEm, agora + duracaoMs);
+
+      cronometroEl.classList.remove('fx-vulcao', 'fx-meteoros', 'fx-galaxia');
+      if (fxTierAtivo === 1) cronometroEl.classList.add('fx-vulcao');
+      else if (fxTierAtivo === 2) cronometroEl.classList.add('fx-meteoros');
+      else if (fxTierAtivo >= 3) cronometroEl.classList.add('fx-galaxia');
+
+      if (!fxInterval) {
+        fxInterval = setInterval(() => {
+          if (Date.now() > fxExpiraEm) {
+            fxTierAtivo = 0;
+            fxExpiraEm = 0;
+            cronometroEl.classList.remove('fx-vulcao', 'fx-meteoros', 'fx-galaxia');
+            limparParticulasTimer();
+            clearInterval(fxInterval);
+            fxInterval = null;
+            return;
+          }
+          emitirParticulaTimer(fxTierAtivo);
+        }, 160);
+      }
+    }
+
+    function emitirParticulaTimer(tier) {
+      if (!timerParticlesEl) return;
+      const w = cronometroEl.clientWidth || 360;
+      const h = cronometroEl.clientHeight || 110;
+
+      if (tier === 1 || tier === 2) {
+        const brasa = document.createElement('span');
+        brasa.className = 'fx-brasa';
+        brasa.style.left = `${Math.random() * w}px`;
+        brasa.style.setProperty('--dx', `${(Math.random() - 0.5) * 44}px`);
+        brasa.style.setProperty('--dur', `${(0.9 + Math.random() * 0.7).toFixed(2)}s`);
+        timerParticlesEl.appendChild(brasa);
+        setTimeout(() => brasa.remove(), 1600);
+      }
+
+      if (tier === 2) {
+        const meteoro = document.createElement('span');
+        meteoro.className = 'fx-meteoro';
+        meteoro.style.left = `${40 + Math.random() * (w - 40)}px`;
+        meteoro.style.top = `${Math.random() * (h * 0.45)}px`;
+        meteoro.style.setProperty('--dur', `${(0.45 + Math.random() * 0.35).toFixed(2)}s`);
+        timerParticlesEl.appendChild(meteoro);
+        setTimeout(() => meteoro.remove(), 850);
+      }
+
+      if (tier >= 3) {
+        const estrela = document.createElement('span');
+        estrela.className = 'fx-estrela';
+        estrela.style.left = `${Math.random() * w}px`;
+        estrela.style.top = `${Math.random() * h}px`;
+        estrela.style.setProperty('--dur', `${(0.9 + Math.random() * 1.1).toFixed(2)}s`);
+        timerParticlesEl.appendChild(estrela);
+        setTimeout(() => estrela.remove(), 1400);
+      }
+    }
 
     function estaPausado() { return pausadoManual || pausadoPorZero; }
     function garantirTempoValido() {
@@ -219,7 +382,7 @@
       } else {
         cronometroEl.style.background = hexParaRgba(estilo.corFundo || '#2563eb', estilo.opacidadeFundo ?? 100);
         cronometroEl.style.borderColor = estilo.corBorda || '#60a5fa';
-        cronometroEl.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(59, 130, 246, 0.32)';
+        cronometroEl.style.boxShadow = '0 10px 26px rgba(0, 0, 0, 0.55)';
       }
     }
 
@@ -446,11 +609,22 @@
       return Math.max(1, Math.round(segsTotal / (Number(regrasTempo.segundosPorMoeda) || 1)));
     }
 
+    function aplicarFxPorMoedas(moedas, nomePresente = '') {
+      const n = String(nomePresente || '').toLowerCase();
+      if (moedas >= 499 || n.includes('galaxy') || n.includes('galáxia') || n.includes('universe')) {
+        aplicarFxCronometro(3, 14000);
+      } else if (moedas >= 100) {
+        aplicarFxCronometro(2, 10000);
+      } else if (moedas >= 10) {
+        aplicarFxCronometro(1, 8000);
+      }
+    }
+
     function calcularDuracaoPresente(moedas, nomePresente = '') {
       const n = String(nomePresente || '').toLowerCase();
       const fatorFila = filaAlertas.length > 3 ? 0.55 : filaAlertas.length > 0 ? 0.78 : 1;
       let base = DURACAO_PRESENTES_MS.pequeno;
-      if (moedas >= 501 || n.includes('galaxy') || n.includes('galáxia') || n.includes('universe')) base = DURACAO_PRESENTES_MS.galaxia;
+      if (moedas >= 499 || n.includes('galaxy') || n.includes('galáxia') || n.includes('universe')) base = DURACAO_PRESENTES_MS.galaxia;
       else if (moedas >= 100) base = DURACAO_PRESENTES_MS.grande;
       else if (moedas >= 6) base = DURACAO_PRESENTES_MS.medio;
       return Math.round(base * fatorFila);
@@ -479,9 +653,12 @@
       const presente = dados.presente || 'Presente';
       const mesmoComboAtivo = alertaAtual && alertaAtual.tipo === 'presente' && alertaAtual.usuario === usuario && alertaAtual.presente === presente;
 
+      const moedasAcumuladas = mesmoComboAtivo ? alertaAtual.moedasTotal + moedas : moedas;
+      aplicarFxPorMoedas(moedasAcumuladas, presente);
+
       if (!estaTravado && segs > 0) {
         somarTempoAgora(segs);
-        dispararImpactoCronometro(mesmoComboAtivo ? alertaAtual.moedasTotal + moedas : moedas);
+        dispararImpactoCronometro(moedasAcumuladas);
       }
 
       if (mesmoComboAtivo) {
@@ -489,7 +666,7 @@
         finalizandoCombo = false;
         alertaAtual.quantidade += qtd;
         alertaAtual.segundosTotal = Number((alertaAtual.segundosTotal + segs).toFixed(2));
-        alertaAtual.moedasTotal += moedas;
+        alertaAtual.moedasTotal = moedasAcumuladas;
         alertaAtual.prioridade = 100 + alertaAtual.moedasTotal;
         atualizarTelaAlerta(false);
         alertaAvatarWrap.classList.remove('pulso-combo');
@@ -587,7 +764,6 @@
       }, IS_PREVIEW_MUDO ? 150 : 220);
     }
 
-    // Watchdog de segurança: se houver item na fila e nada ativo por mais de 400ms, drena
     setInterval(drenarFilaSeLivre, 400);
 
     const salaId = paramsUrl.get('sala') || 'seila-admin';
