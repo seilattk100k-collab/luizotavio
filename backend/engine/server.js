@@ -950,7 +950,10 @@ async function conectarLive(sala, usuarioInput) {
     if (RoomIdRouteConfig) {
       RoomIdRouteConfig.skipFetchRoomIdFromEulerRoute = true;
     }
-
+console.log(
+  'EulerStream API Key carregada:',
+  process.env.EULERSTREAM_API_KEY ? 'SIM' : 'NAO'
+);
     const conn = new TikTokLiveConnection(username, {
       enableExtendedGiftInfo: true,
       signApiKey: process.env.EULERSTREAM_API_KEY || undefined
