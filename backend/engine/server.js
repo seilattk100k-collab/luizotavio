@@ -27,6 +27,7 @@ function resolverCaminhoGifts() {
 
 let caminhoGifts = resolverCaminhoGifts();
 const caminhoUsers = path.join(__dirname, '..', 'storage', 'users.json');
+const pastaEstadosSalas = path.join(__dirname, '..', 'storage', 'estados');
 
 const caminhoLogin = path.join(pastaRaiz, 'app', 'panel', 'login.html');
 const caminhoPainel = path.join(pastaRaiz, 'app', 'panel', 'painel.html');
@@ -47,6 +48,9 @@ const sessoes = new Map();
 
 // Salas isoladas por usuário (salaId -> estado da sala)
 const salas = new Map();
+
+// Debounce de save por sala
+const timersSaveSala = new Map();
 
 function gerarHashSenha(senha, salt = crypto.randomBytes(16).toString('hex')) {
   const hash = crypto.scryptSync(String(senha), salt, 64).toString('hex');
@@ -183,27 +187,148 @@ function criarRegrasTempoPadrao() {
   };
 }
 
+function arquivoEstadoSala(salaId) {
+  const seguro = String(salaId || 'padrao').replace(/[^a-zA-Z0-9_-]/g, '_') || 'padrao';
+  return path.join(pastaEstadosSalas, `${seguro}.json`);
+}
+
+function carregarEstadoPersistido(salaId) {
+  const arquivo = arquivoEstadoSala(salaId);
+  try {
+    if (!fs.existsSync(arquivo)) return null;
+    const bruto = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+    return bruto && typeof bruto === 'object' ? bruto : null;
+  } catch (erro) {
+    console.error(`[SAVE][${salaId}] Erro ao ler estado:`, erro.message);
+    return null;
+  }
+}
+
+function salvarEstadoSalaAgora(sala) {
+  const arquivo = arquivoEstadoSala(sala.id);
+  try {
+    fs.mkdirSync(pastaEstadosSalas, { recursive: true });
+    const salvoEm = new Date().toISOString();
+    const payload = {
+      salaId: sala.id,
+      usuarioAtual: sala.usuarioAtual || '',
+      atualizadoEm: salvoEm,
+      cronometro: sala.cronometro,
+      acumuladorDecimal: sala.acumuladorDecimal,
+      regrasTempo: sala.regrasTempo,
+      estiloTimer: sala.estiloTimer,
+      statsLive: sala.statsLive,
+      tops: sala.tops
+    };
+    fs.writeFileSync(arquivo, JSON.stringify(payload, null, 2), 'utf8');
+    sala.ultimoSaveEm = salvoEm;
+    return { ok: true, salvoEm };
+  } catch (erro) {
+    console.error(`[SAVE][${sala.id}] Erro ao salvar:`, erro.message);
+    return { ok: false, erro: erro.message };
+  }
+}
+
+function enviarParaSala(sala, objeto) {
+  const texto = JSON.stringify(objeto);
+  sala.clientes.forEach((cliente) => {
+    if (cliente.readyState === WebSocket.OPEN) {
+      try {
+        cliente.send(texto);
+      } catch (e) {}
+    }
+  });
+}
+
+function agendarSaveSala(sala, delayMs = 400) {
+  if (timersSaveSala.has(sala.id)) {
+    clearTimeout(timersSaveSala.get(sala.id));
+  }
+  const timer = setTimeout(() => {
+    timersSaveSala.delete(sala.id);
+    const resultado = salvarEstadoSalaAgora(sala);
+    enviarParaSala(sala, {
+      tipo: 'save_status',
+      salaId: sala.id,
+      ...resultado
+    });
+  }, delayMs);
+  timersSaveSala.set(sala.id, timer);
+}
+
+function ordenarTops(lista, campoValor) {
+  return [...lista]
+    .sort((a, b) => (Number(b[campoValor]) || 0) - (Number(a[campoValor]) || 0))
+    .slice(0, 20);
+}
+
+function registrarTopCurtida(sala, usuario, avatar, delta) {
+  const valor = Math.max(0, Number(delta) || 0);
+  if (valor <= 0) return;
+  const nome = String(usuario || 'Anônimo');
+  const atual = sala.tops.curtidas.find((item) => item.usuario === nome);
+  if (atual) {
+    atual.total = (Number(atual.total) || 0) + valor;
+    if (avatar) atual.avatar = avatar;
+  } else {
+    sala.tops.curtidas.push({ usuario: nome, avatar: avatar || '', total: valor });
+  }
+  sala.tops.curtidas = ordenarTops(sala.tops.curtidas, 'total');
+}
+
+function registrarTopPresente(sala, usuario, avatar, moedas, quantidade) {
+  const valorMoedas = Math.max(0, Number(moedas) || 0);
+  const qtd = Math.max(0, Number(quantidade) || 0);
+  if (valorMoedas <= 0 && qtd <= 0) return;
+  const nome = String(usuario || 'Anônimo');
+  const atual = sala.tops.presentes.find((item) => item.usuario === nome);
+  if (atual) {
+    atual.moedas = (Number(atual.moedas) || 0) + valorMoedas;
+    atual.quantidade = (Number(atual.quantidade) || 0) + qtd;
+    if (avatar) atual.avatar = avatar;
+  } else {
+    sala.tops.presentes.push({
+      usuario: nome,
+      avatar: avatar || '',
+      moedas: valorMoedas,
+      quantidade: qtd
+    });
+  }
+  sala.tops.presentes = ordenarTops(sala.tops.presentes, 'moedas');
+}
+
 function obterSala(salaId) {
   const id = String(salaId || 'padrao').trim() || 'padrao';
   if (!salas.has(id)) {
+    const salvo = carregarEstadoPersistido(id);
+    const statsBase = { ...criarStatsVazio(), ...(salvo?.statsLive || {}) };
+    statsBase.recentes = Array.isArray(statsBase.recentes) ? statsBase.recentes.slice(0, 15) : [];
+
     salas.set(id, {
       id,
       clientes: new Set(),
       conexaoTikTok: null,
       usuarioAtual: '',
-      statsLive: criarStatsVazio(),
+      statsLive: statsBase,
       chatHistorico: [],
       cronometro: {
-        segundos: TEMPO_PADRAO_SEGUNDOS,
-        travado: false,
-        modoInfinito: false,
-        pausado: false
+        segundos: Number.isFinite(Number(salvo?.cronometro?.segundos))
+          ? Math.max(0, Number(salvo.cronometro.segundos))
+          : TEMPO_PADRAO_SEGUNDOS,
+        travado: Boolean(salvo?.cronometro?.travado),
+        modoInfinito: Boolean(salvo?.cronometro?.modoInfinito),
+        pausado: Boolean(salvo?.cronometro?.pausado)
       },
-      acumuladorDecimal: 0,
-      regrasTempo: criarRegrasTempoPadrao(),
+      acumuladorDecimal: Number(salvo?.acumuladorDecimal) || 0,
+      regrasTempo: { ...criarRegrasTempoPadrao(), ...(salvo?.regrasTempo || {}) },
       timerResgate: null,
       resgateAtivo: false,
-      estiloTimer: criarEstiloPadrao(),
+      estiloTimer: { ...criarEstiloPadrao(), ...(salvo?.estiloTimer || {}) },
+      tops: {
+        curtidas: Array.isArray(salvo?.tops?.curtidas) ? salvo.tops.curtidas : [],
+        presentes: Array.isArray(salvo?.tops?.presentes) ? salvo.tops.presentes : []
+      },
+      ultimoSaveEm: salvo?.atualizadoEm || null,
       combosAtivos: new Map(),
       msgsVistas: new Map()
     });
@@ -271,19 +396,12 @@ function registrarChat(sala, msg) {
   if (sala.chatHistorico.length > 30) sala.chatHistorico.shift();
 }
 
-function enviarParaSala(sala, objeto) {
-  const texto = JSON.stringify(objeto);
-  sala.clientes.forEach((cliente) => {
-    if (cliente.readyState === WebSocket.OPEN) {
-      try {
-        cliente.send(texto);
-      } catch (e) {}
-    }
-  });
-}
-
 function enviarStats(sala) {
   enviarParaSala(sala, { tipo: 'stats_live', stats: sala.statsLive });
+}
+
+function enviarTops(sala) {
+  enviarParaSala(sala, { tipo: 'estado_tops', tops: sala.tops });
 }
 
 function enviarEstiloTimer(sala) {
@@ -331,6 +449,7 @@ function iniciarResgateInfinito(sala, tempoAtual = 1) {
     ) {
       pararResgateInfinito(sala);
       enviarEstadoCronometro(sala);
+      agendarSaveSala(sala);
       console.log(`[INFINITO][${sala.id}] Subida finalizada em ${sala.cronometro.segundos}s`);
       return;
     }
@@ -475,6 +594,7 @@ function aplicarComandoCronometro(sala, dados) {
   }
 
   enviarParaSala(sala, { tipo: 'comando_cronometro', ...dados });
+  agendarSaveSala(sala);
 }
 
 function processarEventoGift(sala, data) {
@@ -545,7 +665,7 @@ function processarEventoGift(sala, data) {
     ? baseMoedasLocal
     : diamantesUnidade;
 
-  const diamantesTotal = diamantesUnidade * quantidade;
+  const diamantesTotal = baseMoedas * quantidade;
   const estaTravado = sala.cronometro.travado && !sala.cronometro.modoInfinito;
   const segundosCalculados = Number((baseMoedas * multMoeda * quantidade).toFixed(2));
   const segundosAdicionados = estaTravado ? 0 : segundosCalculados;
@@ -561,6 +681,7 @@ function processarEventoGift(sala, data) {
 
   sala.statsLive.presentes += quantidade;
   sala.statsLive.diamantes += diamantesTotal;
+  registrarTopPresente(sala, usuario, avatar, diamantesTotal, quantidade);
 
   if (chaveComboLog) {
     const segsTotalCombo = Number((baseMoedas * multMoeda * repeatCount).toFixed(2));
@@ -578,6 +699,8 @@ function processarEventoGift(sala, data) {
   }
 
   enviarStats(sala);
+  enviarTops(sala);
+  agendarSaveSala(sala);
 
   if (!temControleCombo || ehRepeatEnd) {
     const qtdFinal = temControleCombo ? repeatCount : quantidade;
@@ -623,11 +746,14 @@ async function conectarLive(sala, usuarioInput) {
   await desconectarLive(sala);
   giftsCache = carregarGifts();
   sala.statsLive = criarStatsVazio();
+  sala.tops = { curtidas: [], presentes: [] };
   sala.chatHistorico = [];
   sala.combosAtivos.clear();
   sala.msgsVistas.clear();
   enviarStats(sala);
+  enviarTops(sala);
   enviarParaSala(sala, { tipo: 'chat_historico', mensagens: [] });
+  agendarSaveSala(sala, 100);
 
   enviarParaSala(sala, {
     tipo: 'status_live',
@@ -661,13 +787,19 @@ async function conectarLive(sala, usuarioInput) {
     });
 
     conn.on(WebcastEvent.LIKE, (data) => {
+      const usuario = obterNomeUsuario(data, 'Espectador');
+      const avatar = obterAvatarUsuario(data);
+      const deltaLikes = Math.max(1, Number(data.likeCount ?? 1));
       const total = Number(data.totalLikeCount ?? data.total ?? 0);
       if (total > 0) {
         sala.statsLive.likes = total;
       } else {
-        sala.statsLive.likes += Number(data.likeCount ?? 1);
+        sala.statsLive.likes += deltaLikes;
       }
+      registrarTopCurtida(sala, usuario, avatar, deltaLikes);
       enviarStats(sala);
+      enviarTops(sala);
+      agendarSaveSala(sala, 1200);
     });
 
     conn.on(WebcastEvent.CHAT, (data) => {
@@ -703,6 +835,8 @@ async function conectarLive(sala, usuarioInput) {
         enviarEstadoCronometro(sala);
       }
 
+      agendarSaveSala(sala);
+
       enviarParaSala(sala, {
         tipo: 'seguidor',
         usuario,
@@ -719,6 +853,7 @@ async function conectarLive(sala, usuarioInput) {
 
     conn.on('disconnected', () => {
       console.log(`[LIVE][${sala.id}] Live @${username} desconectada.`);
+      salvarEstadoSalaAgora(sala);
       if (sala.conexaoTikTok === conn) {
         sala.conexaoTikTok = null;
         sala.usuarioAtual = '';
@@ -821,6 +956,21 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'GET' && rota === '/health') {
     return responderJson(res, 200, { ok: true, uptime: Math.round(process.uptime()) });
+  }
+
+  if (req.method === 'GET' && rota === '/api/estado') {
+    const salaId = url.searchParams.get('sala') || 'seila-admin';
+    const sala = obterSala(salaId);
+    return responderJson(res, 200, {
+      ok: true,
+      salaId: sala.id,
+      ultimoSaveEm: sala.ultimoSaveEm,
+      cronometro: sala.cronometro,
+      regrasTempo: sala.regrasTempo,
+      estiloTimer: sala.estiloTimer,
+      statsLive: sala.statsLive,
+      tops: sala.tops
+    });
   }
 
   if (req.method === 'GET' && (rota === '/' || rota === '/login')) {
@@ -1033,6 +1183,13 @@ wss.on('connection', (ws, req) => {
     mensagem: sala.conexaoTikTok ? `Ao vivo em @${sala.usuarioAtual}` : 'Desconectado da live'
   }));
   ws.send(JSON.stringify({ tipo: 'stats_live', stats: sala.statsLive }));
+  ws.send(JSON.stringify({ tipo: 'estado_tops', tops: sala.tops }));
+  ws.send(JSON.stringify({
+    tipo: 'save_status',
+    salaId: sala.id,
+    ok: Boolean(sala.ultimoSaveEm),
+    salvoEm: sala.ultimoSaveEm || null
+  }));
   ws.send(JSON.stringify({ tipo: 'chat_historico', mensagens: sala.chatHistorico }));
   ws.send(JSON.stringify({ tipo: 'estilo_timer', estilo: sala.estiloTimer }));
   ws.send(JSON.stringify({ tipo: 'regras_tempo', regras: sala.regrasTempo }));
@@ -1101,6 +1258,7 @@ wss.on('connection', (ws, req) => {
       if (dados.tipo === 'atualizar_estilo_timer' && dados.estilo) {
         sala.estiloTimer = { ...sala.estiloTimer, ...dados.estilo };
         enviarEstiloTimer(sala);
+        agendarSaveSala(sala);
         return;
       }
 
@@ -1114,6 +1272,7 @@ wss.on('connection', (ws, req) => {
           sala.regrasTempo.segundosPorSeguidor = Number(segSeg.toFixed(2));
         }
         enviarRegrasTempo(sala);
+        agendarSaveSala(sala);
         console.log(`[REGRAS][${sala.id}] Moeda: ${sala.regrasTempo.segundosPorMoeda}s | Seguidor: ${sala.regrasTempo.segundosPorSeguidor}s`);
         return;
       }
@@ -1127,6 +1286,7 @@ wss.on('connection', (ws, req) => {
         }
         enviarEstadoCronometro(sala);
         enviarParaSala(sala, dados);
+        agendarSaveSala(sala);
         console.log(`[INFINITO][${sala.id}] ${sala.cronometro.modoInfinito ? 'ATIVADO' : 'DESATIVADO'}`);
         return;
       }
@@ -1144,6 +1304,7 @@ wss.on('connection', (ws, req) => {
           sala.cronometro.segundos = 0;
           sala.cronometro.travado = true;
           enviarEstadoCronometro(sala);
+          agendarSaveSala(sala);
         }
         return;
       }
@@ -1161,6 +1322,7 @@ wss.on('connection', (ws, req) => {
         sala.acumuladorDecimal = 0;
         enviarEstadoCronometro(sala);
         enviarParaSala(sala, dados);
+        agendarSaveSala(sala);
         return;
       }
 
@@ -1174,6 +1336,7 @@ wss.on('connection', (ws, req) => {
           enviarEstadoCronometro(sala);
         }
         enviarParaSala(sala, dados);
+        agendarSaveSala(sala);
         return;
       }
 
@@ -1183,6 +1346,11 @@ wss.on('connection', (ws, req) => {
         if (sala.resgateAtivo) {
           pararResgateInfinito(sala);
         }
+        const qtd = Math.max(1, Number(dados.quantidade) || 1);
+        const moedas = Math.max(0, Number(dados.moedas ?? dados.segundos) || 0);
+        sala.statsLive.presentes += qtd;
+        sala.statsLive.diamantes += moedas;
+        registrarTopPresente(sala, dados.usuario || 'Alguém', dados.avatar || '', moedas, qtd);
         if (estaTravado) {
           dados.segundos = 0;
           dados.cronometroTravado = true;
@@ -1190,7 +1358,10 @@ wss.on('connection', (ws, req) => {
           const segs = Number(dados.segundos) || 0;
           somarSegundosComFracao(sala, segs);
         }
+        enviarStats(sala);
+        enviarTops(sala);
         enviarEstadoCronometro(sala);
+        agendarSaveSala(sala);
       }
 
       if (dados.tipo === 'seguidor') {
@@ -1206,6 +1377,7 @@ wss.on('connection', (ws, req) => {
           somarSegundosComFracao(sala, segs);
         }
         enviarEstadoCronometro(sala);
+        if (!dados.simulado) agendarSaveSala(sala);
       }
 
       enviarParaSala(sala, dados);
@@ -1227,6 +1399,15 @@ wss.on('connection', (ws, req) => {
   });
 });
 
+function encerrarComSave(sinal) {
+  console.log(`[SAVE] Recebido ${sinal}, salvando salas...`);
+  salas.forEach((sala) => salvarEstadoSalaAgora(sala));
+  process.exit(0);
+}
+
+process.on('SIGINT', () => encerrarComSave('SIGINT'));
+process.on('SIGTERM', () => encerrarComSave('SIGTERM'));
+
 garantirAdminInicial();
 
 server.listen(PORT, '0.0.0.0', () => {
@@ -1235,4 +1416,5 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`- Painel:  /painel`);
   console.log(`- Overlay: /overlay?sala=seila-admin`);
   console.log(`- Health:  /health`);
+  console.log(`- Estado:  /api/estado?sala=seila-admin`);
 });
