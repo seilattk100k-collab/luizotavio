@@ -48,7 +48,7 @@
       transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.25s ease;
     }
 
-    /* Camada interna da Via Láctea (preto profundo + faixa cósmica + estrelas) */
+    /* Camada interna da Via Láctea (somente >= 1000 moedas) */
     #timer-fx-layer {
       position: absolute;
       inset: 0;
@@ -57,30 +57,26 @@
       opacity: 0;
       overflow: hidden;
       background: #03040a;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
-    #cronometro.fx-via-lactea {
+    #cronometro.fx-tier-3 {
       background: #03040a !important;
-      border-color: #a78bfa !important;
+      border-color: #c084fc !important;
     }
-
-    #cronometro.fx-via-lactea #timer-fx-layer {
-      opacity: 1;
-    }
+    #cronometro.fx-tier-3 #timer-fx-layer { opacity: 1; }
 
     .via-lactea-nebula {
       position: absolute;
       inset: -45%;
       background:
-        radial-gradient(ellipse 65% 32% at 50% 52%, rgba(224, 231, 255, 0.34) 0%, rgba(168, 85, 247, 0.28) 38%, rgba(56, 189, 248, 0.16) 65%, transparent 82%),
-        radial-gradient(circle at 22% 28%, rgba(99, 102, 241, 0.32), transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.22), transparent 58%),
+        radial-gradient(ellipse 65% 32% at 50% 52%, rgba(224, 231, 255, 0.38) 0%, rgba(168, 85, 247, 0.30) 38%, rgba(56, 189, 248, 0.18) 65%, transparent 82%),
+        radial-gradient(circle at 22% 28%, rgba(99, 102, 241, 0.35), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.24), transparent 58%),
         linear-gradient(135deg, #020308 0%, #090617 50%, #030510 100%);
       transform: rotate(-18deg);
-      animation: derivarViaLactea 9s ease-in-out infinite alternate;
+      animation: derivarViaLactea 8s ease-in-out infinite alternate;
     }
-
     @keyframes derivarViaLactea {
       0%   { transform: rotate(-20deg) translate(-4%, -2%) scale(1.04); }
       100% { transform: rotate(-14deg) translate(4%, 3%) scale(1.12); }
@@ -90,39 +86,24 @@
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.92), transparent),
-        radial-gradient(2px 2px at 28% 72%, rgba(221, 214, 254, 0.85), transparent),
-        radial-gradient(1.2px 1.2px at 44% 35%, rgba(186, 230, 253, 0.9), transparent),
-        radial-gradient(2.2px 2.2px at 63% 64%, rgba(255, 255, 255, 0.95), transparent),
-        radial-gradient(1.4px 1.4px at 78% 24%, rgba(244, 114, 182, 0.75), transparent),
-        radial-gradient(1.8px 1.8px at 90% 68%, rgba(255, 255, 255, 0.88), transparent);
-      animation: cintilarEstrelas 2.4s ease-in-out infinite alternate;
+        radial-gradient(1.8px 1.8px at 14% 24%, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(2.2px 2.2px at 34% 74%, rgba(221, 214, 254, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 56% 32%, rgba(186, 230, 253, 0.95), transparent),
+        radial-gradient(2.4px 2.4px at 74% 66%, rgba(255, 255, 255, 0.98), transparent),
+        radial-gradient(1.6px 1.6px at 88% 26%, rgba(244, 114, 182, 0.8), transparent);
+      animation: cintilarEstrelas 2.1s ease-in-out infinite alternate;
     }
-
     @keyframes cintilarEstrelas {
       0%   { opacity: 0.45; }
       100% { opacity: 1; }
     }
 
-    /* Partículas internas e externas de impacto */
     #timer-particles {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       overflow: hidden;
-    }
-
-    #timer-impact-overlay {
-      position: absolute;
-      top: -90px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 640px;
-      height: 290px;
-      z-index: 14;
-      pointer-events: none;
-      overflow: visible;
     }
 
     #cronometro-texto {
@@ -133,144 +114,153 @@
       will-change: transform;
     }
 
+    /* Camada de conexão (raio do presente -> timer e meteoros no topo) */
+    #fx-conexao-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     .fx-estrela-interna {
       position: absolute;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 6px rgba(216, 180, 254, 0.9);
+      box-shadow: 0 0 6px rgba(216, 180, 254, 0.95);
       pointer-events: none;
-      animation: estrelaPulsar var(--dur, 1.5s) ease-in-out infinite alternate;
+      animation: estrelaPulsar var(--dur, 1.4s) ease-in-out infinite alternate;
     }
     @keyframes estrelaPulsar {
-      0%   { opacity: 0.2; transform: scale(0.6); }
+      0%   { opacity: 0.25; transform: scale(0.6); }
       100% { opacity: 1; transform: scale(1.45); }
     }
 
-    /* Meteoro caindo em cima do cronômetro */
-    .meteoro-queda {
-      position: absolute;
-      width: 6px;
-      height: 6px;
+    /* Tier 1 (30..498): Raio arco + descarga no cronômetro */
+    .raio-arco-svg {
+      position: fixed;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px #38bdf8) drop-shadow(0 0 22px #e0f2fe);
+      animation: arcoRaioFade 0.42s ease-out forwards;
+    }
+    @keyframes arcoRaioFade {
+      0%   { opacity: 0; }
+      20%  { opacity: 1; }
+      55%  { opacity: 0.35; }
+      80%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .descarga-borda-timer {
+      position: fixed;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 440px;
+      height: 146px;
+      border-radius: 24px;
+      border: 3px solid rgba(125, 211, 252, 0.95);
+      box-shadow: inset 0 0 26px rgba(56, 189, 248, 0.7), 0 0 28px rgba(56, 189, 248, 0.55);
+      pointer-events: none;
+      animation: descargaPulso 0.46s ease-out forwards;
+    }
+    @keyframes descargaPulso {
+      0%   { opacity: 1; transform: translateX(-50%) scale(0.96); }
+      100% { opacity: 0; transform: translateX(-50%) scale(1.1); }
+    }
+
+    /* Tier 2 (499..999): 3 meteoros grandes caindo + onda de choque no cronômetro */
+    .meteoro-grande {
+      position: fixed;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: #fffbeb;
-      box-shadow: 0 0 12px #fbbf24, 0 0 24px #f97316;
+      box-shadow: 0 0 18px #fb923c, 0 0 34px #ef4444;
       pointer-events: none;
-      transform-origin: center;
-      animation: cairMeteoro var(--dur, 0.65s) cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+      animation: meteoroGrandeQueda var(--dur, 0.52s) cubic-bezier(0.22, 0.85, 0.35, 1) forwards;
     }
-    .meteoro-queda::after {
+    .meteoro-grande::after {
       content: '';
       position: absolute;
-      top: -42px;
+      top: -92px;
       left: 50%;
       transform: translateX(-50%);
-      width: 3px;
-      height: 44px;
+      width: 9px;
+      height: 96px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(251, 146, 60, 0), rgba(253, 224, 71, 0.75), #ffffff);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0), rgba(251, 146, 60, 0.8), #fef08a);
     }
-    @keyframes cairMeteoro {
-      0%   { opacity: 0; transform: translate(0, 0) rotate(24deg) scale(0.7); }
+    @keyframes meteoroGrandeQueda {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(18deg) scale(0.75); }
       18%  { opacity: 1; }
-      85%  { opacity: 1; }
-      100% { opacity: 0; transform: translate(var(--dx, -65px), var(--dy, 135px)) rotate(24deg) scale(1.15); }
+      100% { opacity: 0; transform: translate(var(--dx, -48px), var(--dy, 175px)) rotate(18deg) scale(1.22); }
     }
 
-    /* Raiozinho batendo no cronômetro */
-    .raio-golpe {
-      position: absolute;
-      width: 44px;
-      height: 112px;
-      pointer-events: none;
-      filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 16px #e0f2fe);
-      animation: baterRaio var(--dur, 0.34s) ease-out forwards;
-    }
-    @keyframes baterRaio {
-      0%   { opacity: 0; transform: translateY(-24px) scale(0.7); }
-      25%  { opacity: 1; transform: translateY(8px) scale(1.12); }
-      55%  { opacity: 0.45; transform: translateY(14px) scale(0.96); }
-      80%  { opacity: 1; transform: translateY(18px) scale(1.05); }
-      100% { opacity: 0; transform: translateY(22px) scale(0.8); }
-    }
-
-    .raio-chispa {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #e0f2fe;
-      box-shadow: 0 0 10px #38bdf8;
-      pointer-events: none;
-      animation: explodirChispa 0.42s ease-out forwards;
-    }
-    @keyframes explodirChispa {
-      0%   { opacity: 1; transform: translate(0, 0) scale(1); }
-      100% { opacity: 0; transform: translate(var(--dx, 20px), var(--dy, -18px)) scale(0.1); }
-    }
-
-    .flash-impacto-timer {
-      position: absolute;
-      top: 90px;
+    .onda-choque-timer {
+      position: fixed;
+      top: 38px;
       left: 50%;
       transform: translateX(-50%);
-      width: 420px;
-      height: 120px;
-      border-radius: 26px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(56, 189, 248, 0.12) 60%, transparent 78%);
+      width: 410px;
+      height: 138px;
+      border-radius: 22px;
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.38), rgba(239, 68, 68, 0.08) 70%, transparent);
+      border: 2px solid rgba(251, 191, 36, 0.85);
       pointer-events: none;
-      animation: flashTimer 0.36s ease-out forwards;
+      animation: ondaChoque 0.45s ease-out forwards;
     }
-    @keyframes flashTimer {
+    @keyframes ondaChoque {
       0%   { opacity: 0.95; transform: translateX(-50%) scale(0.92); }
-      100% { opacity: 0; transform: translateX(-50%) scale(1.12); }
+      100% { opacity: 0; transform: translateX(-50%) scale(1.18); }
     }
 
     #cronometro.pulso { transform: translateX(-50%) scale(1.06); }
-
     #cronometro.alerta-laranja { animation: alertaLaranja 1.3s ease-in-out infinite !important; }
     @keyframes alertaLaranja {
       0%, 100% { transform: translateX(-50%) scale(1); background-color: rgba(234, 88, 12, 0.96); border-color: #fdba74; }
       50% { transform: translateX(-50%) scale(1.04); background-color: rgba(154, 52, 18, 0.96); border-color: #f97316; }
     }
-
     #cronometro.alerta-final { animation: alertaFinal 0.85s ease-in-out infinite !important; }
     @keyframes alertaFinal {
       0%, 100% { transform: translateX(-50%) scale(1); background-color: rgba(220, 38, 38, 0.96); border-color: #fca5a5; }
       50% { transform: translateX(-50%) scale(1.06); background-color: rgba(127, 29, 29, 0.96); border-color: #ef4444; }
     }
-
     #cronometro.travado-zero { background-color: rgba(127, 29, 29, 0.92); border-color: #ef4444; }
 
-    #cronometro.nivel-1 { border-color: #38bdf8; animation: shakeLeve 0.32s ease-out; }
-    #cronometro.nivel-2 { border-color: #fbbf24; animation: shakeMedio 0.44s ease-out; }
-    #cronometro.nivel-3 { border-color: #c084fc; animation: shakeGalaxia 0.78s ease-out; }
+    #cronometro.impacto-raio { border-color: #38bdf8; animation: impactoRaio 0.36s ease-out; }
+    @keyframes impactoRaio {
+      0%   { transform: translateX(-50%) translateY(-5px) scale(1.05); }
+      50%  { transform: translateX(calc(-50% + 5px)) translateY(2px) scale(1.02); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
 
-    @keyframes shakeLeve {
-      0%   { transform: translateX(-50%) translateY(-4px) scale(1.04); }
-      50%  { transform: translateX(calc(-50% + 4px)) translateY(2px) scale(1.02); }
+    #cronometro.impacto-meteoro { border-color: #fb923c; animation: impactoMeteoro 0.46s ease-out; }
+    @keyframes impactoMeteoro {
+      0%   { transform: translateX(-50%) translateY(9px) scale(1.08); }
+      45%  { transform: translateX(calc(-50% - 6px)) translateY(-3px) scale(1.03); }
       100% { transform: translateX(-50%) scale(1); }
     }
-    @keyframes shakeMedio {
-      0%   { transform: translateX(-50%) translateY(-7px) scale(1.07); }
-      35%  { transform: translateX(calc(-50% - 6px)) rotate(-1deg) scale(1.04); }
-      70%  { transform: translateX(calc(-50% + 5px)) rotate(1deg) scale(1.02); }
-      100% { transform: translateX(-50%) scale(1); }
-    }
-    @keyframes shakeGalaxia {
+
+    #cronometro.impacto-via-lactea { border-color: #d8b4fe; animation: impactoViaLactea 0.78s ease-out; }
+    @keyframes impactoViaLactea {
       0%   { transform: translateX(-50%) scale(1.13); }
-      25%  { transform: translateX(calc(-50% - 9px)) rotate(-1.4deg) scale(1.08); }
-      55%  { transform: translateX(calc(-50% + 9px)) rotate(1.4deg) scale(1.06); }
+      35%  { transform: translateX(calc(-50% - 8px)) rotate(-1.2deg) scale(1.07); }
+      70%  { transform: translateX(calc(-50% + 8px)) rotate(1.2deg) scale(1.04); }
       100% { transform: translateX(-50%) scale(1); }
     }
 
+    /* Alerta + Aura dinâmica por moedas/combo */
     #area-alerta {
-      position: absolute; top: 255px; left: 50%; transform: translateX(-50%) scale(0.92);
+      position: absolute; top: 265px; left: 50%; transform: translateX(-50%) scale(0.92);
       z-index: 8; display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none;
     }
     #area-alerta.visivel { opacity: 1; transform: translateX(-50%) scale(1); }
     #area-alerta.entrada-bonita { animation: entradaBonita 0.26s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
     #area-alerta.saida-moderna { animation: saidaModerna 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-
     @keyframes entradaBonita {
       0% { opacity: 0; transform: translateX(-50%) translateY(18px) scale(0.78); }
       65% { opacity: 1; transform: translateX(-50%) translateY(-3px) scale(1.03); }
@@ -281,16 +271,37 @@
       100% { opacity: 0; transform: translateX(-50%) translateY(-12px) scale(0.92); }
     }
 
-    .avatar-wrap { position: relative; width: 152px; height: 152px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
-    .aura-bg, .aura-fogo-layer { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; z-index: 0; }
-    .aura-bg { inset: -20px; filter: blur(22px); }
-    .avatar-wrap.modo-presente .aura-bg { opacity: 0.45; background: radial-gradient(circle, rgba(250, 204, 21, 0.4) 0%, transparent 78%); }
-    .aura-fogo-layer { inset: -30px; --fogo-core: #ecfccb; --fogo-mid: #22c55e; --fogo-outer: #15803d; }
-    .avatar-wrap.fogo-verde .aura-fogo-layer { opacity: 0.55; --fogo-core: #dcfce7; --fogo-mid: #4ade80; --fogo-outer: #16a34a; }
+    .avatar-wrap {
+      --aura-cor: #22c55e;
+      --aura-rgb: 34, 197, 94;
+      position: relative; width: 152px; height: 152px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+    }
+    .aura-bg {
+      position: absolute; inset: -28px; border-radius: 50%; filter: blur(22px); pointer-events: none; z-index: 0;
+      opacity: 0; transition: opacity 0.2s ease, background 0.25s ease;
+    }
+    .avatar-wrap.modo-presente .aura-bg {
+      opacity: 0.78;
+      background: radial-gradient(circle, rgba(var(--aura-rgb), 0.78) 0%, rgba(var(--aura-rgb), 0.22) 60%, transparent 82%);
+      animation: pulsarAura 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes pulsarAura {
+      0%   { transform: scale(0.95); opacity: 0.65; }
+      100% { transform: scale(1.12); opacity: 0.95; }
+    }
 
-    .chama { position: absolute; bottom: 18px; left: 50%; border-radius: 50% 50% 42% 42%; filter: blur(11px); mix-blend-mode: screen; opacity: 0; }
-    .avatar-wrap.em-fogo .chama.c1 { width: 92px; height: 122px; margin-left: -46px; background: radial-gradient(ellipse at 50% 78%, var(--fogo-core) 0%, var(--fogo-mid) 40%, var(--fogo-outer) 78%, transparent 100%); animation: chamaCentro 0.72s ease-in-out infinite alternate; }
-    @keyframes chamaCentro { 0% { opacity: 0.45; transform: translateY(4px) scale(0.92); } 100% { opacity: 0.72; transform: translateY(-20px) scale(1.08); } }
+    .aura-fogo-layer { position: absolute; inset: -30px; border-radius: 50%; pointer-events: none; opacity: 0; z-index: 0; }
+    .avatar-wrap.modo-presente .aura-fogo-layer { opacity: 0.65; }
+    .chama {
+      position: absolute; bottom: 18px; left: 50%; width: 94px; height: 124px; margin-left: -47px;
+      border-radius: 50% 50% 42% 42%; filter: blur(11px); mix-blend-mode: screen; opacity: 0;
+      background: radial-gradient(ellipse at 50% 78%, #ffffff 0%, rgba(var(--aura-rgb), 0.92) 45%, rgba(var(--aura-rgb), 0.25) 78%, transparent 100%);
+    }
+    .avatar-wrap.modo-presente .chama { animation: chamaDinamica 0.68s ease-in-out infinite alternate; }
+    @keyframes chamaDinamica {
+      0%   { opacity: 0.48; transform: translateY(4px) scale(0.92); }
+      100% { opacity: 0.85; transform: translateY(-20px) scale(1.12); }
+    }
 
     .avatar-wrap.pulso-combo { animation: pulsoCombo 0.22s ease-out; }
     @keyframes pulsoCombo { 0% { transform: scale(1); } 50% { transform: scale(1.14); } 100% { transform: scale(1); } }
@@ -304,25 +315,26 @@
     .anim-padrao { animation: flutuarSuave 1.8s ease-in-out infinite alternate; }
     @keyframes flutuarSuave { from { transform: translateY(4px) scale(0.98); } to { transform: translateY(-8px) scale(1.04); } }
 
-    #alerta-nome { margin-top: 10px; font-size: 32px; font-weight: 600; color: #cbd5e1; text-align: center; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85); }
+    #alerta-nome {
+      margin-top: 10px; font-size: 34px; font-weight: 800; color: #cbd5e1; text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92); transition: color 0.22s ease;
+    }
     #alerta-nome.seguidor { color: #bfdbfe; }
-    #alerta-detalhe { margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; padding: 2px 8px; border-radius: 999px; font-size: 23px; font-weight: 600; color: #cbd5e1; }
+    #alerta-nome.quente { color: #ef4444; text-shadow: 0 0 14px rgba(239, 68, 68, 0.65), 0 3px 8px rgba(0, 0, 0, 0.95); }
+
+    #alerta-detalhe {
+      margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px;
+      border-radius: 999px; font-size: 24px; font-weight: 700; color: #f8fafc;
+      background: rgba(15, 23, 42, 0.75); border: 2px solid rgba(148, 163, 184, 0.35);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
     #alerta-detalhe:empty { display: none; }
-    #alerta-detalhe.em-combo { margin-top: 8px; padding: 6px 20px; background: rgba(15, 23, 42, 0.84); border: 2px solid rgba(74, 222, 128, 0.85); color: #bbf7d0; }
-    #alerta-detalhe .qtd-badge { font-weight: 800; }
+    #alerta-detalhe .qtd-badge { font-weight: 900; }
 
     .tempo-flutuante {
-      position: absolute;
-      top: -128px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      font-size: 44px;
-      font-weight: 900;
-      color: #4ade80;
-      white-space: nowrap;
-      pointer-events: none;
-      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.92);
+      position: fixed; top: 158px; left: 50%; transform: translateX(-50%);
+      z-index: 20; font-size: 44px; font-weight: 900; color: #4ade80; white-space: nowrap;
+      pointer-events: none; text-shadow: 0 4px 14px rgba(0, 0, 0, 0.92);
       animation: subirEvaporar 1.15s ease-out forwards;
     }
     @keyframes subirEvaporar {
@@ -330,10 +342,22 @@
       20%  { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
       100% { opacity: 0; transform: translate(-50%, -62px) scale(1.02); }
     }
+
+    /* Modo seco para prévia no painel */
+    body.modo-seco #fx-conexao-layer,
+    body.modo-seco #timer-fx-layer,
+    body.modo-seco #timer-particles,
+    body.modo-seco .tempo-flutuante { display: none !important; }
+    body.modo-seco #cronometro,
+    body.modo-seco #area-alerta,
+    body.modo-seco .avatar-wrap,
+    body.modo-seco .chama,
+    body.modo-seco .aura-bg,
+    body.modo-seco .anim-padrao { animation: none !important; }
   </style>
 </head>
 <body>
-  <div id="timer-impact-overlay" aria-hidden="true"></div>
+  <div id="fx-conexao-layer" aria-hidden="true"></div>
 
   <div id="cronometro">
     <div id="timer-fx-layer" aria-hidden="true">
@@ -359,11 +383,14 @@
     const IS_PREVIEW_MUDO =
       paramsUrl.get('preview') === '1' ||
       paramsUrl.get('muted') === '1' ||
+      paramsUrl.get('noanim') === '1' ||
       paramsUrl.get('mode') === 'preview';
 
+    if (IS_PREVIEW_MUDO) document.body.classList.add('modo-seco');
+
+    const fxConexaoEl = document.getElementById('fx-conexao-layer');
     const cronometroEl = document.getElementById('cronometro');
     const timerParticlesEl = document.getElementById('timer-particles');
-    const timerImpactEl = document.getElementById('timer-impact-overlay');
     const cronometroTextoEl = document.getElementById('cronometro-texto');
     const areaAlerta = document.getElementById('area-alerta');
     const alertaAvatarWrap = document.getElementById('alerta-avatar-wrap');
@@ -371,7 +398,7 @@
     const alertaNome = document.getElementById('alerta-nome');
     const alertaDetalhe = document.getElementById('alerta-detalhe');
 
-    const DURACAO_PRESENTES_MS = { pequeno: 850, medio: 1300, grande: 1650, galaxia: 2300 };
+    const DURACAO_PRESENTES_MS = { pequeno: 880, medio: 1350, grande: 1750, galaxia: 2400 };
 
     let tempoRestante = 60;
     let pausadoManual = false;
@@ -384,116 +411,174 @@
     let estadoInicialSincronizado = false;
     let regrasTempo = { segundosPorMoeda: 1, segundosPorSeguidor: 1 };
 
-    let viaLacteaAte = 0;
-    let viaLacteaInterval = null;
+    let tierAtivo = 0; // 0 = normal, 1 = raio (30..498), 2 = meteoros (499..999), 3 = via láctea (>=1000)
+    let tierExpiraEm = 0;
+    let tierInterval = null;
     let estiloBaseCronometro = null;
 
-    function limparEstrelasInternas() {
+    function limparAnimacoesIsoladas() {
+      if (fxConexaoEl) fxConexaoEl.innerHTML = '';
       if (timerParticlesEl) timerParticlesEl.innerHTML = '';
     }
 
-    function ativarViaLactea(duracaoMs = 9000) {
-      viaLacteaAte = Math.max(viaLacteaAte, Date.now() + duracaoMs);
-      cronometroEl.classList.add('fx-via-lactea');
+    function setTierCronometro(tier, duracaoMs) {
+      if (IS_PREVIEW_MUDO) return;
+      const agora = Date.now();
+      // Substitui/limpa animações anteriores para nunca rodar tudo junto
+      if (tier !== tierAtivo) {
+        limparAnimacoesIsoladas();
+        cronometroEl.classList.remove('fx-tier-3');
+      }
+      tierAtivo = tier;
+      tierExpiraEm = Math.max(tierExpiraEm, agora + duracaoMs);
 
-      if (!viaLacteaInterval) {
-        viaLacteaInterval = setInterval(() => {
-          if (Date.now() > viaLacteaAte) {
-            viaLacteaAte = 0;
-            cronometroEl.classList.remove('fx-via-lactea');
-            limparEstrelasInternas();
-            if (estiloBaseCronometro) aplicarEstiloCronometro(estiloBaseCronometro, false);
-            clearInterval(viaLacteaInterval);
-            viaLacteaInterval = null;
-            return;
-          }
-          const star = document.createElement('span');
-          star.className = 'fx-estrela-interna';
-          const size = 2 + Math.random() * 3.5;
-          star.style.width = `${size}px`;
-          star.style.height = `${size}px`;
-          star.style.left = `${Math.random() * (cronometroEl.clientWidth || 380)}px`;
-          star.style.top = `${Math.random() * (cronometroEl.clientHeight || 120)}px`;
-          star.style.setProperty('--dur', `${(1.0 + Math.random() * 1.4).toFixed(2)}s`);
-          timerParticlesEl.appendChild(star);
-          setTimeout(() => star.remove(), 1700);
-        }, 180);
+      if (tier === 3) {
+        cronometroEl.classList.add('fx-tier-3');
+        if (!tierInterval) {
+          tierInterval = setInterval(() => {
+            if (Date.now() > tierExpiraEm || tierAtivo !== 3) {
+              tierAtivo = 0;
+              tierExpiraEm = 0;
+              cronometroEl.classList.remove('fx-tier-3');
+              if (timerParticlesEl) timerParticlesEl.innerHTML = '';
+              if (estiloBaseCronometro) aplicarEstiloCronometro(estiloBaseCronometro, false);
+              clearInterval(tierInterval);
+              tierInterval = null;
+              return;
+            }
+            const star = document.createElement('span');
+            star.className = 'fx-estrela-interna';
+            const size = 2 + Math.random() * 3.5;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * (cronometroEl.clientWidth || 380)}px`;
+            star.style.top = `${Math.random() * (cronometroEl.clientHeight || 120)}px`;
+            star.style.setProperty('--dur', `${(0.9 + Math.random() * 1.2).toFixed(2)}s`);
+            timerParticlesEl.appendChild(star);
+            setTimeout(() => star.remove(), 1600);
+          }, 170);
+        }
+      } else if (tierInterval && Date.now() > tierExpiraEm) {
+        clearInterval(tierInterval);
+        tierInterval = null;
       }
     }
 
-    function dispararMeteorosNoTimer(qtd = 5) {
-      const total = Math.min(14, Math.max(1, qtd));
-      for (let i = 0; i < total; i++) {
+    // Animação 1 (30..498): raio arco do presente até o cronômetro + descarga na borda
+    function executarAnimacaoRaio() {
+      if (IS_PREVIEW_MUDO) return;
+      setTierCronometro(1, 1400);
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 1920 1080');
+      svg.classList.add('raio-arco-svg');
+
+      const startX = 960 + (Math.random() - 0.5) * 140;
+      const startY = 330;
+      const endX = 960 + (Math.random() - 0.5) * 220;
+      const endY = 148;
+      const mid1X = (startX + endX) / 2 + (Math.random() - 0.5) * 110;
+      const mid1Y = (startY + endY) / 2 + 12;
+      const mid2X = (startX + endX) / 2 + (Math.random() - 0.5) * 90;
+      const mid2Y = (startY + endY) / 2 - 18;
+
+      const poly = document.createElementNS(svgNS, 'polyline');
+      poly.setAttribute('points', `${startX},${startY} ${mid1X},${mid1Y} ${mid2X},${mid2Y} ${endX},${endY}`);
+      poly.setAttribute('fill', 'none');
+      poly.setAttribute('stroke', '#e0f2fe');
+      poly.setAttribute('stroke-width', '7');
+      poly.setAttribute('stroke-linecap', 'round');
+      poly.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(poly);
+
+      fxConexaoEl.appendChild(svg);
+      setTimeout(() => svg.remove(), 460);
+
+      const descarga = document.createElement('div');
+      descarga.className = 'descarga-borda-timer';
+      fxConexaoEl.appendChild(descarga);
+      setTimeout(() => descarga.remove(), 480);
+
+      cronometroEl.classList.remove('impacto-raio', 'impacto-meteoro', 'impacto-via-lactea');
+      void cronometroEl.offsetWidth;
+      cronometroEl.classList.add('impacto-raio');
+      clearTimeout(impactoTimeout);
+      impactoTimeout = setTimeout(() => cronometroEl.classList.remove('impacto-raio'), 380);
+    }
+
+    // Animação 2 (499..999): 3 meteoros grandes "pó, pó, pó" + onda de choque no cronômetro
+    function executarAnimacaoMeteoros() {
+      if (IS_PREVIEW_MUDO) return;
+      setTierCronometro(2, 2200);
+
+      const posicoes = [815, 960, 1105];
+      posicoes.forEach((xBase, idx) => {
         setTimeout(() => {
           const m = document.createElement('span');
-          m.className = 'meteoro-queda';
-          m.style.left = `${140 + Math.random() * 440}px`;
-          m.style.top = `${Math.random() * 55}px`;
-          m.style.setProperty('--dx', `${(-95 - Math.random() * 65).toFixed(0)}px`);
-          m.style.setProperty('--dy', `${(110 + Math.random() * 55).toFixed(0)}px`);
-          m.style.setProperty('--dur', `${(0.55 + Math.random() * 0.3).toFixed(2)}s`);
-          timerImpactEl.appendChild(m);
-          setTimeout(() => m.remove(), 950);
-        }, i * 85);
+          m.className = 'meteoro-grande';
+          m.style.left = `${xBase + 46}px`;
+          m.style.top = '-28px';
+          m.style.setProperty('--dx', '-52px');
+          m.style.setProperty('--dy', '175px');
+          m.style.setProperty('--dur', '0.46s');
+          fxConexaoEl.appendChild(m);
+          setTimeout(() => m.remove(), 580);
+
+          setTimeout(() => {
+            const onda = document.createElement('div');
+            onda.className = 'onda-choque-timer';
+            fxConexaoEl.appendChild(onda);
+            setTimeout(() => onda.remove(), 470);
+
+            cronometroEl.classList.remove('impacto-raio', 'impacto-meteoro', 'impacto-via-lactea');
+            void cronometroEl.offsetWidth;
+            cronometroEl.classList.add('impacto-meteoro');
+          }, 360);
+        }, idx * 240);
+      });
+    }
+
+    // Animação 3 (>= 1000): Via Láctea dentro do cronômetro
+    function executarAnimacaoViaLactea() {
+      if (IS_PREVIEW_MUDO) return;
+      setTierCronometro(3, 12000);
+
+      cronometroEl.classList.remove('impacto-raio', 'impacto-meteoro', 'impacto-via-lactea');
+      void cronometroEl.offsetWidth;
+      cronometroEl.classList.add('impacto-via-lactea');
+      clearTimeout(impactoTimeout);
+      impactoTimeout = setTimeout(() => cronometroEl.classList.remove('impacto-via-lactea'), 800);
+    }
+
+    function dispararPorMoedas(moedas) {
+      if (IS_PREVIEW_MUDO) return;
+      const m = Number(moedas) || 0;
+      if (m >= 1000) {
+        executarAnimacaoViaLactea();
+        tocarImpactoSom(3);
+      } else if (m >= 499) {
+        executarAnimacaoMeteoros();
+        tocarImpactoSom(2);
+      } else if (m >= 30) {
+        executarAnimacaoRaio();
+        tocarImpactoSom(1);
       }
     }
 
-    function dispararRaiosNoTimer(qtd = 3) {
-      const total = Math.min(8, Math.max(1, qtd));
-      const flash = document.createElement('div');
-      flash.className = 'flash-impacto-timer';
-      timerImpactEl.appendChild(flash);
-      setTimeout(() => flash.remove(), 420);
+    // Interpolação de cor da aura (2 moedas = verde -> 99 moedas = vermelho)
+    function calcularCorAuraPorMoedas(moedas) {
+      const m = Math.max(0, Number(moedas) || 0);
+      if (m >= 1000) return { rgb: '192, 132, 252', hex: '#c084fc', quente: true };
+      if (m >= 499)  return { rgb: '251, 146, 60',  hex: '#fb923c', quente: true };
+      if (m < 2)     return { rgb: '56, 189, 248',  hex: '#38bdf8', quente: false };
 
-      for (let i = 0; i < total; i++) {
-        setTimeout(() => {
-          const svgNS = 'http://www.w3.org/2000/svg';
-          const svg = document.createElementNS(svgNS, 'svg');
-          svg.setAttribute('viewBox', '0 0 44 112');
-          svg.classList.add('raio-golpe');
-          svg.style.left = `${150 + Math.random() * 340}px`;
-          svg.style.top = `${15 + Math.random() * 35}px`;
-          svg.style.setProperty('--dur', `${(0.28 + Math.random() * 0.16).toFixed(2)}s`);
-
-          const poly = document.createElementNS(svgNS, 'polyline');
-          poly.setAttribute('points', '24,2 10,44 28,48 12,108 36,42 18,38 32,2');
-          poly.setAttribute('fill', '#e0f2fe');
-          poly.setAttribute('stroke', '#38bdf8');
-          poly.setAttribute('stroke-width', '2');
-          svg.appendChild(poly);
-          timerImpactEl.appendChild(svg);
-          setTimeout(() => svg.remove(), 500);
-
-          for (let c = 0; c < 4; c++) {
-            const spark = document.createElement('span');
-            spark.className = 'raio-chispa';
-            spark.style.left = `${170 + Math.random() * 300}px`;
-            spark.style.top = `${110 + Math.random() * 45}px`;
-            spark.style.setProperty('--dx', `${((Math.random() - 0.5) * 90).toFixed(0)}px`);
-            spark.style.setProperty('--dy', `${(-15 - Math.random() * 55).toFixed(0)}px`);
-            timerImpactEl.appendChild(spark);
-            setTimeout(() => spark.remove(), 460);
-          }
-        }, i * 95);
-      }
-    }
-
-    function animarAumentoTempo(moedas = 1, nomePresente = '') {
-      const n = String(nomePresente || '').toLowerCase();
-      if (moedas >= 499 || n.includes('galaxy') || n.includes('galáxia') || n.includes('universe')) {
-        ativarViaLactea(12000);
-        dispararMeteorosNoTimer(10);
-        dispararRaiosNoTimer(5);
-        dispararImpactoCronometro(3);
-      } else if (moedas >= 10) {
-        dispararMeteorosNoTimer(6);
-        dispararRaiosNoTimer(2);
-        dispararImpactoCronometro(2);
-      } else {
-        dispararRaiosNoTimer(3);
-        dispararMeteorosNoTimer(2);
-        dispararImpactoCronometro(1);
-      }
+      const t = Math.min(1, Math.max(0, (m - 2) / 97)); // 0 em 2 moedas, 1 em 99 moedas
+      const r = Math.round(34  + (239 - 34)  * t);
+      const g = Math.round(197 + (68  - 197) * t);
+      const b = Math.round(94  + (68  - 94)  * t);
+      const hex = `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+      return { rgb: `${r}, ${g}, ${b}`, hex, quente: t >= 0.55 };
     }
 
     function estaPausado() { return pausadoManual || pausadoPorZero; }
@@ -528,7 +613,7 @@
       if (estilo.tamanho) cronometroEl.style.fontSize = `${Math.round(Number(estilo.tamanho) * 2)}px`;
       if (estilo.corTexto) cronometroEl.style.color = estilo.corTexto;
       if (typeof estilo.bordaArredondada === 'number') cronometroEl.style.borderRadius = `${estilo.bordaArredondada}px`;
-      if (Date.now() <= viaLacteaAte) return;
+      if (tierAtivo === 3 && Date.now() <= tierExpiraEm) return;
       if (estilo.mostrarFundo === false) {
         cronometroEl.style.background = 'transparent';
         cronometroEl.style.borderColor = 'transparent';
@@ -700,23 +785,11 @@
     }
     cicloCronometro();
 
-    const CLASSES_NIVEIS = ['nivel-1', 'nivel-2', 'nivel-3'];
-    function dispararImpactoCronometro(nivel = 1) {
-      tocarImpactoSom(nivel);
-      cronometroEl.classList.remove(...CLASSES_NIVEIS);
-      void cronometroEl.offsetWidth;
-      const classe = `nivel-${Math.min(3, Math.max(1, nivel))}`;
-      cronometroEl.classList.add(classe);
-      clearTimeout(impactoTimeout);
-      impactoTimeout = setTimeout(() => cronometroEl.classList.remove(classe), 780);
-    }
-
     function renderizarEmblemaSeguidor(el, usuario, avatarUrl, classeExtra = '') {
       el.innerHTML = '';
       if (avatarUrl) {
         const img = document.createElement('img');
-        img.src = avatarUrl;
-        img.alt = '';
+        img.src = avatarUrl; img.alt = '';
         if (classeExtra) img.className = classeExtra;
         img.onerror = () => { el.textContent = (usuario || '?').charAt(0).toUpperCase(); };
         el.appendChild(img);
@@ -729,8 +802,7 @@
       el.innerHTML = '';
       if (iconeUrl) {
         const img = document.createElement('img');
-        img.src = iconeUrl;
-        img.alt = '';
+        img.src = iconeUrl; img.alt = '';
         img.className = 'icone-presente-emblema anim-padrao';
         img.onerror = () => renderizarEmblemaSeguidor(el, usuario, avatarUrl, 'avatar-presente-fallback');
         el.appendChild(img);
@@ -740,10 +812,11 @@
     }
 
     function animarTempoSubindo(texto) {
+      if (IS_PREVIEW_MUDO) return;
       const span = document.createElement('div');
       span.className = 'tempo-flutuante';
       span.textContent = texto;
-      areaAlerta.appendChild(span);
+      document.body.appendChild(span);
       setTimeout(() => span.remove(), 1180);
     }
 
@@ -760,13 +833,12 @@
       return Math.max(1, Math.round(segsTotal / (Number(regrasTempo.segundosPorMoeda) || 1)));
     }
 
-    function calcularDuracaoPresente(moedas, nomePresente = '') {
-      const n = String(nomePresente || '').toLowerCase();
+    function calcularDuracaoPresente(moedas) {
       const fatorFila = filaAlertas.length > 3 ? 0.55 : filaAlertas.length > 0 ? 0.78 : 1;
       let base = DURACAO_PRESENTES_MS.pequeno;
-      if (moedas >= 499 || n.includes('galaxy') || n.includes('galáxia') || n.includes('universe')) base = DURACAO_PRESENTES_MS.galaxia;
-      else if (moedas >= 100) base = DURACAO_PRESENTES_MS.grande;
-      else if (moedas >= 6) base = DURACAO_PRESENTES_MS.medio;
+      if (moedas >= 1000) base = DURACAO_PRESENTES_MS.galaxia;
+      else if (moedas >= 499) base = DURACAO_PRESENTES_MS.grande;
+      else if (moedas >= 30) base = DURACAO_PRESENTES_MS.medio;
       return Math.round(base * fatorFila);
     }
 
@@ -796,9 +868,9 @@
 
       if (!estaTravado && segs > 0) {
         somarTempoAgora(segs);
-        animarAumentoTempo(moedasAcumuladas, presente);
         animarTempoSubindo(formatarTempoGanho(segs));
       }
+      dispararPorMoedas(moedasAcumuladas);
 
       if (mesmoComboAtivo) {
         clearTimeout(saidaTimer);
@@ -812,7 +884,7 @@
         void alertaAvatarWrap.offsetWidth;
         alertaAvatarWrap.classList.add('pulso-combo');
         clearTimeout(alertaTimer);
-        alertaTimer = setTimeout(finalizarAlerta, calcularDuracaoPresente(alertaAtual.moedasTotal, alertaAtual.presente));
+        alertaTimer = setTimeout(finalizarAlerta, calcularDuracaoPresente(alertaAtual.moedasTotal));
         return;
       }
 
@@ -834,12 +906,7 @@
       const segsSeguro = Number(Math.min(recebido, configurado).toFixed(2));
       const adicionou = (modoInfinito || !cronometroTravado) && segsSeguro > 0 && somarTempoAgora(segsSeguro);
       tocarSeguidorSom();
-
-      if (adicionou) {
-        dispararRaiosNoTimer(2);
-        dispararMeteorosNoTimer(1);
-        animarTempoSubindo(formatarTempoGanho(segsSeguro));
-      }
+      if (adicionou) animarTempoSubindo(formatarTempoGanho(segsSeguro));
 
       const novoItem = {
         tipo: 'seguidor', usuario, avatar: dados.avatar || '', segundos: segsSeguro,
@@ -861,7 +928,7 @@
       areaAlerta.classList.add('visivel');
       const duracao = item.tipo === 'seguidor'
         ? (filaAlertas.length >= 2 ? 550 : 1100)
-        : calcularDuracaoPresente(item.moedasTotal, item.presente);
+        : calcularDuracaoPresente(item.moedasTotal);
       alertaTimer = setTimeout(finalizarAlerta, duracao);
     }
 
@@ -869,20 +936,29 @@
       if (!alertaAtual) return;
       alertaAvatarWrap.className = 'avatar-wrap';
       alertaDetalhe.className = '';
+      alertaNome.className = '';
+
       if (alertaAtual.tipo === 'seguidor') {
         alertaAvatarWrap.classList.add('modo-seguidor');
         renderizarEmblemaSeguidor(alertaAvatar, alertaAtual.usuario, alertaAtual.avatar);
-        alertaNome.className = 'seguidor';
+        alertaNome.classList.add('seguidor');
         alertaNome.textContent = `${alertaAtual.usuario} seguiu!`;
         alertaDetalhe.textContent = '';
       } else {
-        alertaAvatarWrap.classList.add('modo-presente', 'em-fogo', 'fogo-verde');
+        const aura = calcularCorAuraPorMoedas(alertaAtual.moedasTotal);
+        alertaAvatarWrap.style.setProperty('--aura-cor', aura.hex);
+        alertaAvatarWrap.style.setProperty('--aura-rgb', aura.rgb);
+        alertaAvatarWrap.classList.add('modo-presente');
+
         renderizarIconePresente(alertaAvatar, alertaAtual.presente, alertaAtual.usuario, alertaAtual.icone, alertaAtual.avatar);
-        alertaNome.className = '';
         alertaNome.textContent = alertaAtual.usuario;
+        if (aura.quente) alertaNome.classList.add('quente');
+
         alertaDetalhe.innerHTML = `<span class="qtd-badge">${alertaAtual.quantidade}x</span><span>${alertaAtual.presente}</span>`;
-        if (alertaAtual.quantidade >= 2) alertaDetalhe.classList.add('em-combo');
+        alertaDetalhe.style.borderColor = aura.hex;
+        alertaDetalhe.style.boxShadow = `0 0 14px rgba(${aura.rgb}, 0.45)`;
       }
+
       if (animarEntrada) {
         areaAlerta.classList.remove('saida-moderna', 'entrada-bonita');
         void areaAlerta.offsetWidth;
@@ -960,11 +1036,7 @@
               cronometroTravado = tempoRestante === 0 && !modoInfinito;
               if (tempoRestante > 0) pausadoPorZero = false;
               atualizarCronometro();
-              if (delta > 0) {
-                dispararMeteorosNoTimer(4);
-                dispararRaiosNoTimer(2);
-                animarTempoSubindo(formatarTempoGanho(delta));
-              }
+              if (delta > 0) animarTempoSubindo(formatarTempoGanho(delta));
             }
             if (dados.acao === 'redefinir') {
               tempoRestante = Math.max(0, Number(dados.segundos) || 0);
