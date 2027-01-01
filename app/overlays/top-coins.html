@@ -6,27 +6,26 @@
   <title>Top 10 Coins — SL Infinite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@500;700&family=VT323&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --top-largura: 292px;
-      --top-altura: 46px;
-      --top-altura-top1: 54px;
-      --top-espaco: 7px;
-      --top-avatar: 34px;
-      --top-avatar-top1: 40px;
-      --top-nome-size: 13.5px;
-      --top-nome-size-top1: 15px;
-      --top-nome-y: 0px;
-      --top-opacidade: 0.88;
+      --top-largura: 271px;
+      --top-altura: 72px;
+      --top-altura-top1: 80px;
+      --top-espaco: 2px;
+      --top-avatar: 36px;
+      --top-avatar-top1: 42px;
+      --top-nome-size: 13px;
+      --top-nome-size-top1: 14.5px;
+      --top-nome-y: 6px;
+      --top-opacidade: 0.79;
       --top-fonte: 'Fredoka', 'Outfit', sans-serif;
       --top-cor-top1: #fbbf24;
-      --top-cor-top2: #cbd5e1;
+      --top-cor-top2: #94a3b8;
       --top-cor-top3: #c2652d;
       --top-cor-neon: #fde047;
       --top-cor-texto: #f8fafc;
       --top-cor-valor: #fde68a;
-      --top-cor-base: #475569;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +40,7 @@
     }
 
     body {
-      padding: 20px 10px 10px 10px;
+      padding: 22px 10px 10px 10px;
       display: flex;
       justify-content: flex-start;
     }
@@ -58,9 +57,9 @@
     .item {
       position: relative;
       display: grid;
-      grid-template-columns: 26px calc(var(--top-avatar) + 2px) minmax(0, 1fr) auto;
+      grid-template-columns: 24px calc(var(--top-avatar) + 2px) minmax(0, 1fr) auto;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       height: var(--top-altura);
       padding: 4px 9px 4px 12px;
       border-radius: 13px;
@@ -69,10 +68,70 @@
         rgba(30, 41, 59, var(--top-opacidade)) 0%,
         rgba(15, 23, 42, calc(var(--top-opacidade) * 0.94)) 100%
       );
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
       overflow: visible;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+
+    /* Glow suave de fundo dentro do card */
+    .card-bg-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-bg-glow::before {
+      content: '';
+      position: absolute;
+      inset: -40% -20%;
+      background: radial-gradient(ellipse at 22% 50%, rgba(96, 165, 250, 0.12) 0%, transparent 62%);
+      opacity: 0.9;
+    }
+
+    .item.top1 .card-bg-glow::before {
+      background: radial-gradient(
+        ellipse at 22% 50%,
+        color-mix(in srgb, var(--top-cor-top1) 28%, transparent) 0%,
+        rgba(251, 191, 36, 0.08) 45%,
+        transparent 72%
+      );
+    }
+
+    .item.top2 .card-bg-glow::before {
+      background: radial-gradient(
+        ellipse at 22% 50%,
+        color-mix(in srgb, var(--top-cor-top2) 24%, transparent) 0%,
+        transparent 68%
+      );
+    }
+
+    .item.top3 .card-bg-glow::before {
+      background: radial-gradient(
+        ellipse at 22% 50%,
+        color-mix(in srgb, var(--top-cor-top3) 26%, transparent) 0%,
+        transparent 68%
+      );
+    }
+
+    /* Varredura de brilho suave no fundo (tier médio+) */
+    .card-bg-glow.sweep::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -40%;
+      width: 45%;
+      background: linear-gradient(105deg, transparent 0%, rgba(254, 240, 138, 0.28) 50%, transparent 100%);
+      animation: varreduraCard 0.72s ease-out forwards;
+    }
+
+    @keyframes varreduraCard {
+      0%   { transform: translateX(0); opacity: 0; }
+      25%  { opacity: 1; }
+      100% { transform: translateX(360%); opacity: 0; }
     }
 
     /* Barra lateral metálica clássica */
@@ -90,18 +149,19 @@
     }
 
     .item.top1 {
-      grid-template-columns: 26px calc(var(--top-avatar-top1) + 2px) minmax(0, 1fr) auto;
+      grid-template-columns: 24px calc(var(--top-avatar-top1) + 2px) minmax(0, 1fr) auto;
       height: var(--top-altura-top1);
       margin-top: 6px;
       background: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--top-cor-top1) 28%, rgba(28, 22, 12, var(--top-opacidade))) 0%,
-        rgba(20, 23, 34, calc(var(--top-opacidade) * 0.97)) 100%
+        color-mix(in srgb, var(--top-cor-top1) 24%, rgba(28, 22, 12, var(--top-opacidade))) 0%,
+        rgba(20, 23, 34, calc(var(--top-opacidade) * 0.96)) 100%
       );
       border-color: color-mix(in srgb, var(--top-cor-top1) 52%, transparent);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.44);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
       z-index: 3;
     }
+
     .item.top1::before {
       width: 6px;
       background: linear-gradient(180deg, #fef08a, var(--top-cor-top1), #b45309);
@@ -110,8 +170,8 @@
     .item.top2 {
       background: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--top-cor-top2) 22%, rgba(20, 26, 38, var(--top-opacidade))) 0%,
-        rgba(15, 22, 34, calc(var(--top-opacidade) * 0.96)) 100%
+        color-mix(in srgb, var(--top-cor-top2) 20%, rgba(20, 26, 38, var(--top-opacidade))) 0%,
+        rgba(15, 22, 34, calc(var(--top-opacidade) * 0.95)) 100%
       );
       border-color: color-mix(in srgb, var(--top-cor-top2) 42%, transparent);
     }
@@ -122,8 +182,8 @@
     .item.top3 {
       background: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--top-cor-top3) 26%, rgba(26, 18, 14, var(--top-opacidade))) 0%,
-        rgba(18, 18, 28, calc(var(--top-opacidade) * 0.96)) 100%
+        color-mix(in srgb, var(--top-cor-top3) 24%, rgba(26, 18, 14, var(--top-opacidade))) 0%,
+        rgba(18, 18, 28, calc(var(--top-opacidade) * 0.95)) 100%
       );
       border-color: color-mix(in srgb, var(--top-cor-top3) 48%, transparent);
     }
@@ -131,32 +191,32 @@
       background: linear-gradient(180deg, #fdba74, var(--top-cor-top3), #7c2d12);
     }
 
-    /* Pulso suave quando recebe mais moedas */
-    .item.pulso-item {
-      animation: pulsoLinha 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+    /* Pulso ÚNICO ao ganhar moeda */
+    .item.pulso-unico {
+      animation: pulsoUnico 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) 1 forwards;
     }
 
-    @keyframes pulsoLinha {
+    @keyframes pulsoUnico {
       0%   { transform: scale(1); }
-      40%  { transform: scale(1.03); }
+      42%  { transform: scale(1.028); }
       100% { transform: scale(1); }
     }
 
-    /* Animação "pup" pra cima quando sobe de posição */
-    .item.subiu-rank {
-      border-color: color-mix(in srgb, var(--top-cor-neon) 80%, transparent);
-      box-shadow:
-        0 0 10px color-mix(in srgb, var(--top-cor-neon) 32%, transparent),
-        0 6px 14px rgba(0, 0, 0, 0.42);
-      animation: pupSubida 0.56s cubic-bezier(0.2, 1.5, 0.32, 1);
+    /* Pulso ÚNICO mais firme ao subir de posição ou receber presente grande */
+    .item.pup-unico {
+      animation: pupUnico 0.48s cubic-bezier(0.22, 1.4, 0.36, 1) 1 forwards;
       z-index: 6;
     }
 
-    @keyframes pupSubida {
-      0%   { transform: translateY(8px) scale(0.96); }
-      42%  { transform: translateY(-7px) scale(1.045); }
-      72%  { transform: translateY(2px) scale(0.99); }
+    @keyframes pupUnico {
+      0%   { transform: translateY(5px) scale(0.985); }
+      45%  { transform: translateY(-5px) scale(1.032); }
       100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Borda neon de subida (não reinicia o pulo!) */
+    .item.neon-ativo {
+      border-color: color-mix(in srgb, var(--top-cor-neon) 76%, transparent);
     }
 
     .neon-borda {
@@ -167,13 +227,9 @@
       overflow: hidden;
       pointer-events: none;
       z-index: 5;
-      -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
-      mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
     }
 
@@ -187,21 +243,26 @@
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        transparent 190deg,
-        #f59e0b 235deg,
-        var(--top-cor-neon) 275deg,
-        #fef9c3 305deg,
+        transparent 200deg,
+        #f59e0b 242deg,
+        var(--top-cor-neon) 280deg,
+        #fef9c3 310deg,
         transparent 350deg
       );
       transform: translate(-50%, -50%) rotate(0deg);
-      animation: girarNeon 1.3s linear 2 forwards;
-      opacity: 0.78;
+      animation: girarNeon 1.2s linear 2 forwards;
+      opacity: 0.72;
     }
 
     @keyframes girarNeon {
-      0%   { transform: translate(-50%, -50%) rotate(0deg); opacity: 0.85; }
-      85%  { transform: translate(-50%, -50%) rotate(612deg); opacity: 0.75; }
+      0%   { transform: translate(-50%, -50%) rotate(0deg); opacity: 0.78; }
+      85%  { transform: translate(-50%, -50%) rotate(612deg); opacity: 0.68; }
       100% { transform: translate(-50%, -50%) rotate(720deg); opacity: 0; }
+    }
+
+    .pos, .avatar-wrap, .nome, .valor-wrap {
+      position: relative;
+      z-index: 2;
     }
 
     .pos {
@@ -209,19 +270,18 @@
       align-items: center;
       justify-content: center;
       font-family: 'Baloo 2', 'Outfit', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #94a3b8;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
 
-    .item.top1 .pos { color: var(--top-cor-top1); font-size: 15.5px; }
+    .item.top1 .pos { color: var(--top-cor-top1); font-size: 15px; }
     .item.top2 .pos { color: var(--top-cor-top2); }
     .item.top3 .pos { color: color-mix(in srgb, var(--top-cor-top3) 65%, #fed7aa); }
 
     .avatar-wrap {
-      position: relative;
       width: var(--top-avatar);
       height: var(--top-avatar);
       flex-shrink: 0;
@@ -239,13 +299,13 @@
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(253, 224, 71, 0.55) 0%,
-        color-mix(in srgb, var(--top-cor-neon) 28%, transparent) 58%,
+        rgba(253, 224, 71, 0.5) 0%,
+        color-mix(in srgb, var(--top-cor-neon) 24%, transparent) 58%,
         rgba(245, 158, 11, 0) 80%
       );
       filter: blur(4px);
       z-index: 0;
-      animation: auraAvatar 1.6s ease-in-out infinite;
+      animation: auraAvatar 1.8s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -254,7 +314,7 @@
       position: absolute;
       inset: -6px;
       border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--top-cor-top1) 42%, transparent) 0%, transparent 75%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--top-cor-top1) 38%, transparent) 0%, transparent 75%);
       filter: blur(5px);
       z-index: 0;
       animation: auraSuave 2.4s ease-in-out infinite;
@@ -283,17 +343,17 @@
 
     .avatar-wrap.aura-ativa .avatar {
       border-color: var(--top-cor-neon) !important;
-      box-shadow: 0 0 8px rgba(253, 224, 71, 0.55);
+      box-shadow: 0 0 8px rgba(253, 224, 71, 0.48);
     }
 
     @keyframes auraAvatar {
-      0%, 100% { transform: scale(0.95); opacity: 0.65; }
-      50%      { transform: scale(1.08); opacity: 0.92; }
+      0%, 100% { transform: scale(0.95); opacity: 0.6; }
+      50%      { transform: scale(1.07); opacity: 0.88; }
     }
 
     @keyframes auraSuave {
-      0%, 100% { opacity: 0.38; }
-      50%      { opacity: 0.72; }
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 0.68; }
     }
 
     .avatar {
@@ -312,7 +372,6 @@
       color: #fde68a;
       overflow: hidden;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .item.top1 .avatar { border-color: var(--top-cor-top1); }
@@ -326,68 +385,53 @@
       display: block;
     }
 
-    /* Coroa do Top 1: desce girando e pousa na cabeça quando assume o #1 */
-    .coroa-topo {
+    /* Wrapper fixo para centralizar a coroa sem conflitar com a animação */
+    .coroa-pos {
       position: absolute;
       top: -15px;
       left: 50%;
-      width: 24px;
-      height: 17px;
       transform: translateX(-50%);
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 4px rgba(251, 191, 36, 0.45));
-      animation: coroaRepouso 2.8s ease-in-out infinite;
+      width: 26px;
+      height: 19px;
       pointer-events: none;
-      z-index: 6;
+      z-index: 7;
+    }
+
+    .coroa-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
       transform-origin: center bottom;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 4px rgba(251, 191, 36, 0.35));
+      animation: coroaBalanco 3s ease-in-out infinite;
     }
 
-    .coroa-topo.coroa-entrando {
-      animation: coroaPousar 1.15s cubic-bezier(0.22, 1.25, 0.36, 1) forwards, coroaRepouso 2.8s ease-in-out 1.15s infinite;
+    .coroa-svg.coroa-entrando {
+      animation: coroaPousarFluido 0.78s cubic-bezier(0.22, 1.32, 0.36, 1) 1 forwards, coroaBalanco 3s ease-in-out 0.78s infinite;
     }
 
-    @keyframes coroaPousar {
-      0% {
-        transform: translateX(-50%) translateY(-30px) rotateY(0deg) rotateZ(-14deg) scale(1.22);
-        opacity: 0;
-      }
-      25% {
-        opacity: 1;
-      }
-      55% {
-        transform: translateX(-50%) translateY(-10px) rotateY(180deg) rotateZ(8deg) scale(1.08);
-      }
-      78% {
-        transform: translateX(-50%) translateY(2px) rotateY(360deg) rotateZ(-4deg) scale(0.95);
-      }
-      100% {
-        transform: translateX(-50%) translateY(0) rotateY(360deg) rotateZ(-4deg) scale(1);
-        opacity: 1;
-      }
+    @keyframes coroaPousarFluido {
+      0%   { transform: translateY(-22px) rotate(-14deg) scale(1.18); opacity: 0; }
+      35%  { opacity: 1; }
+      72%  { transform: translateY(2px) rotate(5deg) scale(0.96); }
+      100% { transform: translateY(0) rotate(-3deg) scale(1); opacity: 1; }
     }
 
-    @keyframes coroaRepouso {
-      0%, 100% { transform: translateX(-50%) translateY(0) rotateZ(-5deg); }
-      50%      { transform: translateX(-50%) translateY(-2px) rotateZ(4deg); }
+    @keyframes coroaBalanco {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-2px) rotate(3deg); }
     }
 
-    .badge-top1 {
+    /* Medalhinha de Top 1 no cantinho da foto */
+    .medalha-top1 {
       position: absolute;
-      bottom: -3px;
-      right: -3px;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      font-weight: 800;
-      line-height: 1;
-      color: #1c1404;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      border: 1.5px solid #fff7cc;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-      z-index: 4;
+      bottom: -5px;
+      right: -5px;
+      width: 18px;
+      height: 20px;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85));
     }
 
     .nome {
@@ -409,14 +453,13 @@
 
     /* Cápsula elegante para Moeda + Valor */
     .valor-wrap {
-      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
       padding: 3px 9px 3px 5px;
       border-radius: 999px;
-      background: rgba(9, 13, 22, 0.48);
+      background: rgba(9, 13, 22, 0.5);
       border: 1px solid rgba(148, 163, 184, 0.2);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
       perspective: 220px;
@@ -424,19 +467,14 @@
 
     .item.top1 .valor-wrap {
       padding: 3.5px 10px 3.5px 5px;
-      background: rgba(24, 18, 6, 0.52);
+      background: rgba(24, 18, 6, 0.54);
       border-color: color-mix(in srgb, var(--top-cor-top1) 45%, transparent);
     }
 
-    .item.top2 .valor-wrap {
-      border-color: color-mix(in srgb, var(--top-cor-top2) 32%, transparent);
-    }
+    .item.top2 .valor-wrap { border-color: color-mix(in srgb, var(--top-cor-top2) 32%, transparent); }
+    .item.top3 .valor-wrap { border-color: color-mix(in srgb, var(--top-cor-top3) 38%, transparent); }
 
-    .item.top3 .valor-wrap {
-      border-color: color-mix(in srgb, var(--top-cor-top3) 38%, transparent);
-    }
-
-    /* Moeda maior (19px normal / 22px Top 1) + reflexo diagonal suave (shine) */
+    /* Moeda (19px normal / 22px Top 1) + reflexo diagonal suave */
     .moeda-icone {
       position: relative;
       display: inline-flex;
@@ -456,31 +494,19 @@
       height: 22px;
     }
 
-    .moeda-icone svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .moeda-icone svg { width: 100%; height: 100%; display: block; }
 
-    /* Reflexo diagonal (shine) discreto e contínuo */
     .moeda-icone::after {
       content: '';
       position: absolute;
       inset: -4px;
-      background: linear-gradient(
-        118deg,
-        transparent 34%,
-        rgba(255, 255, 255, 0.62) 50%,
-        transparent 66%
-      );
+      background: linear-gradient(118deg, transparent 34%, rgba(255, 255, 255, 0.6) 50%, transparent 66%);
       transform: translateX(-140%);
       animation: shineMoeda 3.8s ease-in-out infinite;
       pointer-events: none;
     }
 
-    .item.top1 .moeda-icone::after {
-      animation-duration: 3s;
-    }
+    .item.top1 .moeda-icone::after { animation-duration: 3s; }
 
     @keyframes shineMoeda {
       0%, 58% { transform: translateX(-140%); opacity: 0; }
@@ -488,19 +514,20 @@
       84%, 100% { transform: translateX(140%); opacity: 0; }
     }
 
-    .item.pulso-item .moeda-icone {
-      animation: giroMoeda 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    .item.pulso-unico .moeda-icone,
+    .item.pup-unico .moeda-icone {
+      animation: giroMoeda 0.52s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
     }
 
     @keyframes giroMoeda {
       0%   { transform: rotateY(0deg) scale(1); }
-      45%  { transform: rotateY(180deg) scale(1.24); }
+      45%  { transform: rotateY(180deg) scale(1.22); }
       100% { transform: rotateY(360deg) scale(1); }
     }
 
     .valor-num {
       font-family: 'Baloo 2', 'Outfit', sans-serif;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       line-height: 1;
       color: var(--top-cor-valor);
@@ -510,17 +537,18 @@
     }
 
     .item.top1 .valor-num {
-      font-size: 16px;
+      font-size: 15.5px;
       color: #fef3c7;
     }
 
-    .item.pulso-item .valor-num {
-      animation: popNumero 0.34s ease;
+    .item.pulso-unico .valor-num,
+    .item.pup-unico .valor-num {
+      animation: popNumero 0.34s ease 1 forwards;
     }
 
     @keyframes popNumero {
       0%   { transform: scale(1); }
-      45%  { transform: scale(1.18); color: #ffffff; }
+      45%  { transform: scale(1.16); color: #ffffff; }
       100% { transform: scale(1); }
     }
 
@@ -534,45 +562,36 @@
       color: #fde047;
       white-space: nowrap;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
-      animation: subirDelta 0.9s ease-out forwards;
+      animation: subirDelta 0.85s ease-out forwards;
       pointer-events: none;
       z-index: 8;
     }
 
     @keyframes subirDelta {
-      0%   { opacity: 1; transform: translateY(4px) scale(0.9); }
-      100% { opacity: 0; transform: translateY(-16px) scale(1.08); }
+      0%   { opacity: 1; transform: translateY(4px) scale(0.92); }
+      100% { opacity: 0; transform: translateY(-16px) scale(1.06); }
     }
 
-    /* Chuva discreta de mini-moedinhas e brilhozinhos ao ganhar moedas */
+    /* Mini-moedinhas e faíscas */
     .mini-moeda {
       position: absolute;
       left: 10px;
       top: 0;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 68%, #b45309 100%);
       border: 1px solid #fff7cc;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
       pointer-events: none;
       z-index: 9;
-      animation: pularMiniMoeda 0.8s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+      animation: pularMiniMoeda 0.78s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
     }
 
     @keyframes pularMiniMoeda {
-      0% {
-        transform: translate(0, 4px) scale(0.6);
-        opacity: 1;
-      }
-      55% {
-        transform: translate(var(--mx, 0px), var(--my, -22px)) scale(1.05) rotate(180deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(calc(var(--mx, 0px) * 1.4), calc(var(--my, -22px) + 10px)) scale(0.4) rotate(320deg);
-        opacity: 0;
-      }
+      0%   { transform: translate(0, 4px) scale(0.6); opacity: 1; }
+      55%  { transform: translate(var(--mx, 0px), var(--my, -22px)) scale(1.05) rotate(180deg); opacity: 1; }
+      100% { transform: translate(calc(var(--mx, 0px) * 1.35), calc(var(--my, -22px) + 10px)) scale(0.4) rotate(320deg); opacity: 0; }
     }
 
     .brilho-faisca {
@@ -581,7 +600,7 @@
       height: 6px;
       pointer-events: none;
       z-index: 9;
-      animation: faiscaPop 0.72s ease-out forwards;
+      animation: faiscaPop 0.7s ease-out forwards;
     }
 
     .brilho-faisca::before,
@@ -600,7 +619,70 @@
     @keyframes faiscaPop {
       0%   { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 0; }
       30%  { opacity: 0.95; }
-      100% { transform: translate(var(--fx, 0px), var(--fy, -16px)) scale(1.1) rotate(50deg); opacity: 0; }
+      100% { transform: translate(var(--fx, 0px), var(--fy, -15px)) scale(1.1) rotate(50deg); opacity: 0; }
+    }
+
+    /* Tier GRANDE (300–999): Raiozinho dourado caindo na moeda */
+    .efeito-raio {
+      position: absolute;
+      left: 2px;
+      top: -28px;
+      width: 24px;
+      height: 44px;
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.85));
+      animation: cairRaio 0.45s ease-out forwards;
+    }
+
+    @keyframes cairRaio {
+      0%   { opacity: 0; transform: translateY(-10px) scaleY(0.4); }
+      28%  { opacity: 1; transform: translateY(0) scaleY(1.08); }
+      65%  { opacity: 0.9; transform: translateY(0) scaleY(1); }
+      100% { opacity: 0; transform: translateY(4px) scaleY(0.85); }
+    }
+
+    /* Tier ÉPICO (1.000+): Mini-meteoro cruzando o card até a moeda */
+    .efeito-meteoro {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      width: 58px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(251, 146, 60, 0) 0%, #fb923c 55%, #fef08a 100%);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+      pointer-events: none;
+      z-index: 10;
+      transform-origin: right center;
+      animation: cairMeteoro 0.58s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes cairMeteoro {
+      0%   { opacity: 0; transform: translate(-115px, -42px) rotate(22deg) scaleX(0.7); }
+      20%  { opacity: 1; }
+      82%  { opacity: 1; transform: translate(-16px, -6px) rotate(22deg) scaleX(1.1); }
+      100% { opacity: 0; transform: translate(-8px, -2px) rotate(22deg) scaleX(0.3); }
+    }
+
+    .impacto-anel {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fde047;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+      z-index: 9;
+      animation: expandirAnel 0.55s ease-out 0.32s forwards;
+      opacity: 0;
+    }
+
+    @keyframes expandirAnel {
+      0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
     }
 
     .vazio {
@@ -616,14 +698,18 @@
 
     body.no-anim .item,
     body.no-anim .neon-borda::before,
+    body.no-anim .card-bg-glow::after,
     body.no-anim .avatar-wrap::before,
-    body.no-anim .coroa-topo,
+    body.no-anim .coroa-svg,
     body.no-anim .moeda-icone,
     body.no-anim .moeda-icone::after,
     body.no-anim .valor-num,
     body.no-anim .delta-pop,
     body.no-anim .mini-moeda,
-    body.no-anim .brilho-faisca {
+    body.no-anim .brilho-faisca,
+    body.no-anim .efeito-raio,
+    body.no-anim .efeito-meteoro,
+    body.no-anim .impacto-anel {
       animation: none !important;
       transition: none !important;
     }
@@ -634,7 +720,7 @@
 
   <script>
     const DURACAO_AURA_TOP1_MS = 6000;
-    const DURACAO_NEON_SUBIDA_MS = 2400;
+    const DURACAO_NEON_SUBIDA_MS = 2200;
 
     const params = new URLSearchParams(window.location.search);
     const salaId = params.get('sala') || 'seila-admin';
@@ -658,7 +744,7 @@
 
     let top1AtualKey = '';
     let auraTop1Ate = 0;
-    let coroaAnimarAte = 0;
+    let coroaPousarPendente = false;
     let timerFimAura = null;
 
     function normalizarFonte(fonte) {
@@ -672,28 +758,23 @@
       if (!cfg || typeof cfg !== 'object') return;
       const root = document.documentElement.style;
       const qtd = Math.max(3, Math.min(10, Number(cfg.quantidade) || 10));
-      const largura = Math.max(200, Math.min(440, Number(cfg.largura) || 292));
-      const altura = Math.max(34, Math.min(72, Number(cfg.alturaCard) || 46));
-      const espaco = Math.max(2, Math.min(16, Number(cfg.espaco) || 7));
-      const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize) || 34));
-      const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize) || 13.5));
-      const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY) || 0));
+      const largura = Math.max(200, Math.min(440, Number(cfg.largura) || 271));
+      const altura = Math.max(34, Math.min(72, Number(cfg.alturaCard) || 72));
+      const espaco = Math.max(2, Math.min(16, Number(cfg.espaco) || 2));
+      const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize) || 36));
+      const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize) || 13));
+      const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY ?? 6)));
 
       const opacidadeRaw = cfg.opacidade ?? cfg.opacidadeFundo;
       if (opacidadeRaw !== undefined) {
         const numOp = Number(opacidadeRaw);
         const opNorm = numOp > 1 ? numOp / 100 : numOp;
-        const opClamped = Math.max(0.1, Math.min(1, Number.isFinite(opNorm) ? opNorm : 0.88));
+        const opClamped = Math.max(0.1, Math.min(1, Number.isFinite(opNorm) ? opNorm : 0.79));
         root.setProperty('--top-opacidade', String(opClamped));
       }
 
-      if (cfg.fonte) {
-        root.setProperty('--top-fonte', normalizarFonte(cfg.fonte));
-      }
-
-      if (cfg.estiloAura) {
-        estiloAura = String(cfg.estiloAura);
-      }
+      if (cfg.fonte) root.setProperty('--top-fonte', normalizarFonte(cfg.fonte));
+      if (cfg.estiloAura) estiloAura = String(cfg.estiloAura);
 
       if (typeof cfg.mostrarAura === 'boolean') {
         mostrarAura = cfg.mostrarAura && estiloAura !== 'nenhuma';
@@ -738,7 +819,7 @@
       if (lista.length >= 2) {
         const primeiro = lista[0];
         const segundo = lista[1];
-        const salto = Math.max(150, (primeiro.total - segundo.total) + 200);
+        const salto = Math.max(1000, (primeiro.total - segundo.total) + 250);
         registrarMoedasTeste(segundo.usuario, salto, segundo.avatar || '');
       }
     }
@@ -767,6 +848,8 @@
         aplicarConfigVisual(d.config.coins ? d.config.coins : d.config);
       } else if (d.tipo === 'testar_tops') {
         executarAnimacaoTeste();
+      } else if (d.tipo === 'reset_top_coins' || d.tipo === 'reset_tops') {
+        limparRankingCoins();
       }
     });
 
@@ -797,14 +880,36 @@
       }, DURACAO_AURA_TOP1_MS);
     }
 
-    function soltarChuvaMiniMoedas(valorWrap) {
-      if (noAnim || !valorWrap) return;
-      const trajetos = [
+    function aplicarEfeitosPorValor(delta, valorWrap, itemEl, bgGlowEl) {
+      if (noAnim || !valorWrap || delta <= 0) return;
+
+      // 1) Pequeno (1–49): faíscas discretas
+      if (delta < 50) {
+        [
+          { fx: '-12px', fy: '-12px', left: '4px' },
+          { fx: '12px',  fy: '-16px', left: '16px' }
+        ].forEach((f, idx) => {
+          setTimeout(() => {
+            const b = document.createElement('span');
+            b.className = 'brilho-faisca';
+            b.style.left = f.left;
+            b.style.top = '0px';
+            b.style.setProperty('--fx', f.fx);
+            b.style.setProperty('--fy', f.fy);
+            valorWrap.appendChild(b);
+            setTimeout(() => b.remove(), 760);
+          }, idx * 70);
+        });
+        return;
+      }
+
+      // 2) Médio (50–299): varredura no card + chuva de 3 mini-moedinhas
+      if (bgGlowEl) bgGlowEl.classList.add('sweep');
+      [
         { mx: '-12px', my: '-22px', delay: 0 },
         { mx: '4px',   my: '-28px', delay: 65 },
         { mx: '18px',  my: '-20px', delay: 120 }
-      ];
-      trajetos.forEach((t) => {
+      ].forEach((t) => {
         setTimeout(() => {
           const m = document.createElement('span');
           m.className = 'mini-moeda';
@@ -815,44 +920,133 @@
         }, t.delay);
       });
 
-      const faiscas = [
-        { fx: '-16px', fy: '-14px', left: '4px' },
-        { fx: '14px',  fy: '-20px', left: '16px' }
-      ];
-      faiscas.forEach((f, idx) => {
-        setTimeout(() => {
-          const b = document.createElement('span');
-          b.className = 'brilho-faisca';
-          b.style.left = f.left;
-          b.style.top = '0px';
-          b.style.setProperty('--fx', f.fx);
-          b.style.setProperty('--fy', f.fy);
-          valorWrap.appendChild(b);
-          setTimeout(() => b.remove(), 760);
-        }, idx * 80);
-      });
+      // 3) Grande (300–999): raio dourado caindo na moeda
+      if (delta >= 300 && delta < 1000) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const raio = document.createElementNS(svgNS, 'svg');
+        raio.setAttribute('class', 'efeito-raio');
+        raio.setAttribute('viewBox', '0 0 24 44');
+        const p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('d', 'M14 2L4 22h7l-2 20 11-23h-7l1-17z');
+        p.setAttribute('fill', '#fef08a');
+        p.setAttribute('stroke', '#f59e0b');
+        p.setAttribute('stroke-width', '1.2');
+        raio.appendChild(p);
+        valorWrap.appendChild(raio);
+        setTimeout(() => raio.remove(), 500);
+        return;
+      }
+
+      // 4) Épico (1.000+): mini-meteoro cruzando o card + anel de impacto
+      if (delta >= 1000) {
+        const meteoro = document.createElement('span');
+        meteoro.className = 'efeito-meteoro';
+        itemEl.appendChild(meteoro);
+        setTimeout(() => meteoro.remove(), 650);
+
+        const anel = document.createElement('span');
+        anel.className = 'impacto-anel';
+        valorWrap.appendChild(anel);
+        setTimeout(() => anel.remove(), 950);
+      }
     }
 
     function criarIconeCoroa(entrando) {
+      const wrap = document.createElement('div');
+      wrap.className = 'coroa-pos';
+
       const svgNS = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('class', entrando ? 'coroa-topo coroa-entrando' : 'coroa-topo');
-      svg.setAttribute('viewBox', '0 0 24 18');
+      svg.setAttribute('class', entrando ? 'coroa-svg coroa-entrando' : 'coroa-svg');
+      svg.setAttribute('viewBox', '0 0 28 20');
       svg.setAttribute('fill', 'none');
-      const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', 'M2 14L0.5 4L6.8 8.5L12 1.5L17.2 8.5L23.5 4L22 14H2Z');
-      path.setAttribute('fill', '#FFD54F');
-      path.setAttribute('stroke', '#FFF3C4');
-      path.setAttribute('stroke-width', '1.2');
-      path.setAttribute('stroke-linejoin', 'round');
-      const base = document.createElementNS(svgNS, 'rect');
-      base.setAttribute('x', '2.5');
-      base.setAttribute('y', '14.5');
-      base.setAttribute('width', '19');
-      base.setAttribute('height', '2.4');
-      base.setAttribute('rx', '1.2');
-      base.setAttribute('fill', '#FFB300');
-      svg.append(path, base);
+
+      const corpo = document.createElementNS(svgNS, 'path');
+      corpo.setAttribute('d', 'M3.5 14.5L2 6.5L8.5 10.5L14 3.5L19.5 10.5L26 6.5L24.5 14.5H3.5Z');
+      corpo.setAttribute('fill', '#FBBF24');
+      corpo.setAttribute('stroke', '#FEF08A');
+      corpo.setAttribute('stroke-width', '1.3');
+      corpo.setAttribute('stroke-linejoin', 'round');
+
+      const faixa = document.createElementNS(svgNS, 'rect');
+      faixa.setAttribute('x', '3.5');
+      faixa.setAttribute('y', '14.5');
+      faixa.setAttribute('width', '21');
+      faixa.setAttribute('height', '3.2');
+      faixa.setAttribute('rx', '1.6');
+      faixa.setAttribute('fill', '#D97706');
+      faixa.setAttribute('stroke', '#FEF08A');
+      faixa.setAttribute('stroke-width', '0.8');
+
+      const joiaC = document.createElementNS(svgNS, 'circle');
+      joiaC.setAttribute('cx', '14');
+      joiaC.setAttribute('cy', '11.5');
+      joiaC.setAttribute('r', '1.5');
+      joiaC.setAttribute('fill', '#EF4444');
+
+      const pontaE = document.createElementNS(svgNS, 'circle');
+      pontaE.setAttribute('cx', '2');
+      pontaE.setAttribute('cy', '6');
+      pontaE.setAttribute('r', '1.5');
+      pontaE.setAttribute('fill', '#FEF08A');
+
+      const pontaC = document.createElementNS(svgNS, 'circle');
+      pontaC.setAttribute('cx', '14');
+      pontaC.setAttribute('cy', '3');
+      pontaC.setAttribute('r', '1.7');
+      pontaC.setAttribute('fill', '#FEF08A');
+
+      const pontaD = document.createElementNS(svgNS, 'circle');
+      pontaD.setAttribute('cx', '26');
+      pontaD.setAttribute('cy', '6');
+      pontaD.setAttribute('r', '1.5');
+      pontaD.setAttribute('fill', '#FEF08A');
+
+      svg.append(corpo, faixa, joiaC, pontaE, pontaC, pontaD);
+      wrap.appendChild(svg);
+      return wrap;
+    }
+
+    function criarMedalhaTop1() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'medalha-top1');
+      svg.setAttribute('viewBox', '0 0 20 22');
+      svg.setAttribute('fill', 'none');
+
+      const fitaE = document.createElementNS(svgNS, 'path');
+      fitaE.setAttribute('d', 'M5 1L8.5 9H5.5L3 1H5Z');
+      fitaE.setAttribute('fill', '#DC2626');
+
+      const fitaD = document.createElementNS(svgNS, 'path');
+      fitaD.setAttribute('d', 'M15 1L11.5 9H14.5L17 1H15Z');
+      fitaD.setAttribute('fill', '#B91C1C');
+
+      const disco = document.createElementNS(svgNS, 'circle');
+      disco.setAttribute('cx', '10');
+      disco.setAttribute('cy', '14');
+      disco.setAttribute('r', '6.8');
+      disco.setAttribute('fill', '#FBBF24');
+      disco.setAttribute('stroke', '#FEF08A');
+      disco.setAttribute('stroke-width', '1.4');
+
+      const miolo = document.createElementNS(svgNS, 'circle');
+      miolo.setAttribute('cx', '10');
+      miolo.setAttribute('cy', '14');
+      miolo.setAttribute('r', '4.7');
+      miolo.setAttribute('fill', '#D97706');
+
+      const txt = document.createElementNS(svgNS, 'text');
+      txt.setAttribute('x', '10');
+      txt.setAttribute('y', '16.9');
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-family', 'Outfit, Arial, sans-serif');
+      txt.setAttribute('font-size', '8');
+      txt.setAttribute('font-weight', '800');
+      txt.setAttribute('fill', '#FEF9C3');
+      txt.textContent = '1';
+
+      svg.append(fitaE, fitaD, disco, miolo, txt);
       return svg;
     }
 
@@ -872,16 +1066,13 @@
       grad.setAttribute('y1', '0%');
       grad.setAttribute('x2', '100%');
       grad.setAttribute('y2', '100%');
-      const s1 = document.createElementNS(svgNS, 'stop');
-      s1.setAttribute('offset', '0%');
-      s1.setAttribute('stop-color', '#FFF1A8');
-      const s2 = document.createElementNS(svgNS, 'stop');
-      s2.setAttribute('offset', '55%');
-      s2.setAttribute('stop-color', '#FBBF24');
-      const s3 = document.createElementNS(svgNS, 'stop');
-      s3.setAttribute('offset', '100%');
-      s3.setAttribute('stop-color', '#D97706');
-      grad.append(s1, s2, s3);
+
+      [['0%', '#FFF1A8'], ['55%', '#FBBF24'], ['100%', '#D97706']].forEach(([off, col]) => {
+        const st = document.createElementNS(svgNS, 'stop');
+        st.setAttribute('offset', off);
+        st.setAttribute('stop-color', col);
+        grad.appendChild(st);
+      });
       defs.appendChild(grad);
 
       const outer = document.createElementNS(svgNS, 'circle');
@@ -901,10 +1092,7 @@
       inner.setAttribute('stroke-width', '1');
 
       const note = document.createElementNS(svgNS, 'path');
-      note.setAttribute(
-        'd',
-        'M13.3 6.8v6.2a2.4 2.4 0 1 1-1.7-2.3v1.6a.95.95 0 1 0 .2.6V6.8h1.5c.1 1 .8 1.8 1.9 2v1.5c-.8-.1-1.4-.4-1.9-.9z'
-      );
+      note.setAttribute('d', 'M13.3 6.8v6.2a2.4 2.4 0 1 1-1.7-2.3v1.6a.95.95 0 1 0 .2.6V6.8h1.5c.1 1 .8 1.8 1.9 2v1.5c-.8-.1-1.4-.4-1.9-.9z');
       note.setAttribute('fill', '#78350F');
 
       const brilho = document.createElementNS(svgNS, 'path');
@@ -939,6 +1127,8 @@
       }
 
       const novasPosicoes = new Map();
+      const subiramAgora = new Set();
+
       top.forEach((u, idx) => {
         const rankNovo = idx + 1;
         novasPosicoes.set(u.chave, rankNovo);
@@ -946,6 +1136,7 @@
           const rankAntigo = posicoesAnteriores.get(u.chave);
           if ((rankAntigo !== undefined && rankNovo < rankAntigo) || (rankAntigo === undefined && rankNovo < limiteQuantidade)) {
             neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
+            subiramAgora.add(u.chave); // Pulso SÓ nesta renderização
           }
         }
       });
@@ -959,12 +1150,12 @@
         const tinhaTop1Antes = Boolean(top1AtualKey);
         top1AtualKey = novoTop1Key;
         dispararAuraTop1();
-        if (tinhaTop1Antes && !noAnim) {
-          coroaAnimarAte = agora + 1300;
-        }
+        if (tinhaTop1Antes && !noAnim) coroaPousarPendente = true;
       }
+
       const auraAtivaAgora = mostrarAura && estiloAura !== 'nenhuma' && !noAnim && agora < auraTop1Ate;
-      const coroaEntrandoAgora = !noAnim && agora < coroaAnimarAte;
+      const animarCoroaAgora = coroaPousarPendente && !noAnim;
+      coroaPousarPendente = false;
 
       const frag = document.createDocumentFragment();
 
@@ -974,19 +1165,29 @@
         item.className = 'item';
         if (rank <= 3) item.classList.add(`top${rank}`);
 
-        const subiu = !noAnim && u.chave === ultimoAtualizadoKey && ultimoDelta > 0;
-        if (subiu) item.classList.add('pulso-item');
+        const bgGlow = document.createElement('div');
+        bgGlow.className = 'card-bg-glow';
+        item.appendChild(bgGlow);
+
+        const ganhouAgora = !noAnim && u.chave === ultimoAtualizadoKey && ultimoDelta > 0;
+        const subiuPosicaoAgora = subiramAgora.has(u.chave);
+
+        // Um ÚNICO pulso por atualização (nunca acumula ou repete)
+        if (subiuPosicaoAgora || (ganhouAgora && ultimoDelta >= 300)) {
+          item.classList.add('pup-unico');
+        } else if (ganhouAgora) {
+          item.classList.add('pulso-unico');
+        }
 
         const fimNeon = neonSubidaAte.get(u.chave) || 0;
-        const comNeon = !noAnim && fimNeon > agora;
-        if (comNeon) {
-          item.classList.add('subiu-rank');
+        if (!noAnim && fimNeon > agora) {
+          item.classList.add('neon-ativo');
           const bordaNeon = document.createElement('div');
           bordaNeon.className = 'neon-borda';
           item.appendChild(bordaNeon);
           setTimeout(() => {
             if (bordaNeon.parentNode) bordaNeon.remove();
-            item.classList.remove('subiu-rank');
+            item.classList.remove('neon-ativo');
           }, Math.max(50, fimNeon - agora));
         }
 
@@ -998,7 +1199,7 @@
         avatarWrap.className = 'avatar-wrap';
         if (rank === 1) {
           if (auraAtivaAgora) avatarWrap.classList.add('aura-ativa', `aura-${estiloAura}`);
-          avatarWrap.appendChild(criarIconeCoroa(coroaEntrandoAgora));
+          avatarWrap.appendChild(criarIconeCoroa(animarCoroaAgora));
         }
 
         const avatar = document.createElement('div');
@@ -1014,15 +1215,9 @@
         } else {
           avatar.textContent = inicial;
         }
-
         avatarWrap.appendChild(avatar);
 
-        if (rank === 1) {
-          const badge = document.createElement('span');
-          badge.className = 'badge-top1';
-          badge.textContent = '1';
-          avatarWrap.appendChild(badge);
-        }
+        if (rank === 1) avatarWrap.appendChild(criarMedalhaTop1());
 
         const nome = document.createElement('div');
         nome.className = 'nome';
@@ -1037,12 +1232,12 @@
         num.textContent = formatarNumero(u.total);
         valorWrap.appendChild(num);
 
-        if (subiu) {
+        if (ganhouAgora) {
           const pop = document.createElement('span');
           pop.className = 'delta-pop';
           pop.textContent = `+${ultimoDelta}`;
           valorWrap.appendChild(pop);
-          soltarChuvaMiniMoedas(valorWrap);
+          aplicarEfeitosPorValor(ultimoDelta, valorWrap, item, bgGlow);
         }
 
         item.append(pos, avatarWrap, nome, valorWrap);
@@ -1070,7 +1265,7 @@
       neonSubidaAte.clear();
       top1AtualKey = '';
       auraTop1Ate = 0;
-      coroaAnimarAte = 0;
+      coroaPousarPendente = false;
       renderizar();
     }
 
@@ -1136,9 +1331,7 @@
     function conectarWebSocket() {
       if (timerReconexao) clearTimeout(timerReconexao);
       if (timerPing) clearInterval(timerPing);
-      try {
-        ws = new WebSocket(urlWs);
-      } catch (_) {
+      try { ws = new WebSocket(urlWs); } catch (_) {
         timerReconexao = setTimeout(conectarWebSocket, 3000);
         return;
       }
