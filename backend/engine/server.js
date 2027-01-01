@@ -964,7 +964,10 @@ console.log(
       if (qtd !== null && !Number.isNaN(Number(qtd))) {
         sala.statsLive.espectadores = Number(qtd);
         enviarStats(sala);
-      }
+      }console.log(
+  'EulerStream API Key carregada:',
+  process.env.EULERSTREAM_API_KEY ? 'SIM' : 'NAO'
+);
     });
 
     conn.on(WebcastEvent.MEMBER, (data) => {
