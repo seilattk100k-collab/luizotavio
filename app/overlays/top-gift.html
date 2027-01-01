@@ -5,14 +5,15 @@
   <title>SL Infinite — Top Gift</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --aura-cor: #fbbf24;
-      --aura-opacidade: 0.22;
-      --raios-opacidade: 0.14;
-      --raios-velocidade: 16s;
-      --estrelas-opacidade: 0.45;
+      --aura-cor: #ef4444;
+      --aura-cor-2: #f97316;
+      --aura-opacidade: 0.34;
+      --raios-opacidade: 0.22;
+      --raios-velocidade: 12s;
+      --faiscas-opacidade: 0.8;
     }
 
     * {
@@ -26,7 +27,7 @@
       height: 100%;
       overflow: hidden;
       background: transparent;
-      font-family: 'Fredoka', 'Outfit', sans-serif;
+      font-family: 'Fredoka', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -39,8 +40,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 300px;
-      padding: 12px 10px 14px;
+      width: 310px;
+      padding: 14px 10px 16px;
       opacity: 1;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
@@ -51,120 +52,165 @@
       pointer-events: none;
     }
 
+    /* Tremor de impacto por nível */
+    .gift-stage.shake-leve {
+      animation: shakeLeve 0.38s ease-out;
+    }
+    .gift-stage.shake-forte {
+      animation: shakeForte 0.52s ease-out;
+    }
+    @keyframes shakeLeve {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -2px); }
+      60% { transform: translate(-2px, -1px); }
+      80% { transform: translate(2px, 1px); }
+    }
+    @keyframes shakeForte {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      15% { transform: translate(-6px, 4px) scale(1.03); }
+      30% { transform: translate(6px, -4px) scale(1.02); }
+      45% { transform: translate(-5px, -3px) scale(1.01); }
+      60% { transform: translate(4px, 3px); }
+      80% { transform: translate(-2px, 1px); }
+    }
+
     .gift-titulo {
       position: relative;
-      z-index: 5;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      z-index: 6;
+      font-family: 'Baloo 2', 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       color: #fde047;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.92),
-        0 -1px 0 rgba(0, 0, 0, 0.8),
-        1px 0 0 rgba(0, 0, 0, 0.8),
-        -1px 0 0 rgba(0, 0, 0, 0.8),
-        0 4px 10px rgba(0, 0, 0, 0.55);
+        0 2px 0 rgba(0, 0, 0, 0.95),
+        0 0 12px var(--aura-cor),
+        0 0 22px var(--aura-cor-2);
     }
 
     .visual-wrap {
       position: relative;
-      width: 156px;
-      height: 156px;
+      width: 170px;
+      height: 170px;
       display: flex;
       align-items: center;
       justify-content: center;
       perspective: 900px;
     }
 
+    /* Aura principal de fogo/brasa */
     .aura-glow {
       position: absolute;
-      width: 132px;
-      height: 132px;
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--aura-cor) 0%, transparent 68%);
+      background: radial-gradient(
+        circle,
+        var(--aura-cor-2) 0%,
+        var(--aura-cor) 42%,
+        transparent 72%
+      );
       opacity: var(--aura-opacidade);
       pointer-events: none;
       z-index: 1;
-      animation: glowRespirar 2.8s ease-in-out infinite alternate;
+      animation: fogoRespirar 1.8s ease-in-out infinite alternate;
       transition: background 0.35s ease, opacity 0.35s ease;
     }
 
-    @keyframes glowRespirar {
-      0% { transform: scale(0.92); }
-      100% { transform: scale(1.06); }
+    @keyframes fogoRespirar {
+      0%   { transform: scale(0.92) translateY(3px); filter: blur(4px); }
+      100% { transform: scale(1.12) translateY(-4px); filter: blur(8px); }
     }
 
-    .aura-raios {
+    /* Chamas estilizadas girando */
+    .aura-fogo {
       position: absolute;
-      width: 164px;
-      height: 164px;
+      width: 158px;
+      height: 158px;
       border-radius: 50%;
       background: repeating-conic-gradient(
         from 0deg,
-        rgba(255, 255, 255, 0) 0deg 22deg,
-        var(--aura-cor) 22deg 25deg,
-        rgba(255, 255, 255, 0) 25deg 45deg
+        transparent 0deg 16deg,
+        var(--aura-cor) 16deg 26deg,
+        var(--aura-cor-2) 26deg 32deg,
+        transparent 32deg 45deg
       );
-      -webkit-mask-image: radial-gradient(circle, transparent 18%, black 38%, transparent 72%);
-      mask-image: radial-gradient(circle, transparent 18%, black 38%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, transparent 22%, black 44%, transparent 74%);
+      mask-image: radial-gradient(circle, transparent 22%, black 44%, transparent 74%);
       opacity: var(--raios-opacidade);
       pointer-events: none;
       z-index: 1;
-      animation: girarRaios var(--raios-velocidade) linear infinite;
-      transition: opacity 0.35s ease;
+      animation: girarFogo var(--raios-velocidade) linear infinite;
+      filter: blur(2px);
     }
 
-    @keyframes girarRaios {
+    @keyframes girarFogo {
       from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      to   { transform: rotate(360deg); }
     }
 
-    .particulas {
+    /* Anéis de onda de choque quando entra presente maior */
+    .shockwaves {
       position: absolute;
-      inset: -12px;
+      inset: 0;
       pointer-events: none;
       z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shock-ring {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 4px solid var(--aura-cor-2);
+      box-shadow: 0 0 18px var(--aura-cor), inset 0 0 12px var(--aura-cor);
+      opacity: 0;
+      animation: expandirAnel 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes expandirAnel {
+      0%   { transform: scale(0.5); opacity: 1; border-width: 6px; }
+      100% { transform: scale(2.05); opacity: 0; border-width: 1px; }
+    }
+
+    /* Faíscas / brasas subindo */
+    .particulas {
+      position: absolute;
+      inset: -16px;
+      pointer-events: none;
+      z-index: 3;
       overflow: visible;
     }
 
-    .estrela {
+    .faisca {
       position: absolute;
-      bottom: 18px;
-      width: 6px;
-      height: 6px;
+      bottom: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff7ed 0%, var(--aura-cor-2) 55%, var(--aura-cor) 100%);
+      box-shadow: 0 0 8px var(--aura-cor-2);
       opacity: 0;
-      animation: subirEstrela linear forwards;
+      animation: subirFaisca linear forwards;
     }
 
-    .estrela::before,
-    .estrela::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      background: var(--aura-cor);
-      transform: translate(-50%, -50%);
-      border-radius: 2px;
-      filter: brightness(1.35);
+    @keyframes subirFaisca {
+      0%   { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+      18%  { opacity: var(--faiscas-opacidade); }
+      75%  { opacity: var(--faiscas-opacidade); }
+      100% { transform: translateY(-118px) translateX(var(--drift, 0px)) scale(0.15); opacity: 0; }
     }
 
-    .estrela::before { width: 100%; height: 2px; }
-    .estrela::after { width: 2px; height: 100%; }
-
-    @keyframes subirEstrela {
-      0% { transform: translateY(0) scale(0.4) rotate(0deg); opacity: 0; }
-      22% { opacity: var(--estrelas-opacidade); }
-      75% { opacity: var(--estrelas-opacidade); }
-      100% { transform: translateY(-96px) scale(1) rotate(55deg); opacity: 0; }
-    }
-
+    /* Transições de entrada por nível */
     .flip-pop {
       position: relative;
-      z-index: 3;
-      width: 112px;
-      height: 112px;
+      z-index: 4;
+      width: 116px;
+      height: 116px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -173,7 +219,6 @@
     .flip-pop.salto {
       animation: saltoVirada 0.56s cubic-bezier(0.22, 1.35, 0.36, 1);
     }
-
     @keyframes saltoVirada {
       0%   { transform: translateY(0) scale(1); }
       35%  { transform: translateY(-16px) scale(1.1); }
@@ -181,10 +226,48 @@
       100% { transform: translateY(0) scale(1); }
     }
 
+    .flip-pop.entrada-lvl1 {
+      animation: entradaLvl1 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    @keyframes entradaLvl1 {
+      0%   { transform: scale(0.55) translateY(14px); opacity: 0.4; }
+      65%  { transform: scale(1.14) translateY(-6px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .flip-pop.entrada-lvl2 {
+      animation: entradaLvl2 0.6s cubic-bezier(0.2, 1.45, 0.3, 1);
+    }
+    @keyframes entradaLvl2 {
+      0%   { transform: scale(0.25) translateY(-48px) rotate(-14deg); opacity: 0; }
+      55%  { transform: scale(1.25) translateY(4px) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    }
+
+    .flip-pop.entrada-lvl3 {
+      animation: entradaLvl3 0.72s cubic-bezier(0.18, 1.5, 0.28, 1);
+    }
+    @keyframes entradaLvl3 {
+      0%   { transform: scale(2.1) rotate(-25deg); opacity: 0; filter: brightness(2.2); }
+      45%  { transform: scale(0.92) rotate(8deg); opacity: 1; filter: brightness(1.4); }
+      72%  { transform: scale(1.18) rotate(-3deg); filter: brightness(1.15); }
+      100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+
+    .flip-pop.entrada-epica {
+      animation: entradaEpica 0.88s cubic-bezier(0.16, 1.55, 0.25, 1);
+    }
+    @keyframes entradaEpica {
+      0%   { transform: scale(0.1) rotate(-180deg); opacity: 0; filter: brightness(3) drop-shadow(0 0 28px var(--aura-cor-2)); }
+      45%  { transform: scale(1.42) rotate(16deg); opacity: 1; filter: brightness(1.7) drop-shadow(0 0 22px var(--aura-cor)); }
+      72%  { transform: scale(0.95) rotate(-6deg); filter: brightness(1.2); }
+      100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+
     .flip-card {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 116px;
+      height: 116px;
       transform-style: preserve-3d;
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -209,27 +292,27 @@
     }
 
     .face-presente img {
-      width: 102px;
-      height: 102px;
+      width: 108px;
+      height: 108px;
       object-fit: contain;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 10px var(--aura-cor));
     }
 
     .presente-fallback {
-      font-size: 64px;
+      font-size: 62px;
       line-height: 1;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.78));
     }
 
     .face-foto {
       transform: rotateY(180deg);
       border-radius: 50%;
       overflow: hidden;
-      border: 3px solid rgba(255, 255, 255, 0.92);
-      background: #0f172a;
+      border: 3px solid #fef08a;
+      background: #1c0f0f;
       box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.65),
-        0 0 12px rgba(0, 0, 0, 0.35);
+        0 6px 16px rgba(0, 0, 0, 0.75),
+        0 0 16px var(--aura-cor);
     }
 
     .face-foto img {
@@ -245,67 +328,82 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 44px;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 46px;
       font-weight: 800;
-      color: #f8fafc;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
+      color: #fef3c7;
+      background: linear-gradient(145deg, #450a0a, #1c0707);
     }
 
+    /* Valor com fonte Baloo 2 + SVG da moeda do TikTok */
     .gift-valor {
       position: relative;
-      z-index: 5;
+      z-index: 6;
       margin-top: 2px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: 'Outfit', 'Fredoka', sans-serif;
-      font-size: 40px;
-      font-weight: 900;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Baloo 2', 'Fredoka', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
       line-height: 1;
-      letter-spacing: -0.5px;
+      letter-spacing: 0.2px;
       color: #ffffff;
       text-shadow:
         0 3px 0 rgba(0, 0, 0, 0.95),
         0 -1px 0 rgba(0, 0, 0, 0.85),
         2px 0 0 rgba(0, 0, 0, 0.85),
         -2px 0 0 rgba(0, 0, 0, 0.85),
-        0 0 12px var(--aura-cor);
-      transition: text-shadow 0.3s ease;
+        0 0 14px var(--aura-cor),
+        0 0 24px var(--aura-cor-2);
     }
 
-    .gift-valor .moeda-tag {
-      font-size: 20px;
-      font-weight: 800;
-      color: #fde047;
+    .moeda-tiktok-svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
     }
 
     .gift-valor.pulso {
-      animation: pulsoNumero 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+      animation: pulsoNumero 0.34s cubic-bezier(0.22, 1.5, 0.36, 1);
+    }
+
+    .gift-valor.pulso .moeda-tiktok-svg {
+      animation: girarMoeda 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes pulsoNumero {
       0%   { transform: scale(1); }
-      45%  { transform: scale(1.22); }
+      45%  { transform: scale(1.25); }
       100% { transform: scale(1); }
+    }
+
+    @keyframes girarMoeda {
+      0%   { transform: rotateY(0deg) scale(1); }
+      45%  { transform: rotateY(180deg) scale(1.28); }
+      100% { transform: rotateY(360deg) scale(1); }
     }
 
     .gift-usuario {
       position: relative;
-      z-index: 5;
-      margin-top: 5px;
-      max-width: 260px;
+      z-index: 6;
+      margin-top: 2px;
+      max-width: 270px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-family: 'Fredoka', sans-serif;
       font-size: 16px;
       font-weight: 700;
-      color: #dbe7f3;
-      letter-spacing: 0.2px;
+      color: #fee2e2;
+      letter-spacing: 0.3px;
       text-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.9),
-        1px 0 0 rgba(0, 0, 0, 0.72),
-        -1px 0 0 rgba(0, 0, 0, 0.72),
-        0 3px 8px rgba(0, 0, 0, 0.5);
+        0 2px 0 rgba(0, 0, 0, 0.95),
+        1px 0 0 rgba(0, 0, 0, 0.78),
+        -1px 0 0 rgba(0, 0, 0, 0.78),
+        0 3px 10px rgba(0, 0, 0, 0.65);
     }
   </style>
 </head>
@@ -315,14 +413,15 @@
 
     <div class="visual-wrap">
       <div class="aura-glow"></div>
-      <div class="aura-raios"></div>
+      <div class="aura-fogo"></div>
+      <div id="shockwaves" class="shockwaves"></div>
       <div id="particulas" class="particulas"></div>
 
       <div id="flip-pop" class="flip-pop">
         <div id="flip-card" class="flip-card">
           <div class="face face-presente">
             <img id="img-presente" src="" alt="Presente" style="display:none;" />
-            <span id="fallback-presente" class="presente-fallback">🌹</span>
+            <span id="fallback-presente" class="presente-fallback">🔥</span>
           </div>
           <div class="face face-foto">
             <img id="img-avatar" src="" alt="Usuário" style="display:none;" />
@@ -332,7 +431,23 @@
       </div>
     </div>
 
-    <div id="gift-valor" class="gift-valor"><span id="gift-valor-num">0</span><span class="moeda-tag">🪙</span></div>
+    <div id="gift-valor" class="gift-valor">
+      <span id="gift-valor-num">0</span>
+      <svg class="moeda-tiktok-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ttCoinTopGift" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF2A6" />
+            <stop offset="48%" stop-color="#FBBF24" />
+            <stop offset="100%" stop-color="#D97706" />
+          </linearGradient>
+        </defs>
+        <circle cx="12" cy="12" r="10.8" fill="url(#ttCoinTopGift)" stroke="#92400E" stroke-width="1.2" />
+        <circle cx="12" cy="12" r="8.1" fill="#F59E0B" stroke="#FEF08A" stroke-width="1" />
+        <path d="M13.3 6.8v6.2a2.4 2.4 0 1 1-1.7-2.3v1.6a.95.95 0 1 0 .2.6V6.8h1.5c.1 1 .8 1.8 1.9 2v1.5c-.8-.1-1.4-.4-1.9-.9z" fill="#78350F" />
+        <path d="M7.5 6.8a6 6 0 0 1 4.2-1.9" stroke="rgba(255,255,255,0.8)" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </div>
+
     <div id="gift-usuario" class="gift-usuario">Aguardando presente...</div>
   </div>
 
@@ -352,6 +467,7 @@
     const giftValorNumEl = document.getElementById('gift-valor-num');
     const giftUsuarioEl = document.getElementById('gift-usuario');
     const particulasEl = document.getElementById('particulas');
+    const shockwavesEl = document.getElementById('shockwaves');
 
     let iconeRosaPadrao = '';
     let topGiftAtual = {
@@ -363,7 +479,7 @@
     };
     let mostrandoFoto = false;
     let timerFlip = null;
-    let timerEstrelas = null;
+    let timerFaiscas = null;
     let timerTeste = null;
 
     function normalizarIcone(raw) {
@@ -403,78 +519,144 @@
       return '';
     }
 
-    function aplicarAuraPorValor(moedas) {
+    function obterNivel(moedas) {
       const m = Number(moedas) || 0;
-      let cor = '#fbbf24';
-      let glowOp = 0.16;
-      let raiosOp = 0.09;
-      let raiosVel = '18s';
-      let estrelasOp = 0.35;
+      if (m >= 5000) return 5;
+      if (m >= 1000) return 4;
+      if (m >= 300)  return 3;
+      if (m >= 30)   return 2;
+      if (m >= 1)    return 1;
+      return 0;
+    }
 
-      if (m >= 10000) {
-        cor = '#e0f2fe';
-        glowOp = 0.32;
-        raiosOp = 0.22;
+    function aplicarAuraPorValor(moedas) {
+      const nivel = obterNivel(moedas);
+      let cor1 = '#ef4444';
+      let cor2 = '#f97316';
+      let glowOp = 0.24;
+      let raiosOp = 0.14;
+      let raiosVel = '15s';
+      let faiscasOp = 0.65;
+
+      if (nivel === 5) {
+        // Lendário: fogo branco-dourado explosivo
+        cor1 = '#dc2626';
+        cor2 = '#fde047';
+        glowOp = 0.48;
+        raiosOp = 0.34;
+        raiosVel = '5.5s';
+        faiscasOp = 1;
+      } else if (nivel === 4) {
+        // Épico (ex: Galáxia): vermelho neon + magenta cósmico
+        cor1 = '#e11d48';
+        cor2 = '#c084fc';
+        glowOp = 0.42;
+        raiosOp = 0.30;
+        raiosVel = '7s';
+        faiscasOp = 0.95;
+      } else if (nivel === 3) {
+        // Grande: fogo intenso vermelho/laranja
+        cor1 = '#dc2626';
+        cor2 = '#fb923c';
+        glowOp = 0.36;
+        raiosOp = 0.24;
         raiosVel = '9s';
-        estrelasOp = 0.65;
-      } else if (m >= 5000) {
-        cor = '#c084fc';
-        glowOp = 0.29;
+        faiscasOp = 0.88;
+      } else if (nivel === 2) {
+        // Médio: brasa laranja/dourada
+        cor1 = '#ea580c';
+        cor2 = '#fbbf24';
+        glowOp = 0.30;
         raiosOp = 0.20;
-        raiosVel = '10s';
-        estrelasOp = 0.6;
-      } else if (m >= 1000) {
-        cor = '#f87171';
-        glowOp = 0.27;
-        raiosOp = 0.18;
         raiosVel = '11.5s';
-        estrelasOp = 0.55;
-      } else if (m >= 300) {
-        cor = '#fb923c';
-        glowOp = 0.24;
+        faiscasOp = 0.78;
+      } else if (nivel === 1) {
+        // Inicial: chama vermelha leve
+        cor1 = '#ef4444';
+        cor2 = '#f97316';
+        glowOp = 0.26;
         raiosOp = 0.16;
-        raiosVel = '13s';
-        estrelasOp = 0.5;
-      } else if (m >= 50) {
-        cor = '#facc15';
-        glowOp = 0.21;
-        raiosOp = 0.13;
-        raiosVel = '15s';
-        estrelasOp = 0.45;
-      } else if (m >= 1) {
-        cor = '#4ade80';
-        glowOp = 0.18;
-        raiosOp = 0.11;
-        raiosVel = '17s';
-        estrelasOp = 0.38;
+        raiosVel = '14s';
+        faiscasOp = 0.7;
       }
 
       const root = document.documentElement.style;
-      root.setProperty('--aura-cor', cor);
+      root.setProperty('--aura-cor', cor1);
+      root.setProperty('--aura-cor-2', cor2);
       root.setProperty('--aura-opacidade', String(glowOp));
       root.setProperty('--raios-opacidade', String(raiosOp));
       root.setProperty('--raios-velocidade', raiosVel);
-      root.setProperty('--estrelas-opacidade', String(estrelasOp));
+      root.setProperty('--faiscas-opacidade', String(faiscasOp));
     }
 
-    function criarEstrela() {
-      if (particulasEl.childElementCount > 10) return;
+    function criarFaisca() {
+      if (particulasEl.childElementCount > 16) return;
       const el = document.createElement('span');
-      el.className = 'estrela';
-      const tam = 5 + Math.random() * 5;
+      el.className = 'faisca';
+      const tam = 4 + Math.random() * 6;
+      const drift = (Math.random() - 0.5) * 34;
       el.style.width = `${tam}px`;
       el.style.height = `${tam}px`;
-      el.style.left = `${14 + Math.random() * 72}%`;
-      el.style.animationDuration = `${1.9 + Math.random() * 1.4}s`;
+      el.style.left = `${16 + Math.random() * 68}%`;
+      el.style.setProperty('--drift', `${drift.toFixed(1)}px`);
+      el.style.animationDuration = `${1.2 + Math.random() * 1.1}s`;
       particulasEl.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
+      setTimeout(() => el.remove(), 2500);
     }
 
-    function iniciarEstrelas() {
-      if (timerEstrelas) clearInterval(timerEstrelas);
-      timerEstrelas = setInterval(() => {
-        if (topGiftAtual.moedas > 0 || isPreview) criarEstrela();
-      }, 650);
+    function explodirFaiscas(qtd) {
+      for (let i = 0; i < qtd; i++) {
+        setTimeout(criarFaisca, i * 35);
+      }
+    }
+
+    function dispararOndaDeChoque(qtdAneis) {
+      for (let i = 0; i < qtdAneis; i++) {
+        setTimeout(() => {
+          const ring = document.createElement('div');
+          ring.className = 'shock-ring';
+          shockwavesEl.appendChild(ring);
+          setTimeout(() => ring.remove(), 800);
+        }, i * 140);
+      }
+    }
+
+    function dispararAnimacaoPorNivel(moedas) {
+      const nivel = obterNivel(moedas);
+
+      // Mostra o presente primeiro na hora do impacto
+      mostrandoFoto = false;
+      flipCardEl.classList.remove('mostrar-foto');
+
+      flipPopEl.classList.remove('salto', 'entrada-lvl1', 'entrada-lvl2', 'entrada-lvl3', 'entrada-epica');
+      stageEl.classList.remove('shake-leve', 'shake-forte');
+      void flipPopEl.offsetWidth;
+
+      if (nivel >= 4) {
+        flipPopEl.classList.add('entrada-epica');
+        stageEl.classList.add('shake-forte');
+        dispararOndaDeChoque(nivel === 5 ? 3 : 2);
+        explodirFaiscas(nivel === 5 ? 14 : 10);
+      } else if (nivel === 3) {
+        flipPopEl.classList.add('entrada-lvl3');
+        stageEl.classList.add('shake-leve');
+        dispararOndaDeChoque(2);
+        explodirFaiscas(7);
+      } else if (nivel === 2) {
+        flipPopEl.classList.add('entrada-lvl2');
+        dispararOndaDeChoque(1);
+        explodirFaiscas(5);
+      } else {
+        flipPopEl.classList.add('entrada-lvl1');
+        explodirFaiscas(3);
+      }
+    }
+
+    function iniciarFaiscas() {
+      if (timerFaiscas) clearInterval(timerFaiscas);
+      timerFaiscas = setInterval(() => {
+        if (topGiftAtual.moedas > 0 || isPreview) criarFaisca();
+      }, 360);
     }
 
     function atualizarImagemPresente(src) {
@@ -524,7 +706,7 @@
       if (topGiftAtual.moedas <= 0 && !isPreview) return;
       mostrandoFoto = !mostrandoFoto;
 
-      flipPopEl.classList.remove('salto');
+      flipPopEl.classList.remove('salto', 'entrada-lvl1', 'entrada-lvl2', 'entrada-lvl3', 'entrada-epica');
       void flipPopEl.offsetWidth;
       flipPopEl.classList.add('salto');
 
@@ -533,7 +715,7 @@
 
     function iniciarCicloFlip() {
       if (timerFlip) clearInterval(timerFlip);
-      timerFlip = setInterval(dispararSaltoEVirada, 3200);
+      timerFlip = setInterval(dispararSaltoEVirada, 3400);
     }
 
     function renderizarTopGift(dados, animar = false) {
@@ -565,6 +747,7 @@
       aplicarAuraPorValor(moedas);
 
       if (animar) {
+        dispararAnimacaoPorNivel(moedas);
         giftValorEl.classList.remove('pulso');
         void giftValorEl.offsetWidth;
         giftValorEl.classList.add('pulso');
@@ -583,12 +766,11 @@
     function executarTesteAnimacao() {
       if (timerTeste) clearInterval(timerTeste);
       const sequencia = [
-        { usuario: 'Pablo', moedas: 1 },
-        { usuario: 'Pablo', moedas: 30 },
-        { usuario: 'Pablo', moedas: 100 },
-        { usuario: 'Pablo', moedas: 500 },
-        { usuario: 'Pablo', moedas: 1000 },
-        { usuario: 'Pablo', moedas: 5000 }
+        { usuario: 'Alex_MC', moedas: 1 },
+        { usuario: 'Alex_MC', moedas: 50 },
+        { usuario: 'Alex_MC', moedas: 500 },
+        { usuario: 'Alex_MC', moedas: 1000 },
+        { usuario: 'Alex_MC', moedas: 5000 }
       ];
       let i = 0;
       renderizarTopGift({ ...sequencia[0], icone: iconeRosaPadrao }, true);
@@ -598,11 +780,11 @@
         if (i >= sequencia.length) {
           clearInterval(timerTeste);
           timerTeste = null;
-          dispararSaltoEVirada();
+          setTimeout(dispararSaltoEVirada, 900);
           return;
         }
         renderizarTopGift({ ...sequencia[i], icone: iconeRosaPadrao }, true);
-      }, 480);
+      }, 950);
     }
 
     window.addEventListener('message', (event) => {
@@ -664,7 +846,7 @@
 
     renderizarTopGift({ moedas: 0 });
     iniciarCicloFlip();
-    iniciarEstrelas();
+    iniciarFaiscas();
     conectarWs();
   </script>
 </body>
