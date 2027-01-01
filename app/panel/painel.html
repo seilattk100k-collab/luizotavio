@@ -656,6 +656,23 @@
       pointer-events: none;
     }
 
+    .preview-pausada-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: rgba(9, 10, 16, 0.92);
+      backdrop-filter: blur(6px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .preview-pausada-titulo { font-size: 15px; font-weight: 800; color: #f8fafc; }
+    .preview-pausada-desc { font-size: 12px; color: #94a3b8; max-width: 380px; line-height: 1.45; }
+
     .preview-iframe {
       width: 1920px;
       height: 1080px;
@@ -817,6 +834,11 @@
               <div class="preview-container">
                 <span class="preview-badge-mudo">PREVIEW MUDO</span>
                 <iframe id="preview-iframe" class="preview-iframe" src="about:blank"></iframe>
+                <div id="preview-pausada-overlay" class="preview-pausada-overlay">
+                  <div class="preview-pausada-titulo">Prévia pausada — Overlay aberto em outra janela</div>
+                  <div class="preview-pausada-desc">A visualização interna foi desligada para economizar CPU e evitar conflito durante a transmissão.</div>
+                  <button type="button" class="acao cinza" onclick="reativarPreviewManual()">Reativar prévia</button>
+                </div>
               </div>
 
               <div class="personalizar-box">
@@ -875,7 +897,7 @@
               </div>
             </div>
             <p class="dica">
-              A prévia acima já pede <code>preview=1&amp;muted=1</code> para não duplicar som no navegador. O áudio fica no link exportado para o OBS / TikTok LIVE Studio.
+              A prévia usa <code>preview=1&amp;muted=1</code> e é pausada automaticamente assim que o overlay externo é aberto.
             </p>
           </div>
 
@@ -1178,9 +1200,6 @@
     let liveInfinitaAtiva = false;
     let chatTemMensagem = false;
     let somPainelAtivo = true;
-    let ultimoEspectadores = 0;
-    let ultimoSeguidores = 0;
-    let ultimoLikes = 0;
     let ultimoHashRecentes = '';
     let regrasTempo = { segundosPorMoeda: 1, segundosPorSeguidor: 1 };
 
@@ -1359,8 +1378,6 @@
       else { document.execCommand('copy'); finalizar(); }
     }
 
-    function abrirOverlay() { window.open(document.getElementById('url-overlay').value, '_blank'); }
-
     function atualizarStatsUI(stats) {
       if (!stats) return;
       const esp = stats.espectadores || 0;
@@ -1398,7 +1415,7 @@
       }
     }
 
-    /* --- URL DO OVERLAY (BROADCAST) vs PRÉVIA (SEMPRE MUDA) --- */
+    /* --- URL DO OVERLAY + PRÉVIA MUDA + PAUSA AO ABRIR OVERLAY --- */
     const paramsUrl = new URLSearchParams(window.location.search);
     const salaId = paramsUrl.get('sala') || 'seila-admin';
     const isFile = window.location.protocol === 'file:';
@@ -1418,12 +1435,58 @@
     if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
 
     const previewIframe = document.getElementById('preview-iframe');
-    if (previewIframe) previewIframe.src = urlPreviewMuda;
+    const CHAVE_OVERLAY_ABERTO = `sl_infinite_overlay_aberto_${salaId}`;
+    let janelaOverlayRef = null;
+    let previewBloqueadaPorOverlay = false;
 
-    let ws = null;
-    let timerPing = null;
-    let timerReconexao = null;
-    let jaLogouDesconexao = false;
+    function setarEstadoPreview(pausada) {
+      previewBloqueadaPorOverlay = pausada;
+      const badge = document.querySelector('.preview-badge-mudo');
+      const aviso = document.getElementById('preview-pausada-overlay');
+
+      if (pausada) {
+        if (previewIframe && previewIframe.src !== 'about:blank') previewIframe.src = 'about:blank';
+        if (badge) badge.style.display = 'none';
+        if (aviso) aviso.style.display = 'flex';
+      } else {
+        if (aviso) aviso.style.display = 'none';
+        if (badge) badge.style.display = '';
+        if (previewIframe && previewIframe.src === 'about:blank') previewIframe.src = urlPreviewMuda;
+      }
+    }
+
+    function abrirOverlay() {
+      const url = document.getElementById('url-overlay').value;
+      janelaOverlayRef = window.open(url, '_blank');
+      try { localStorage.setItem(CHAVE_OVERLAY_ABERTO, String(Date.now())); } catch (e) {}
+      setarEstadoPreview(true);
+      registrarLog('Overlay aberto: prévia interna pausada.');
+    }
+
+    function reativarPreviewManual() {
+      try { localStorage.removeItem(CHAVE_OVERLAY_ABERTO); } catch (e) {}
+      janelaOverlayRef = null;
+      setarEstadoPreview(false);
+      registrarLog('Prévia interna reativada.');
+    }
+
+    if (previewIframe) {
+      let jaEstavaAberto = false;
+      try { jaEstavaAberto = Boolean(localStorage.getItem(CHAVE_OVERLAY_ABERTO)); } catch (e) {}
+      if (jaEstavaAberto) setarEstadoPreview(true);
+      else previewIframe.src = urlPreviewMuda;
+    }
+
+    setInterval(() => {
+      if (!previewBloqueadaPorOverlay) return;
+      if (janelaOverlayRef && janelaOverlayRef.closed) {
+        janelaOverlayRef = null;
+        try { localStorage.removeItem(CHAVE_OVERLAY_ABERTO); } catch (e) {}
+        setarEstadoPreview(false);
+      }
+    }, 2000);
+
+    let ws = null, timerPing = null, timerReconexao = null, jaLogouDesconexao = false;
 
     function conectarWebSocket() {
       if (timerReconexao) { clearTimeout(timerReconexao); timerReconexao = null; }
