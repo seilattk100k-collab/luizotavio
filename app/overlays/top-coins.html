@@ -73,7 +73,6 @@
       overflow: visible;
     }
 
-    /* Glow suave de fundo dentro do card */
     .card-bg-glow {
       position: absolute;
       inset: 0;
@@ -116,7 +115,6 @@
       );
     }
 
-    /* Varredura de brilho suave no fundo (tier médio+) */
     .card-bg-glow.sweep::after {
       content: '';
       position: absolute;
@@ -134,7 +132,6 @@
       100% { transform: translateX(360%); opacity: 0; }
     }
 
-    /* Barra lateral metálica clássica */
     .item::before {
       content: '';
       position: absolute;
@@ -191,7 +188,6 @@
       background: linear-gradient(180deg, #fdba74, var(--top-cor-top3), #7c2d12);
     }
 
-    /* Pulso ÚNICO ao ganhar moeda */
     .item.pulso-unico {
       animation: pulsoUnico 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) 1 forwards;
     }
@@ -202,7 +198,6 @@
       100% { transform: scale(1); }
     }
 
-    /* Pulso ÚNICO mais firme ao subir de posição ou receber presente grande */
     .item.pup-unico {
       animation: pupUnico 0.48s cubic-bezier(0.22, 1.4, 0.36, 1) 1 forwards;
       z-index: 6;
@@ -214,7 +209,6 @@
       100% { transform: translateY(0) scale(1); }
     }
 
-    /* Borda neon de subida (não reinicia o pulo!) */
     .item.neon-ativo {
       border-color: color-mix(in srgb, var(--top-cor-neon) 76%, transparent);
     }
@@ -385,7 +379,6 @@
       display: block;
     }
 
-    /* Wrapper fixo para centralizar a coroa sem conflitar com a animação */
     .coroa-pos {
       position: absolute;
       top: -15px;
@@ -422,7 +415,6 @@
       50%      { transform: translateY(-2px) rotate(3deg); }
     }
 
-    /* Medalhinha de Top 1 no cantinho da foto */
     .medalha-top1 {
       position: absolute;
       bottom: -5px;
@@ -451,7 +443,6 @@
       color: #ffffff;
     }
 
-    /* Cápsula elegante para Moeda + Valor */
     .valor-wrap {
       display: inline-flex;
       align-items: center;
@@ -474,7 +465,6 @@
     .item.top2 .valor-wrap { border-color: color-mix(in srgb, var(--top-cor-top2) 32%, transparent); }
     .item.top3 .valor-wrap { border-color: color-mix(in srgb, var(--top-cor-top3) 38%, transparent); }
 
-    /* Moeda (19px normal / 22px Top 1) + reflexo diagonal suave */
     .moeda-icone {
       position: relative;
       display: inline-flex;
@@ -572,7 +562,6 @@
       100% { opacity: 0; transform: translateY(-16px) scale(1.06); }
     }
 
-    /* Mini-moedinhas e faíscas */
     .mini-moeda {
       position: absolute;
       left: 10px;
@@ -622,7 +611,6 @@
       100% { transform: translate(var(--fx, 0px), var(--fy, -15px)) scale(1.1) rotate(50deg); opacity: 0; }
     }
 
-    /* Tier GRANDE (300–999): Raiozinho dourado caindo na moeda */
     .efeito-raio {
       position: absolute;
       left: 2px;
@@ -642,7 +630,6 @@
       100% { opacity: 0; transform: translateY(4px) scaleY(0.85); }
     }
 
-    /* Tier ÉPICO (1.000+): Mini-meteoro cruzando o card até a moeda */
     .efeito-meteoro {
       position: absolute;
       right: 16px;
@@ -757,12 +744,12 @@
     function aplicarConfigVisual(cfg) {
       if (!cfg || typeof cfg !== 'object') return;
       const root = document.documentElement.style;
-      const qtd = Math.max(3, Math.min(10, Number(cfg.quantidade) || 10));
-      const largura = Math.max(200, Math.min(440, Number(cfg.largura) || 271));
-      const altura = Math.max(34, Math.min(72, Number(cfg.alturaCard) || 72));
-      const espaco = Math.max(2, Math.min(16, Number(cfg.espaco) || 2));
-      const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize) || 36));
-      const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize) || 13));
+      const qtd = Math.max(3, Math.min(10, Number(cfg.quantidade ?? 10)));
+      const largura = Math.max(200, Math.min(440, Number(cfg.largura ?? 271)));
+      const altura = Math.max(34, Math.min(72, Number(cfg.alturaCard ?? 72)));
+      const espaco = Math.max(2, Math.min(16, Number(cfg.espaco ?? 2)));
+      const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize ?? 36)));
+      const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize ?? 13)));
       const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY ?? 6)));
 
       const opacidadeRaw = cfg.opacidade ?? cfg.opacidadeFundo;
@@ -771,6 +758,8 @@
         const opNorm = numOp > 1 ? numOp / 100 : numOp;
         const opClamped = Math.max(0.1, Math.min(1, Number.isFinite(opNorm) ? opNorm : 0.79));
         root.setProperty('--top-opacidade', String(opClamped));
+      } else {
+        root.setProperty('--top-opacidade', '0.79');
       }
 
       if (cfg.fonte) root.setProperty('--top-fonte', normalizarFonte(cfg.fonte));
@@ -789,16 +778,23 @@
         mostrarAura = false;
       }
 
-      limiteQuantidade = qtd;
-      root.setProperty('--top-largura', `${largura}px`);
-      root.setProperty('--top-altura', `${altura}px`);
-      root.setProperty('--top-altura-top1', `${altura + 8}px`);
-      root.setProperty('--top-espaco', `${espaco}px`);
-      root.setProperty('--top-avatar', `${avatar}px`);
-      root.setProperty('--top-avatar-top1', `${avatar + 6}px`);
-      root.setProperty('--top-nome-size', `${nomeSize}px`);
-      root.setProperty('--top-nome-size-top1', `${nomeSize + 1.5}px`);
-      root.setProperty('--top-nome-y', `${nomeY}px`);
+      limiteQuantidade = Number.isFinite(qtd) ? qtd : 10;
+      const w = Number.isFinite(largura) ? largura : 271;
+      const h = Number.isFinite(altura) ? altura : 72;
+      const sp = Number.isFinite(espaco) ? espaco : 2;
+      const av = Number.isFinite(avatar) ? avatar : 36;
+      const ns = Number.isFinite(nomeSize) ? nomeSize : 13;
+      const ny = Number.isFinite(nomeY) ? nomeY : 6;
+
+      root.setProperty('--top-largura', `${w}px`);
+      root.setProperty('--top-altura', `${h}px`);
+      root.setProperty('--top-altura-top1', `${h + 8}px`);
+      root.setProperty('--top-espaco', `${sp}px`);
+      root.setProperty('--top-avatar', `${av}px`);
+      root.setProperty('--top-avatar-top1', `${av + 6}px`);
+      root.setProperty('--top-nome-size', `${ns}px`);
+      root.setProperty('--top-nome-size-top1', `${ns + 1.5}px`);
+      root.setProperty('--top-nome-y', `${ny}px`);
 
       if (cfg.corTop1) root.setProperty('--top-cor-top1', String(cfg.corTop1));
       if (cfg.corTop2) root.setProperty('--top-cor-top2', String(cfg.corTop2));
@@ -883,7 +879,6 @@
     function aplicarEfeitosPorValor(delta, valorWrap, itemEl, bgGlowEl) {
       if (noAnim || !valorWrap || delta <= 0) return;
 
-      // 1) Pequeno (1–49): faíscas discretas
       if (delta < 50) {
         [
           { fx: '-12px', fy: '-12px', left: '4px' },
@@ -903,7 +898,6 @@
         return;
       }
 
-      // 2) Médio (50–299): varredura no card + chuva de 3 mini-moedinhas
       if (bgGlowEl) bgGlowEl.classList.add('sweep');
       [
         { mx: '-12px', my: '-22px', delay: 0 },
@@ -920,7 +914,6 @@
         }, t.delay);
       });
 
-      // 3) Grande (300–999): raio dourado caindo na moeda
       if (delta >= 300 && delta < 1000) {
         const svgNS = 'http://www.w3.org/2000/svg';
         const raio = document.createElementNS(svgNS, 'svg');
@@ -937,7 +930,6 @@
         return;
       }
 
-      // 4) Épico (1.000+): mini-meteoro cruzando o card + anel de impacto
       if (delta >= 1000) {
         const meteoro = document.createElement('span');
         meteoro.className = 'efeito-meteoro';
@@ -1136,7 +1128,7 @@
           const rankAntigo = posicoesAnteriores.get(u.chave);
           if ((rankAntigo !== undefined && rankNovo < rankAntigo) || (rankAntigo === undefined && rankNovo < limiteQuantidade)) {
             neonSubidaAte.set(u.chave, agora + DURACAO_NEON_SUBIDA_MS);
-            subiramAgora.add(u.chave); // Pulso SÓ nesta renderização
+            subiramAgora.add(u.chave);
           }
         }
       });
@@ -1172,7 +1164,6 @@
         const ganhouAgora = !noAnim && u.chave === ultimoAtualizadoKey && ultimoDelta > 0;
         const subiuPosicaoAgora = subiramAgora.has(u.chave);
 
-        // Um ÚNICO pulso por atualização (nunca acumula ou repete)
         if (subiuPosicaoAgora || (ganhouAgora && ultimoDelta >= 300)) {
           item.classList.add('pup-unico');
         } else if (ganhouAgora) {
