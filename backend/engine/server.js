@@ -909,6 +909,14 @@ function processarEventoGift(sala, data) {
     const chaveMsg = String(msgId);
     if (sala.msgsVistas.has(chaveMsg)) return;
     sala.msgsVistas.set(chaveMsg, Date.now());
+  } else {
+    // Fallback de deduplicação para eventos sem msgId (ex.: presentes de 1 moeda
+    // que o TikTok reenvia com id diferente): chave por sala+usuário+presente+quantidade
+    // dentro de janela curta, evitando soma dupla no cronômetro/fila.
+    const chaveFallback = `${sala.id}|${usuario}|${giftId}|${repeatCount}`;
+    const tsAnterior = sala.msgsVistas.get(chaveFallback);
+    if (tsAnterior && (Date.now() - tsAnterior) < 800) return;
+    sala.msgsVistas.set(chaveFallback, Date.now());
   }
 
   const usuario = obterNomeUsuario(data, 'Alguém');
@@ -991,7 +999,9 @@ function processarEventoGift(sala, data) {
   registrarTopGift(sala, usuario, avatar, nomeExibicao, iconeLocal || '', baseMoedas);
 
   const comboTotal = temControleCombo ? repeatCount : quantidade;
-  if (comboTotal >= 2) {
+  // registrarTopCombo apenas para combos reais (>=2); evita criar
+  // entrada de combo fantasma quando repeatCount=1 (1 moeda)
+  if (temControleCombo && comboTotal >= 2) {
     const chaveCombo = chaveComboLog || `${usuario}:${giftId}:combo`;
     registrarTopCombo(
       sala, chaveCombo, usuario, avatar, nomeExibicao, iconeLocal || '',
@@ -1843,6 +1853,8 @@ wss.on('connection', (ws, req) => {
         const iconeTopGift = normalizarIconeLocal(dados.icone);
         registrarTopGift(sala, dados.usuario || 'Alguém', dados.avatar || '', dados.presente || 'Presente', iconeTopGift || '', moedasUnit);
 
+        // registrarTopCombo apenas para combos reais (>=2); evita criar
+        // entrada de combo fantasma quando qtd=1 (1 moeda)
         if (qtd >= 2) {
           registrarTopCombo(
             sala,

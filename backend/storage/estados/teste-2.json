@@ -1,0 +1,110 @@
+{
+  "salaId": "teste-2",
+  "usuarioAtual": "",
+  "atualizadoEm": "2027-01-02T08:42:18.663Z",
+  "cronometro": {
+    "segundos": 0,
+    "travado": true,
+    "modoInfinito": false,
+    "pausado": false
+  },
+  "acumuladorDecimal": 0,
+  "regrasTempo": {
+    "segundosPorMoeda": 1,
+    "segundosPorSeguidor": 1
+  },
+  "estiloTimer": {
+    "fonte": "'Fredoka', 'Segoe UI', sans-serif",
+    "tamanho": 48,
+    "corTexto": "#ffffff",
+    "corFundo": "#2563eb",
+    "corBorda": "#60a5fa",
+    "opacidadeFundo": 100,
+    "bordaArredondada": 16,
+    "mostrarFundo": true
+  },
+  "configTops": {
+    "likes": {
+      "quantidade": 10,
+      "largura": 271,
+      "alturaCard": 72,
+      "espaco": 2,
+      "avatarSize": 36,
+      "nomeSize": 13,
+      "nomeOffsetY": 6,
+      "opacidade": 79,
+      "fonte": "'Fredoka', 'Outfit', sans-serif",
+      "mostrarAura": true,
+      "corTop1": "#fbbf24",
+      "corNeon": "#ff2e93",
+      "corTexto": "#f8fafc",
+      "corValor": "#ffffff"
+    },
+    "coins": {
+      "quantidade": 10,
+      "largura": 271,
+      "alturaCard": 72,
+      "espaco": 2,
+      "avatarSize": 36,
+      "nomeSize": 13,
+      "nomeOffsetY": 6,
+      "opacidade": 79,
+      "fonte": "'Fredoka', 'Outfit', sans-serif",
+      "mostrarAura": true,
+      "corTop1": "#fbbf24",
+      "corNeon": "#fde047",
+      "corTexto": "#f8fafc",
+      "corValor": "#fde68a"
+    },
+    "combo": {
+      "titulo": "TOP COMBO",
+      "mostrarTitulo": true,
+      "mostrarAvatar": true,
+      "mostrarGlow": true,
+      "mostrarFrufru": true,
+      "animacaoRetro": true,
+      "manterUltimoCombo": true,
+      "tempoOcultarSeg": 8,
+      "mostrarHistoricoMini": false,
+      "mostrarFundo": false,
+      "opacidade": 0,
+      "largura": 340,
+      "fonte": "'Fredoka', 'Outfit', sans-serif",
+      "corTitulo": "#fde047",
+      "corNumero": "#ffffff",
+      "corNome": "#f8fafc",
+      "corGlow": "#f59e0b",
+      "corNeon": "#ff2e93"
+    }
+  },
+  "statsLive": {
+    "espectadores": 0,
+    "likes": 0,
+    "diamantes": 45,
+    "presentes": 25,
+    "seguidores": 0,
+    "recentes": []
+  },
+  "tops": {
+    "curtidas": [],
+    "presentes": [
+      {
+        "usuario": "Alex_MC",
+        "avatar": "",
+        "moedas": 45,
+        "quantidade": 25
+      }
+    ],
+    "combos": [],
+    "maiorPresente": {
+      "usuario": "Alex_MC",
+      "avatar": "",
+      "presente": "finger heart",
+      "icone": "/assets/icons/gifts/099_Finger_Heart.png",
+      "moedas": 5,
+      "atualizadoEm": 1798879216764
+    }
+  },
+  "acoes": [],
+  "metaLikesAcoes": 0
+}
