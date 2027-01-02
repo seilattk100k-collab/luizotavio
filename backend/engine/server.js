@@ -36,6 +36,7 @@ const caminhoTopLikes = path.join(pastaRaiz, 'app', 'overlays', 'top-likes.html'
 const caminhoTopCoins = path.join(pastaRaiz, 'app', 'overlays', 'top-coins.html');
 const caminhoTopCombo = path.join(pastaRaiz, 'app', 'overlays', 'top-combo.html');
 const caminhoTopGift = path.join(pastaRaiz, 'app', 'overlays', 'top-gift.html');
+const caminhoOverlayAcoes = path.join(pastaRaiz, 'app', 'overlays', 'acoes.html');
 
 const TEMPO_PADRAO_SEGUNDOS = 60;
 
@@ -296,6 +297,49 @@ function mesclarConfigTops(atual, novo) {
   return { likes: baseLikes, coins: baseCoins, combo: baseCombo };
 }
 
+function normalizarAcao(raw) {
+  const a = raw && typeof raw === 'object' ? raw : {};
+  const gatilhoTipo = ['gift', 'follow', 'like', 'chat', 'manual'].includes(String(a.gatilhoTipo || '').toLowerCase())
+    ? String(a.gatilhoTipo).toLowerCase()
+    : 'gift';
+
+  return {
+    id: String(a.id || `acao-${gerarIdCurto()}`),
+    nome: String(a.nome || 'Ação sem nome').slice(0, 80),
+    ativa: a.ativa !== false,
+    tela: Math.max(1, Math.min(10, Number(a.tela) || 1)),
+    prioridade: ['baixa', 'normal', 'alta'].includes(String(a.prioridade || '').toLowerCase())
+      ? String(a.prioridade).toLowerCase()
+      : 'normal',
+    cooldownSeg: Math.max(0, Math.min(3600, Number(a.cooldownSeg) || 0)),
+    comboFinalOnly: Boolean(a.comboFinalOnly),
+    atalhoTeclado: String(a.atalhoTeclado || '').trim().toUpperCase().slice(0, 32),
+
+    // Gatilho
+    gatilhoTipo,
+    giftId: String(a.giftId || '').trim(),
+    giftNome: String(a.giftNome || '').trim(),
+    moedasMin: Math.max(0, Number(a.moedasMin) || 0),
+    metaLikes: Math.max(1, Number(a.metaLikes) || 100),
+    palavraChave: String(a.palavraChave || '').trim().slice(0, 80),
+    modoPalavra: a.modoPalavra === 'exato' ? 'exato' : 'contem',
+
+    // Efeitos
+    tipoMidia: ['imagem', 'gif', 'video'].includes(String(a.tipoMidia || '').toLowerCase())
+      ? String(a.tipoMidia).toLowerCase()
+      : 'imagem',
+    midiaUrl: String(a.midiaUrl || '').trim(),
+    audioUrl: String(a.audioUrl || '').trim(),
+    volumeAudio: Math.max(0, Math.min(100, Number(a.volumeAudio ?? 100) || 100)),
+    textoTela: String(a.textoTela || '').slice(0, 220),
+    duracaoSeg: Math.max(1, Math.min(60, Number(a.duracaoSeg) || 4)),
+    ttsAtivo: Boolean(a.ttsAtivo),
+    ttsTexto: String(a.ttsTexto || '').slice(0, 260),
+    ttsVolume: Math.max(0, Math.min(1, Number(a.ttsVolume ?? 1) || 1)),
+    ttsVelocidade: Math.max(0.7, Math.min(1.6, Number(a.ttsVelocidade ?? 1) || 1))
+  };
+}
+
 function arquivoEstadoSala(salaId) {
   const seguro = String(salaId || 'padrao').replace(/[^a-zA-Z0-9_-]/g, '_') || 'padrao';
   return path.join(pastaEstadosSalas, `${seguro}.json`);
@@ -328,7 +372,9 @@ function salvarEstadoSalaAgora(sala) {
       estiloTimer: sala.estiloTimer,
       configTops: sala.configTops,
       statsLive: sala.statsLive,
-      tops: sala.tops
+      tops: sala.tops,
+      acoes: sala.acoes,
+      metaLikesAcoes: sala.metaLikesAcoes
     };
     fs.writeFileSync(arquivo, JSON.stringify(payload, null, 2), 'utf8');
     sala.ultimoSaveEm = salvoEm;
@@ -344,6 +390,37 @@ function enviarParaSala(sala, objeto) {
   sala.clientes.forEach((cliente) => {
     if (cliente.readyState === WebSocket.OPEN) {
       try { cliente.send(texto); } catch (e) {}
+    }
+  });
+}
+
+function obterStatusTelasAcoes(sala) {
+  const onlineSet = new Set();
+  sala.clientes.forEach((c) => {
+    if (c.readyState === WebSocket.OPEN && Number(c.telaAcoes) >= 1 && Number(c.telaAcoes) <= 10) {
+      onlineSet.add(Number(c.telaAcoes));
+    }
+  });
+  const telas = {};
+  for (let i = 1; i <= 10; i++) telas[i] = onlineSet.has(i);
+  return telas;
+}
+
+function enviarEstadoTelasAcoes(sala) {
+  enviarParaSala(sala, { tipo: 'estado_telas_acoes', telas: obterStatusTelasAcoes(sala) });
+}
+
+function enviarListaAcoes(sala, clienteAlvo = null) {
+  const payload = JSON.stringify({ tipo: 'lista_acoes', acoes: sala.acoes });
+  if (clienteAlvo) {
+    if (clienteAlvo.readyState === WebSocket.OPEN) {
+      try { clienteAlvo.send(payload); } catch (e) {}
+    }
+    return;
+  }
+  sala.clientes.forEach((cliente) => {
+    if (cliente.readyState === WebSocket.OPEN) {
+      try { cliente.send(payload); } catch (e) {}
     }
   });
 }
@@ -484,12 +561,78 @@ function obterSala(salaId) {
         combos: Array.isArray(salvo?.tops?.combos) ? salvo.tops.combos : [],
         maiorPresente: salvo?.tops?.maiorPresente || null
       },
+      acoes: Array.isArray(salvo?.acoes) ? salvo.acoes.map(normalizarAcao) : [],
+      cooldownsAcoes: new Map(),
+      metaLikesAcoes: Number(salvo?.metaLikesAcoes) || 0,
       ultimoSaveEm: salvo?.atualizadoEm || null,
       combosAtivos: new Map(),
       msgsVistas: new Map()
     });
   }
   return salas.get(id);
+}
+
+function dispararAcaoParaSala(sala, acao, contexto = {}, forcarTeste = false) {
+  if (!acao || typeof acao !== 'object') return false;
+  if (!forcarTeste && acao.ativa === false) return false;
+
+  const agora = Date.now();
+  const cdMs = Math.max(0, Number(acao.cooldownSeg) || 0) * 1000;
+  if (!forcarTeste && cdMs > 0) {
+    const ultimo = sala.cooldownsAcoes.get(acao.id) || 0;
+    if (agora - ultimo < cdMs) return false;
+  }
+
+  sala.cooldownsAcoes.set(acao.id, agora);
+  enviarParaSala(sala, {
+    tipo: 'disparar_acao',
+    acao,
+    contexto: {
+      usuario: contexto.usuario || 'Alguém',
+      presente: contexto.presente || '',
+      qtd: contexto.qtd ?? contexto.quantidade ?? 1,
+      moedas: contexto.moedas ?? 0,
+      comentario: contexto.comentario || ''
+    }
+  });
+  return true;
+}
+
+function acionarGatilhosAcoes(sala, tipoEvento, ctx = {}) {
+  if (!Array.isArray(sala.acoes) || sala.acoes.length === 0) return;
+
+  for (const acao of sala.acoes) {
+    if (!acao.ativa) continue;
+    if (acao.gatilhoTipo !== tipoEvento) continue;
+
+    if (tipoEvento === 'gift') {
+      if (acao.comboFinalOnly && !ctx.finalizado) continue;
+
+      const bateuId = acao.giftId && String(ctx.giftId || '') === acao.giftId;
+      const bateuNome = acao.giftNome && normalizarTextoGift(ctx.presente) === normalizarTextoGift(acao.giftNome);
+      const bateuMoedas = acao.moedasMin > 0 && (Number(ctx.moedasUnit) || 0) >= acao.moedasMin;
+
+      if (!bateuId && !bateuNome && !bateuMoedas) continue;
+      dispararAcaoParaSala(sala, acao, ctx);
+    } else if (tipoEvento === 'follow') {
+      dispararAcaoParaSala(sala, acao, ctx);
+    } else if (tipoEvento === 'like') {
+      const meta = Math.max(1, Number(acao.metaLikes) || 100);
+      const totalAcumulado = Number(sala.metaLikesAcoes) || 0;
+      const anterior = totalAcumulado - (Number(ctx.deltaLikes) || 1);
+      if (Math.floor(totalAcumulado / meta) > Math.floor(Math.max(0, anterior) / meta)) {
+        dispararAcaoParaSala(sala, acao, { ...ctx, qtd: meta });
+      }
+    } else if (tipoEvento === 'chat') {
+      const chave = normalizarTextoGift(acao.palavraChave);
+      if (!chave) continue;
+      const comentarioNorm = normalizarTextoGift(ctx.comentario);
+      const bateu = acao.modoPalavra === 'exato'
+        ? comentarioNorm === chave
+        : comentarioNorm.includes(chave);
+      if (bateu) dispararAcaoParaSala(sala, acao, ctx);
+    }
+  }
 }
 
 function limparCacheCombos(sala) {
@@ -869,6 +1012,16 @@ function processarEventoGift(sala, data) {
     prioridadeReal: true,
     cronometroTravado: estaTravado
   });
+
+  acionarGatilhosAcoes(sala, 'gift', {
+    usuario,
+    giftId,
+    presente: nomeExibicao,
+    qtd: comboTotal,
+    moedas: diamantesTotal,
+    moedasUnit: baseMoedas,
+    finalizado: temControleCombo ? ehRepeatEnd : true
+  });
 }
 
 async function desconectarLive(sala) {
@@ -895,6 +1048,7 @@ async function conectarLive(sala, usuarioInput) {
   sala.chatHistorico = [];
   sala.combosAtivos.clear();
   sala.msgsVistas.clear();
+  sala.metaLikesAcoes = 0;
   enviarStats(sala);
   enviarTops(sala);
   enviarParaSala(sala, { tipo: 'chat_historico', mensagens: [] });
@@ -941,7 +1095,9 @@ async function conectarLive(sala, usuarioInput) {
       if (total > 0) sala.statsLive.likes = total;
       else sala.statsLive.likes += deltaLikes;
 
+      sala.metaLikesAcoes = (Number(sala.metaLikesAcoes) || 0) + deltaLikes;
       registrarTopCurtida(sala, usuario, avatar, deltaLikes);
+      acionarGatilhosAcoes(sala, 'like', { usuario, deltaLikes, qtd: sala.metaLikesAcoes });
       agendarBroadcastLikes(sala, 150);
       agendarSaveSala(sala, 2000);
     });
@@ -954,6 +1110,7 @@ async function conectarLive(sala, usuarioInput) {
       const msg = { usuario, comentario };
       registrarChat(sala, msg);
       enviarParaSala(sala, { tipo: 'chat', usuario, comentario });
+      acionarGatilhosAcoes(sala, 'chat', { usuario, comentario });
     });
 
     conn.on(WebcastEvent.FOLLOW, (data) => {
@@ -983,6 +1140,8 @@ async function conectarLive(sala, usuarioInput) {
         prioridadeReal: true,
         cronometroTravado: estaTravado
       });
+
+      acionarGatilhosAcoes(sala, 'follow', { usuario, qtd: 1 });
     });
 
     conn.on(WebcastEvent.GIFT, (data) => {
@@ -1103,7 +1262,9 @@ const server = http.createServer(async (req, res) => {
       estiloTimer: sala.estiloTimer,
       configTops: sala.configTops,
       statsLive: sala.statsLive,
-      tops: sala.tops
+      tops: sala.tops,
+      acoes: sala.acoes,
+      telasAcoes: obterStatusTelasAcoes(sala)
     });
   }
 
@@ -1114,6 +1275,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && (rota === '/overlay-top-coins' || rota === '/overlays/top-coins.html')) return servirArquivoHtml(res, caminhoTopCoins);
   if (req.method === 'GET' && (rota === '/overlay-top-combo' || rota === '/overlays/top-combo.html')) return servirArquivoHtml(res, caminhoTopCombo);
   if (req.method === 'GET' && (rota === '/overlay-top-gift' || rota === '/overlays/top-gift.html')) return servirArquivoHtml(res, caminhoTopGift);
+  if (req.method === 'GET' && (rota === '/overlay-acoes' || rota === '/overlays/acoes.html')) return servirArquivoHtml(res, caminhoOverlayAcoes);
 
   if (req.method === 'GET' && rota === '/api/atalho') {
     const salaId = url.searchParams.get('sala') || 'seila-admin';
@@ -1221,7 +1383,9 @@ const server = http.createServer(async (req, res) => {
     '.ico': 'image/x-icon',
     '.json': 'application/json; charset=utf-8',
     '.mp3': 'audio/mpeg',
-    '.wav': 'audio/wav'
+    '.wav': 'audio/wav',
+    '.mp4': 'video/mp4',
+    '.webm': 'video/webm'
   };
 
   if (req.method === 'GET' && tiposMime[ext]) {
@@ -1296,6 +1460,7 @@ wss.on('connection', (ws, req) => {
   const sala = obterSala(salaId);
 
   ws.isOverlay = false;
+  ws.telaAcoes = 0;
   sala.clientes.add(ws);
 
   giftsCache = carregarGifts();
@@ -1309,6 +1474,8 @@ wss.on('connection', (ws, req) => {
   ws.send(JSON.stringify({ tipo: 'stats_live', stats: sala.statsLive }));
   ws.send(JSON.stringify({ tipo: 'estado_tops', tops: sala.tops }));
   ws.send(JSON.stringify({ tipo: 'config_tops', config: sala.configTops }));
+  ws.send(JSON.stringify({ tipo: 'lista_acoes', acoes: sala.acoes }));
+  ws.send(JSON.stringify({ tipo: 'estado_telas_acoes', telas: obterStatusTelasAcoes(sala) }));
   ws.send(JSON.stringify({
     tipo: 'save_status',
     salaId: sala.id,
@@ -1333,6 +1500,75 @@ wss.on('connection', (ws, req) => {
         if (ws.readyState === WebSocket.OPEN) {
           try { ws.send(JSON.stringify({ tipo: 'pong' })); } catch (e) {}
         }
+        return;
+      }
+
+      if (dados.tipo === 'tela_acoes_status') {
+        const numTela = Number(dados.tela);
+        ws.telaAcoes = dados.online && numTela >= 1 && numTela <= 10 ? numTela : 0;
+        enviarEstadoTelasAcoes(sala);
+        return;
+      }
+
+      if (dados.tipo === 'salvar_acao' && dados.acao) {
+        const nova = normalizarAcao(dados.acao);
+        const idx = sala.acoes.findIndex((a) => a.id === nova.id);
+        if (idx >= 0) sala.acoes[idx] = nova;
+        else sala.acoes.unshift(nova);
+        enviarListaAcoes(sala);
+        agendarSaveSala(sala, 250);
+        return;
+      }
+
+      if (dados.tipo === 'excluir_acao' && dados.id) {
+        const alvo = String(dados.id);
+        sala.acoes = sala.acoes.filter((a) => a.id !== alvo);
+        sala.cooldownsAcoes.delete(alvo);
+        enviarListaAcoes(sala);
+        agendarSaveSala(sala, 250);
+        return;
+      }
+
+      if (dados.tipo === 'toggle_acao' && dados.id) {
+        const alvo = String(dados.id);
+        const encontrada = sala.acoes.find((a) => a.id === alvo);
+        if (encontrada) {
+          encontrada.ativa = dados.ativa !== undefined ? Boolean(dados.ativa) : !encontrada.ativa;
+          enviarListaAcoes(sala);
+          agendarSaveSala(sala, 250);
+        }
+        return;
+      }
+
+      if (dados.tipo === 'testar_acao' && dados.id) {
+        const encontrada = sala.acoes.find((a) => a.id === String(dados.id));
+        if (encontrada) {
+          dispararAcaoParaSala(sala, encontrada, {
+            usuario: dados.usuario || 'Teste',
+            presente: encontrada.giftNome || 'Presente Teste',
+            qtd: 1,
+            moedas: encontrada.moedasMin || 10,
+            comentario: encontrada.palavraChave || 'teste'
+          }, true);
+        }
+        return;
+      }
+
+      if (dados.tipo === 'disparar_acao') {
+        const atalhoNorm = String(dados.atalhoTeclado || '').trim().toUpperCase().replace(/\s+/g, '');
+        const encontrada = dados.id
+          ? sala.acoes.find((a) => a.id === String(dados.id))
+          : atalhoNorm
+            ? sala.acoes.find((a) => a.ativa && String(a.atalhoTeclado || '').trim().toUpperCase().replace(/\s+/g, '') === atalhoNorm)
+            : null;
+        if (encontrada) {
+          dispararAcaoParaSala(sala, encontrada, dados.contexto || { usuario: 'Teclado', qtd: 1 }, Boolean(dados.forcar));
+        }
+        return;
+      }
+
+      if (dados.tipo === 'limpar_fila_acoes') {
+        enviarParaSala(sala, { tipo: 'limpar_fila_acoes', tela: dados.tela ? Number(dados.tela) : null });
         return;
       }
 
@@ -1381,8 +1617,10 @@ wss.on('connection', (ws, req) => {
         const avatar = String(dados.avatar || '');
         const qtd = Math.max(1, Number(dados.quantidade ?? dados.delta) || 1);
         sala.statsLive.likes += qtd;
+        sala.metaLikesAcoes = (Number(sala.metaLikesAcoes) || 0) + qtd;
         registrarTopCurtida(sala, usuario, avatar, qtd);
         registrarRecente(sala, 'like', `${usuario} curtiu (+${qtd} likes)`);
+        acionarGatilhosAcoes(sala, 'like', { usuario, deltaLikes: qtd, qtd: sala.metaLikesAcoes });
         agendarBroadcastLikes(sala, 150);
         agendarSaveSala(sala);
         return;
@@ -1563,6 +1801,15 @@ wss.on('connection', (ws, req) => {
         enviarTops(sala);
         enviarEstadoCronometro(sala);
         agendarSaveSala(sala);
+        acionarGatilhosAcoes(sala, 'gift', {
+          usuario: dados.usuario || 'Alguém',
+          giftId: dados.giftId || '',
+          presente: dados.presente || 'Presente',
+          qtd,
+          moedas,
+          moedasUnit,
+          finalizado: true
+        });
       }
 
       if (dados.tipo === 'seguidor') {
@@ -1576,7 +1823,10 @@ wss.on('connection', (ws, req) => {
           somarSegundosComFracao(sala, segs);
         }
         enviarEstadoCronometro(sala);
-        if (!dados.simulado) agendarSaveSala(sala);
+        if (!dados.simulado) {
+          agendarSaveSala(sala);
+          acionarGatilhosAcoes(sala, 'follow', { usuario: dados.usuario || 'Seguidor', qtd: 1 });
+        }
       }
 
       enviarParaSala(sala, dados);
@@ -1587,7 +1837,9 @@ wss.on('connection', (ws, req) => {
 
   ws.on('close', () => {
     const eraOverlay = Boolean(ws.isOverlay);
+    const tinhaTelaAcoes = Number(ws.telaAcoes) > 0;
     sala.clientes.delete(ws);
+    if (tinhaTelaAcoes) enviarEstadoTelasAcoes(sala);
     if (eraOverlay) {
       const aindaTemOverlay = Array.from(sala.clientes).some(
         (c) => c.readyState === WebSocket.OPEN && c.isOverlay
