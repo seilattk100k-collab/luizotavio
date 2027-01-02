@@ -681,7 +681,7 @@ function extrairDiamantesEvento(data) {
     const num = Number(val);
     if (Number.isFinite(num) && num > 0) return num;
   }
-  return 1;
+  return 0;
 }
 
 function buscarGiftLocal(nomeOuId) {
@@ -805,10 +805,17 @@ function processarEventoGift(sala, data) {
   const icone = iconeLocal || avatar;
 
   const multMoeda = Math.max(0, Number(sala.regrasTempo.segundosPorMoeda) || 0);
-  const baseMoedasLocal = local ? Number(local.moedas ?? local.segundos) : NaN;
-  const baseMoedas = Number.isFinite(baseMoedasLocal) && baseMoedasLocal > 0
-    ? baseMoedasLocal
-    : diamantesUnidade;
+  const baseMoedasLocal = local ? Number(local.moedas ?? local.coins ?? local.segundos) : NaN;
+  const moedasLiveValida = diamantesUnidade > 0 ? diamantesUnidade : NaN;
+
+  let baseMoedas = 1;
+  if (Number.isFinite(moedasLiveValida) && Number.isFinite(baseMoedasLocal) && baseMoedasLocal > 0) {
+    baseMoedas = Math.max(moedasLiveValida, baseMoedasLocal);
+  } else if (Number.isFinite(moedasLiveValida)) {
+    baseMoedas = moedasLiveValida;
+  } else if (Number.isFinite(baseMoedasLocal) && baseMoedasLocal > 0) {
+    baseMoedas = baseMoedasLocal;
+  }
 
   const diamantesTotal = baseMoedas * quantidade;
   const estaTravado = sala.cronometro.travado && !sala.cronometro.modoInfinito;
