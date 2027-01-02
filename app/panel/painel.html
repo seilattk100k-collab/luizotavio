@@ -1368,14 +1368,14 @@ function resetarTopGift() {
 
       document.getElementById('top-cfg-fonte').value = c.fonte || CFG_TOPS_PADRAO.likes.fonte;
       document.getElementById('top-cfg-estilo-aura').value = estiloAura;
-      document.getElementById('top-cfg-opacidade').value = c.opacidade ?? 86;
+      document.getElementById('top-cfg-opacidade').value = c.opacidade ?? 79;
       document.getElementById('top-cfg-qtd').value = c.quantidade ?? 10;
-      document.getElementById('top-cfg-largura').value = c.largura ?? 280;
-      document.getElementById('top-cfg-altura').value = c.alturaCard ?? 44;
-      document.getElementById('top-cfg-espaco').value = c.espaco ?? 6;
-      document.getElementById('top-cfg-avatar').value = c.avatarSize ?? 34;
-      document.getElementById('top-cfg-nome-tam').value = c.nomeSize ?? 13.5;
-      document.getElementById('top-cfg-nome-y').value = c.nomeOffsetY ?? 0;
+      document.getElementById('top-cfg-largura').value = c.largura ?? 271;
+      document.getElementById('top-cfg-altura').value = c.alturaCard ?? 72;
+      document.getElementById('top-cfg-espaco').value = c.espaco ?? 2;
+      document.getElementById('top-cfg-avatar').value = c.avatarSize ?? 36;
+      document.getElementById('top-cfg-nome-tam').value = c.nomeSize ?? 13;
+      document.getElementById('top-cfg-nome-y').value = c.nomeOffsetY ?? 6;
       document.getElementById('top-cfg-aura').checked = auraAtiva;
       document.getElementById('top-cfg-cor-top1').value = c.corTop1 || '#fbbf24';
       document.getElementById('top-cfg-cor-top2').value = c.corTop2 || '#94a3b8';
@@ -1384,16 +1384,15 @@ function resetarTopGift() {
       document.getElementById('top-cfg-cor-texto').value = c.corTexto || '#f8fafc';
       document.getElementById('top-cfg-cor-valor').value = c.corValor || '#ffffff';
 
-      document.getElementById('lbl-top-opacidade').textContent = `${c.opacidade ?? 86}%`;
-      document.getElementById('lbl-top-qtd').textContent = `Top ${c.quantidade ?? 10}`;
-      document.getElementById('lbl-top-largura').textContent = `${c.largura ?? 280}px`;
-      document.getElementById('lbl-top-altura').textContent = `${c.alturaCard ?? 44}px`;
-      document.getElementById('lbl-top-espaco').textContent = `${c.espaco ?? 6}px`;
-      document.getElementById('lbl-top-avatar').textContent = `${c.avatarSize ?? 34}px`;
-      document.getElementById('lbl-top-nome-tam').textContent = `${c.nomeSize ?? 13.5}px`;
-      const nomeY = Number(c.nomeOffsetY) || 0;
-      document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}${nomeY}px`;
-
+     document.getElementById('lbl-top-opacidade').textContent = `${c.opacidade ?? 79}%`;
+document.getElementById('lbl-top-qtd').textContent = `Top ${c.quantidade ?? 10}`;
+document.getElementById('lbl-top-largura').textContent = `${c.largura ?? 271}px`;
+document.getElementById('lbl-top-altura').textContent = `${c.alturaCard ?? 72}px`;
+document.getElementById('lbl-top-espaco').textContent = `${c.espaco ?? 2}px`;
+document.getElementById('lbl-top-avatar').textContent = `${c.avatarSize ?? 36}px`;
+document.getElementById('lbl-top-nome-tam').textContent = `${c.nomeSize ?? 13}px`;
+const nomeY = Number(c.nomeOffsetY ?? 6);
+document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}${nomeY}px`;
       const rotuloAlvo = alvoCfgTops === 'coins' ? 'Top Coins' : 'Top Curtidas';
       document.getElementById('aviso-cfg-tops').innerHTML = `Editando: <strong>${rotuloAlvo}</strong>`;
     }
