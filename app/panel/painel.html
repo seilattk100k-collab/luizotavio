@@ -34,22 +34,27 @@
     .sidebar {
       position: relative; z-index: 2; width: 102px; background: rgba(12, 14, 22, 0.86); backdrop-filter: blur(14px);
       border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center;
-      padding: 18px 8px; gap: 12px; flex-shrink: 0; box-shadow: 4px 0 30px rgba(0, 0, 0, 0.35);
+      padding: 16px 8px; gap: 10px; flex-shrink: 0; box-shadow: 4px 0 30px rgba(0, 0, 0, 0.35);
+    }
+    .brand-box { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .brand-logo {
+      width: 52px; height: 52px; border-radius: 16px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
     .logo {
-      font-size: 14px; font-weight: 900; letter-spacing: 0.6px; line-height: 1.15;
+      font-size: 13px; font-weight: 900; letter-spacing: 0.6px; line-height: 1.15;
       background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text;
-      color: transparent; margin-bottom: 14px; text-align: center; filter: drop-shadow(0 0 12px var(--accent));
+      color: transparent; text-align: center; filter: drop-shadow(0 0 12px var(--accent));
       animation: logoBrilho 3.5s ease-in-out infinite alternate;
     }
     @keyframes logoBrilho { 0% { filter: drop-shadow(0 0 6px var(--accent)); } 100% { filter: drop-shadow(0 0 16px var(--accent-2)); } }
     .nav-btn {
-      position: relative; overflow: hidden; width: 84px; padding: 11px 6px; border-radius: 14px; border: 1px solid transparent;
+      position: relative; overflow: hidden; width: 84px; padding: 10px 6px; border-radius: 14px; border: 1px solid transparent;
       background: transparent; color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center;
-      gap: 6px; font-family: inherit; font-size: 11px; font-weight: 700; text-align: center;
+      gap: 5px; font-family: inherit; font-size: 11px; font-weight: 700; text-align: center;
       transition: transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
     }
-    .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.22s ease; }
+    .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.22s ease; }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--accent); color: #ffffff; transform: translateY(-2px); }
     .nav-btn:hover svg { transform: scale(1.12); }
     .nav-btn:active { transform: scale(0.93); }
@@ -72,7 +77,21 @@
     .pagina { display: none; max-width: 1160px; }
     .pagina.ativa { display: block; animation: entrarPagina 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes entrarPagina { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    #pagina-tops, #pagina-acoes { max-width: 100%; }
+    #pagina-tops, #pagina-acoes, #pagina-overlays { max-width: 100%; }
+
+    /* Aba Overlays (exclusiva para novos lançamentos 1080×1920) */
+    .overlays-novos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
+    .overlay-novo-card {
+      background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .overlay-novo-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .overlay-novo-rota { font-size: 12px; color: var(--text-muted); word-break: break-all; }
+    .overlay-novo-vazio {
+      padding: 28px 18px; border-radius: 14px; border: 1px dashed rgba(148, 163, 184, 0.28);
+      text-align: center; color: var(--text-muted); font-size: 13px; line-height: 1.6;
+    }
+
     .tops-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .tops-toolbar h3 { margin-bottom: 4px; }
     .tops-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -109,7 +128,6 @@
     .top-link-bloco .dica { margin-top: 0; margin-bottom: 6px; font-size: 12px; }
     @media (max-width: 1040px) { .tops-grid { grid-template-columns: 1fr; } }
 
-    /* Aba Ações (1080×1920) */
     .acoes-telas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 8px; margin-top: 12px; }
     .acao-tela-card {
       background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 12px;
@@ -144,7 +162,7 @@
       border: 1px solid var(--border-subtle);
       background: repeating-conic-gradient(#141726 0% 25%, #090b12 0% 50%) 50% / 24px 24px;
     }
-    .acao-preview-iframe { width: 100%; height: 100%; border: none; background: transparent; }
+    .acao-preview-iframe { width: 100%; height: 100%; border: none; background: transparent; pointer-events: none; }
 
     #pagina-painel { max-width: 100%; }
     .painel-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 18px; align-items: start; }
@@ -200,6 +218,11 @@
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 12px var(--accent); cursor: pointer; }
     input[type="range"].slider-volume { flex: 1; min-width: 160px; max-width: 320px; }
     .badge-volume { min-width: 48px; text-align: center; font-size: 13px; font-weight: 800; color: var(--text-main); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 4px 8px; }
+    .aviso-audio-painel {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fde68a; font-size: 12px; line-height: 1.45;
+    }
     button.acao {
       position: relative; overflow: hidden; padding: 10px 16px; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.2px;
       border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; cursor: pointer; color: white;
@@ -240,8 +263,7 @@
     .preview-personalizar-grid { display: grid; grid-template-columns: minmax(0, 640px) minmax(260px, 1fr); gap: 18px; align-items: start; margin-top: 8px; }
     @media (max-width: 1380px) { .preview-personalizar-grid { grid-template-columns: 1fr; } }
     .preview-container { width: 100%; max-width: 640px; height: 360px; background: #06070c; border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; position: relative; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7); }
-    .preview-badge-mudo { position: absolute; top: 10px; right: 10px; z-index: 5; padding: 5px 12px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 800; background: rgba(9, 10, 16, 0.86); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
-    .preview-badge-mudo:hover { background: rgba(30, 41, 59, 0.95); border-color: var(--accent); }
+    .preview-badge-mudo { position: absolute; top: 10px; right: 10px; z-index: 5; padding: 5px 12px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 800; background: rgba(9, 10, 16, 0.86); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; cursor: pointer; }
     .preview-pausada-overlay { display: none; position: absolute; inset: 0; z-index: 4; background: rgba(9, 10, 16, 0.92); backdrop-filter: blur(6px); flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
     .preview-pausada-titulo { font-size: 15px; font-weight: 800; color: #f8fafc; }
     .preview-pausada-desc { font-size: 12px; color: #94a3b8; max-width: 380px; line-height: 1.45; }
@@ -274,7 +296,16 @@
 <body>
 
   <aside class="sidebar">
-    <div class="logo">SL<br>INFINITE</div>
+    <div class="brand-box">
+        <img
+          id="brand-logo-img"
+          class="brand-logo"
+          src="/assets/icoico/icon.ico"
+          alt="Logo LS Infinity"
+          onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='../assets/icoico/icon.ico'; } else { this.style.display='none'; }"
+        />
+        <div class="logo">SL<br>INFINITE</div>
+      </div>
 
     <button class="nav-btn ativa" data-pagina="painel" onclick="abrirPagina('painel', this)">
       <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /></svg>
@@ -296,9 +327,14 @@
       Tops
     </button>
 
+    <button class="nav-btn" data-pagina="overlays" onclick="abrirPagina('overlays', this)" title="Slots para overlays novos 1080×1920">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M17.5 14v7M14 17.5h7" /></svg>
+      Overlays
+    </button>
+
     <div class="nav-spacer"></div>
 
-    <button class="nav-btn" data-pagina="config" onclick="abrirPagina('config', this)" title="Personalizar aparência do painel">
+    <button class="nav-btn" data-pagina="config" onclick="abrirPagina('config', this)" title="Personalizar aparência e áudio do painel">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
       Config
     </button>
@@ -365,7 +401,7 @@
       <div class="cronometro-grid">
         <div class="cronometro-coluna-esquerda">
           <div class="card">
-            <h3>Visão ao Vivo (Prévia Seca — Sem Animação e Sem Áudio)</h3>
+            <h3>Visão ao Vivo (Prévia Seca — Sem Som, Sem Animação)</h3>
             <div class="preview-personalizar-grid">
               <div class="preview-container">
                 <button type="button" id="btn-ocultar-badge-mudo" class="preview-badge-mudo" onclick="ocultarBadgeMudo()">Prévia seca · Ocultar</button>
@@ -469,12 +505,6 @@
                 <label for="input-seg-seguidor">Segundos por seguidor</label>
                 <input type="number" id="input-seg-seguidor" value="1" min="0" step="0.1" oninput="atualizarRegrasTempo()" />
               </div>
-            </div>
-
-            <div class="controle-som-wrap">
-              <button class="acao verde" id="btn-mudo" type="button" onclick="alternarSom()">🔊 Som: ON</button>
-              <input id="controle-volume" class="slider-volume" type="range" min="0" max="100" value="60" oninput="enviarConfigSom()" />
-              <span id="valor-volume" class="badge-volume">60%</span>
             </div>
           </div>
 
@@ -673,7 +703,7 @@
         </div>
 
         <div class="card acao-preview-card">
-          <h3>Preview 1080×1920</h3>
+          <h3>Preview 1080×1920 (Mudo)</h3>
           <div class="acao-preview-box">
             <iframe id="acoes-preview-iframe" class="acao-preview-iframe" src="about:blank" title="Preview Ações"></iframe>
           </div>
@@ -709,7 +739,7 @@
             <button type="button" class="preset-timer-btn" onclick="aplicarPresetTop('neon')">Neon</button>
             <button type="button" class="preset-timer-btn" onclick="aplicarPresetTop('limpo')">Limpo</button>
           </div>
-          <label class="check-estilo" id="wrap-top-cfg-ambos" title="Aplica as alterações simultaneamente em Top Curtidas e Top Coins">
+          <label class="check-estilo" id="wrap-top-cfg-ambos">
             <input type="checkbox" id="top-cfg-ambos" />
             Aplicar em Likes e Coins
           </label>
@@ -729,7 +759,6 @@
               <option value="'Arial Black', sans-serif">Forte (Arial Black)</option>
             </select>
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-estilo-aura">Estilo da Aura / Brilho</label>
             <select id="top-cfg-estilo-aura" onchange="aoAlterarEstiloAuraTops()">
@@ -740,42 +769,34 @@
               <option value="nenhuma">Sem Aura</option>
             </select>
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-opacidade"><span>Opacidade do Fundo</span><span id="lbl-top-opacidade">86%</span></label>
             <input type="range" id="top-cfg-opacidade" min="0" max="100" value="86" oninput="aoAlterarConfigTops()" />
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-qtd"><span>Quantidade de Tops</span><span id="lbl-top-qtd">Top 10</span></label>
             <input type="range" id="top-cfg-qtd" min="3" max="10" value="10" oninput="aoAlterarConfigTops()" />
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-largura"><span>Largura / Proporção</span><span id="lbl-top-largura">280px</span></label>
             <input type="range" id="top-cfg-largura" min="200" max="440" value="280" oninput="aoAlterarConfigTops()" />
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-altura"><span>Altura dos Cards</span><span id="lbl-top-altura">44px</span></label>
             <input type="range" id="top-cfg-altura" min="34" max="72" value="44" oninput="aoAlterarConfigTops()" />
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-espaco"><span>Espaço entre Cards</span><span id="lbl-top-espaco">6px</span></label>
             <input type="range" id="top-cfg-espaco" min="2" max="16" value="6" oninput="aoAlterarConfigTops()" />
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-avatar"><span>Tamanho da Foto</span><span id="lbl-top-avatar">34px</span></label>
             <input type="range" id="top-cfg-avatar" min="24" max="54" value="34" oninput="aoAlterarConfigTops()" />
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-nome-tam"><span>Tamanho do Nome</span><span id="lbl-top-nome-tam">13.5px</span></label>
             <input type="range" id="top-cfg-nome-tam" min="10" max="22" step="0.5" value="13.5" oninput="aoAlterarConfigTops()" />
           </div>
-
           <div class="campo-estilo">
             <label for="top-cfg-nome-y"><span>Subir / Abaixar Nome</span><span id="lbl-top-nome-y">0px</span></label>
             <input type="range" id="top-cfg-nome-y" min="-10" max="10" step="1" value="0" oninput="aoAlterarConfigTops()" />
@@ -783,30 +804,12 @@
         </div>
 
         <div class="tops-cores-grid">
-          <div class="cor-item">
-            <label for="top-cfg-cor-top1" id="lbl-top-cor-top1">Card Top 1</label>
-            <input type="color" id="top-cfg-cor-top1" value="#fbbf24" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-top2">Card Top 2</label>
-            <input type="color" id="top-cfg-cor-top2" value="#94a3b8" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-top3">Card Top 3</label>
-            <input type="color" id="top-cfg-cor-top3" value="#c2652d" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-neon">Neon de Subida</label>
-            <input type="color" id="top-cfg-cor-neon" value="#ff2e93" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-texto">Cor do Nome</label>
-            <input type="color" id="top-cfg-cor-texto" value="#f8fafc" oninput="aoAlterarConfigTops()" />
-          </div>
-          <div class="cor-item">
-            <label for="top-cfg-cor-valor">Cor do Número</label>
-            <input type="color" id="top-cfg-cor-valor" value="#ffffff" oninput="aoAlterarConfigTops()" />
-          </div>
+          <div class="cor-item"><label for="top-cfg-cor-top1">Card Top 1</label><input type="color" id="top-cfg-cor-top1" value="#fbbf24" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-top2">Card Top 2</label><input type="color" id="top-cfg-cor-top2" value="#94a3b8" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-top3">Card Top 3</label><input type="color" id="top-cfg-cor-top3" value="#c2652d" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-neon">Neon de Subida</label><input type="color" id="top-cfg-cor-neon" value="#ff2e93" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-texto">Cor do Nome</label><input type="color" id="top-cfg-cor-texto" value="#f8fafc" oninput="aoAlterarConfigTops()" /></div>
+          <div class="cor-item"><label for="top-cfg-cor-valor">Cor do Número</label><input type="color" id="top-cfg-cor-valor" value="#ffffff" oninput="aoAlterarConfigTops()" /></div>
         </div>
 
         <div class="tops-editor-rodape">
@@ -829,11 +832,7 @@
             <h3 class="top-widget-titulo-likes">Top Curtidas</h3>
             <span class="top-id-badge" id="badge-id-top-likes">ID: top-likes-1</span>
           </div>
-
-          <div class="top-preview-box">
-            <iframe id="preview-top-likes" class="top-preview-iframe" src="about:blank" title="Prévia Top Curtidas"></iframe>
-          </div>
-
+          <div class="top-preview-box"><iframe id="preview-top-likes" class="top-preview-iframe" src="about:blank" title="Prévia Top Curtidas"></iframe></div>
           <div class="top-link-bloco">
             <p class="dica">Link do overlay <strong>Top Curtidas</strong> (460 × 760):</p>
             <div class="box-url">
@@ -850,11 +849,7 @@
             <h3 class="top-widget-titulo-coins">Top Coins</h3>
             <span class="top-id-badge" id="badge-id-top-coins">ID: top-coins-1</span>
           </div>
-
-          <div class="top-preview-box">
-            <iframe id="preview-top-coins" class="top-preview-iframe" src="about:blank" title="Prévia Top Coins"></iframe>
-          </div>
-
+          <div class="top-preview-box"><iframe id="preview-top-coins" class="top-preview-iframe" src="about:blank" title="Prévia Top Coins"></iframe></div>
           <div class="top-link-bloco">
             <p class="dica">Link do overlay <strong>Top Coins</strong> (460 × 760):</p>
             <div class="box-url">
@@ -872,11 +867,7 @@
           <h3 class="top-widget-titulo-combo">Top Combo (Destaque 2x+)</h3>
           <span class="top-id-badge" id="badge-id-top-combo">ID: top-combo-1</span>
         </div>
-
-        <div class="top-preview-box top-combo-preview-box">
-          <iframe id="preview-top-combo" class="top-preview-iframe" src="about:blank" title="Prévia Top Combo"></iframe>
-        </div>
-
+        <div class="top-preview-box top-combo-preview-box"><iframe id="preview-top-combo" class="top-preview-iframe" src="about:blank" title="Prévia Top Combo"></iframe></div>
         <div class="top-link-bloco">
           <p class="dica">Link do overlay <strong>Top Combo</strong> (sem fundo, aura evolutiva até 250x):</p>
           <div class="box-url">
@@ -884,7 +875,7 @@
             <button type="button" class="acao" onclick="copiarUrlTop('combo')">Copiar link</button>
             <button type="button" class="acao cinza" onclick="abrirOverlayTop('combo')">Abrir</button>
           </div>
-         <p class="dica" id="aviso-copia-combo" style="color:#4ade80; min-height:18px; margin-top:4px;"></p>
+          <p class="dica" id="aviso-copia-combo" style="color:#4ade80; min-height:18px; margin-top:4px;"></p>
         </div>
       </div>
 
@@ -893,11 +884,7 @@
           <h3 class="top-widget-titulo-gift">Top Gift (Maior Presente)</h3>
           <span class="top-id-badge" id="badge-id-top-gift">ID: top-gift-1</span>
         </div>
-
-        <div class="top-preview-box top-combo-preview-box">
-          <iframe id="preview-top-gift" class="top-preview-iframe" src="about:blank" title="Prévia Top Gift"></iframe>
-        </div>
-
+        <div class="top-preview-box top-combo-preview-box"><iframe id="preview-top-gift" class="top-preview-iframe" src="about:blank" title="Prévia Top Gift"></iframe></div>
         <div class="top-link-bloco">
           <p class="dica">Link do overlay <strong>Top Gift</strong> (sem fundo, fixa o presente de maior valor em moedas):</p>
           <div class="box-url">
@@ -910,11 +897,41 @@
       </div>
     </section>
 
+    <section id="pagina-overlays" class="pagina">
+      <div class="card">
+        <h3>Adicionar Novo Overlay (1080×1920)</h3>
+        <p class="dica" style="margin-top:0;">Área reservada exclusivamente para overlays novos que você for lançar. Cronômetro, Ações e Tops continuam nas abas próprias.</p>
+        <form class="linha" style="margin-top:12px;" onsubmit="adicionarNovoOverlay(event)">
+          <input type="text" id="novo-overlay-nome" placeholder="Nome do overlay (ex: Meta de Sub)" required />
+          <input type="text" id="novo-overlay-rota" placeholder="Rota ou URL (ex: /overlay-meta)" required />
+          <button type="submit" class="acao verde">Adicionar Overlay</button>
+        </form>
+        <p class="dica" id="aviso-novo-overlay" style="color:#4ade80; min-height:18px;"></p>
+      </div>
+
+      <div class="card">
+        <h3>Meus Overlays Novos</h3>
+        <div class="overlays-novos-grid" id="overlays-novos-grid"></div>
+      </div>
+    </section>
+
     <section id="pagina-config" class="pagina">
+      <div class="card">
+        <h3>Áudio do Painel</h3>
+        <div class="controle-som-wrap" style="border-top:none; margin-top:4px; padding-top:0;">
+          <button class="acao verde" id="btn-mudo" type="button" onclick="alternarSom()">🔊 Som do Painel: ON</button>
+          <input id="controle-volume" class="slider-volume" type="range" min="0" max="100" value="60" oninput="enviarConfigSom()" />
+          <span id="valor-volume" class="badge-volume">60%</span>
+        </div>
+        <div class="aviso-audio-painel">
+          <strong>Por que mutar o painel?</strong> Deixe o painel mutado (ou em 0%) durante a live para não duplicar voz/efeitos com os overlays abertos no TikTok LIVE Studio ou OBS Studio. Os previews embutidos já ficam mudos por padrão.
+        </div>
+      </div>
+
       <div class="card">
         <h3>Temas Prontos</h3>
         <div class="temas-grid">
-          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('azul')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #3b82f6, #6366f1);"></span>Azul & Roxo</button>
+          <button class="tema-btn" type="button" onclick="aplicarTemaPreset('azul')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #3b82f6, #6366f1);"></span>Azul &amp; Roxo</button>
           <button class="tema-btn" type="button" onclick="aplicarTemaPreset('verde')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #22c55e, #10b981);"></span>Verde Neon</button>
           <button class="tema-btn" type="button" onclick="aplicarTemaPreset('vermelho')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #ef4444, #f97316);"></span>Fogo / Vermelho</button>
           <button class="tema-btn" type="button" onclick="aplicarTemaPreset('cyberpunk')"><span class="tema-bolinha" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);"></span>Cyberpunk</button>
@@ -1216,7 +1233,14 @@
       dourado:   { fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#fefce8', corFundo: '#713f12', corBorda: '#facc15', opacidadeFundo: 92, bordaArredondada: 18, mostrarFundo: true },
       minimal:   { fonte: "'Outfit', 'Segoe UI', sans-serif", tamanho: 56, corTexto: '#ffffff', corFundo: '#000000', corBorda: '#ffffff', opacidadeFundo: 0, bordaArredondada: 0, mostrarFundo: false }
     };
-    const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', acoes: 'Ações (1080×1920)', tops: 'Tops', config: 'Configurações do Painel' };
+    const titulos = {
+      painel: 'Painel de Controle',
+      cronometro: 'Cronômetro',
+      acoes: 'Ações (1080×1920)',
+      tops: 'Tops',
+      overlays: 'Overlays Novos (1080×1920)',
+      config: 'Configurações do Painel'
+    };
 
     function formatarSeg(val) {
       const n = Number(val) || 0;
@@ -1262,6 +1286,7 @@
       tituloPagina.textContent = titulos[nome] || 'SL Infinite';
       if (nome === 'tops') garantirPreviewsTops();
       if (nome === 'acoes') atualizarPreviewAcoes();
+      if (nome === 'overlays') renderizarOverlaysNovos();
     }
 
     function alternarLiveInfinita() {
@@ -1278,11 +1303,11 @@
       const vol = Number(controleVolume.value) / 100;
       valorVolume.textContent = `${controleVolume.value}%`;
       if (somPainelAtivo && vol > 0) {
-        btnMudo.textContent = '🔊 Som: ON';
+        btnMudo.textContent = '🔊 Som do Painel: ON';
         btnMudo.classList.remove('vermelho');
         btnMudo.classList.add('verde');
       } else {
-        btnMudo.textContent = '🔇 Som: OFF';
+        btnMudo.textContent = '🔇 Som do Painel: OFF';
         btnMudo.classList.remove('verde');
         btnMudo.classList.add('vermelho');
       }
@@ -1442,6 +1467,75 @@
     const urlOverlayInput = document.getElementById('url-overlay');
     if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
 
+    // --- Aba Overlays Novos (limpa, sem nenhum overlay antigo) ---
+    const CHAVE_OVERLAYS_NOVOS = `sl_infinite_overlays_novos_${salaId}`;
+    let overlaysNovos = [];
+    try {
+      const salvoOv = JSON.parse(localStorage.getItem(CHAVE_OVERLAYS_NOVOS) || '[]');
+      if (Array.isArray(salvoOv)) overlaysNovos = salvoOv;
+    } catch (e) {}
+
+    function montarUrlOverlayNovo(rota) {
+      const r = String(rota || '').trim();
+      if (!r) return '';
+      const base = /^https?:\/\//i.test(r) ? r : `${baseHttpOrigem}${r.startsWith('/') ? '' : '/'}${r}`;
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}sala=${encodeURIComponent(salaId)}`;
+    }
+
+    function adicionarNovoOverlay(ev) {
+      ev.preventDefault();
+      const nome = document.getElementById('novo-overlay-nome').value.trim();
+      const rota = document.getElementById('novo-overlay-rota').value.trim();
+      if (!nome || !rota) return;
+      overlaysNovos.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, nome, rota });
+      try { localStorage.setItem(CHAVE_OVERLAYS_NOVOS, JSON.stringify(overlaysNovos)); } catch (e) {}
+      document.getElementById('novo-overlay-nome').value = '';
+      document.getElementById('novo-overlay-rota').value = '';
+      mostrarAvisoTemporario('aviso-novo-overlay', 'Overlay adicionado!', 2000);
+      renderizarOverlaysNovos();
+    }
+
+    function removerOverlayNovo(id) {
+      overlaysNovos = overlaysNovos.filter((item) => item.id !== id);
+      try { localStorage.setItem(CHAVE_OVERLAYS_NOVOS, JSON.stringify(overlaysNovos)); } catch (e) {}
+      renderizarOverlaysNovos();
+    }
+
+    function renderizarOverlaysNovos() {
+      const grid = document.getElementById('overlays-novos-grid');
+      if (!grid) return;
+      if (!overlaysNovos.length) {
+        grid.innerHTML = '<div class="overlay-novo-vazio">Nenhum overlay novo cadastrado ainda.<br>Adicione a rota do seu próximo overlay 1080×1920 acima.</div>';
+        return;
+      }
+      grid.innerHTML = '';
+      overlaysNovos.forEach((item) => {
+        const url = montarUrlOverlayNovo(item.rota);
+        const card = document.createElement('div');
+        card.className = 'overlay-novo-card';
+        card.innerHTML = `
+          <div class="overlay-novo-topo">
+            <strong>${item.nome}</strong>
+            <span class="top-id-badge">1080×1920</span>
+          </div>
+          <div class="overlay-novo-rota">${url}</div>
+          <div class="linha">
+            <button type="button" class="acao" data-act="copiar">Copiar</button>
+            <button type="button" class="acao cinza" data-act="abrir">Abrir</button>
+            <button type="button" class="acao vermelho" data-act="excluir">Excluir</button>
+          </div>
+        `;
+        card.querySelector('[data-act="copiar"]').onclick = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {});
+          mostrarAvisoTemporario('aviso-novo-overlay', `Link de "${item.nome}" copiado!`, 2000);
+        };
+        card.querySelector('[data-act="abrir"]').onclick = () => window.open(url, '_blank');
+        card.querySelector('[data-act="excluir"]').onclick = () => removerOverlayNovo(item.id);
+        grid.appendChild(card);
+      });
+    }
+
     // --- Ações 1080×1920 (100% upload do PC) ---
     let telaAcoesAtual = 1;
     let acoesCache = [];
@@ -1468,7 +1562,7 @@
       }
       const frame = document.getElementById('acoes-preview-iframe');
       if (frame) {
-        const alvo = `${url}&preview=1`;
+        const alvo = `${url}&preview=1&muted=1`;
         if (frame.src !== alvo) frame.src = alvo;
       }
       renderizarTelasAcoes();
@@ -1497,15 +1591,11 @@
 
     function copiarUrlTelaAcoes() {
       const url = urlOverlayAcoes(telaAcoesAtual);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).catch(() => {});
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {});
       mostrarAvisoTemporario('aviso-acao', `Link da Tela ${telaAcoesAtual} copiado!`, 2000);
     }
 
-    function abrirTelaAcoes() {
-      window.open(urlOverlayAcoes(telaAcoesAtual), '_blank');
-    }
+    function abrirTelaAcoes() { window.open(urlOverlayAcoes(telaAcoesAtual), '_blank'); }
 
     function limparFilaAcoes(tela) {
       enviarEvento({ tipo: 'limpar_fila_acoes', tela: tela ? Number(tela) : null });
@@ -1585,9 +1675,7 @@
           body: JSON.stringify({ nome: file.name, base64 })
         });
         const dados = await resp.json();
-        if (!resp.ok || !dados.ok || !dados.url) {
-          throw new Error(dados.erro || 'Erro no upload.');
-        }
+        if (!resp.ok || !dados.ok || !dados.url) throw new Error(dados.erro || 'Erro no upload.');
 
         if (tipo === 'audio') {
           document.getElementById('acao-audio-url').value = dados.url;
@@ -1680,10 +1768,7 @@
     function renderizarListaAcoes() {
       const box = document.getElementById('acoes-lista');
       if (!box) return;
-      if (!acoesCache.length) {
-        box.textContent = 'Nenhuma ação cadastrada ainda.';
-        return;
-      }
+      if (!acoesCache.length) { box.textContent = 'Nenhuma ação cadastrada ainda.'; return; }
       box.innerHTML = '';
       acoesCache.forEach((acao) => {
         const div = document.createElement('div');
@@ -1726,21 +1811,10 @@
     const urlTopCombo = `${baseHttpOrigem}/overlay-top-combo?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCombo)}`;
     const urlTopGift = `${baseHttpOrigem}/overlay-top-gift?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopGift)}`;
 
-    const urlPreviewTopLikes = isFile
-      ? `../overlays/top-likes.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}&preview=1`
-      : `${urlTopLikes}&preview=1`;
-
-    const urlPreviewTopCoins = isFile
-      ? `../overlays/top-coins.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCoins)}&preview=1`
-      : `${urlTopCoins}&preview=1`;
-
-    const urlPreviewTopCombo = isFile
-      ? `../overlays/top-combo.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCombo)}&preview=1`
-      : `${urlTopCombo}&preview=1`;
-
-    const urlPreviewTopGift = isFile
-      ? `../overlays/top-gift.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopGift)}&preview=1`
-      : `${urlTopGift}&preview=1`;
+    const urlPreviewTopLikes = isFile ? `../overlays/top-likes.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}&preview=1&muted=1` : `${urlTopLikes}&preview=1&muted=1`;
+    const urlPreviewTopCoins = isFile ? `../overlays/top-coins.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCoins)}&preview=1&muted=1` : `${urlTopCoins}&preview=1&muted=1`;
+    const urlPreviewTopCombo = isFile ? `../overlays/top-combo.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCombo)}&preview=1&muted=1` : `${urlTopCombo}&preview=1&muted=1`;
+    const urlPreviewTopGift = isFile ? `../overlays/top-gift.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopGift)}&preview=1&muted=1` : `${urlTopGift}&preview=1&muted=1`;
 
     document.getElementById('badge-id-top-likes').textContent = `ID: ${widgetIdTopLikes}`;
     document.getElementById('badge-id-top-coins').textContent = `ID: ${widgetIdTopCoins}`;
@@ -1795,7 +1869,7 @@
       carregarFrameTop('combo', urlPreviewTopCombo, true);
       carregarFrameTop('gift', urlPreviewTopGift, true);
       previewsTopsCarregadas = true;
-      registrarLog('Prévias dos Tops (Likes, Coins, Combo e Top Gift) recarregadas.');
+      registrarLog('Prévias dos Tops recarregadas.');
     }
 
     function copiarUrlTop(tipo) {
@@ -1814,44 +1888,16 @@
       if (frame && frame.contentWindow) frame.contentWindow.postMessage(payload, '*');
     }
 
-    function resetarTopLikes() {
-      enviarEvento({ tipo: 'reset_top_likes' });
-      postarParaPreviewTop('likes', { tipo: 'reset_top_likes' });
-      registrarLog('Comando enviado: Zerar Top Curtidas.');
-    }
-
-    function resetarTopCoins() {
-      enviarEvento({ tipo: 'reset_top_coins' });
-      postarParaPreviewTop('coins', { tipo: 'reset_top_coins' });
-      registrarLog('Comando enviado: Zerar Top Coins.');
-    }
-
-    function resetarTopCombo() {
-      enviarEvento({ tipo: 'reset_top_combo' });
-      postarParaPreviewTop('combo', { tipo: 'reset_top_combo' });
-      registrarLog('Comando enviado: Zerar Top Combo.');
-    }
-
-    function resetarTopGift() {
-      enviarEvento({ tipo: 'reset_top_gift' });
-      postarParaPreviewTop('gift', { tipo: 'reset_top_gift' });
-      registrarLog('Comando enviado: Zerar Top Gift.');
-    }
+    function resetarTopLikes() { enviarEvento({ tipo: 'reset_top_likes' }); postarParaPreviewTop('likes', { tipo: 'reset_top_likes' }); }
+    function resetarTopCoins() { enviarEvento({ tipo: 'reset_top_coins' }); postarParaPreviewTop('coins', { tipo: 'reset_top_coins' }); }
+    function resetarTopCombo() { enviarEvento({ tipo: 'reset_top_combo' }); postarParaPreviewTop('combo', { tipo: 'reset_top_combo' }); }
+    function resetarTopGift() { enviarEvento({ tipo: 'reset_top_gift' }); postarParaPreviewTop('gift', { tipo: 'reset_top_gift' }); }
 
     const CHAVE_CFG_TOPS = `sl_infinite_cfg_tops_${salaId}`;
     const CFG_TOPS_PADRAO = {
-      likes: {
-        quantidade: 10, largura: 271, alturaCard: 72, espaco: 2, avatarSize: 36, nomeSize: 13, nomeOffsetY: 6,
-        opacidade: 79, fonte: "'Fredoka', 'Outfit', sans-serif", mostrarAura: true, estiloAura: 'classica',
-        corTop1: '#fbbf24', corTop2: '#94a3b8', corTop3: '#c2652d', corNeon: '#ff2e93', corTexto: '#f8fafc', corValor: '#ffffff'
-      },
-      coins: {
-        quantidade: 10, largura: 271, alturaCard: 72, espaco: 2, avatarSize: 36, nomeSize: 13, nomeOffsetY: 6,
-        opacidade: 79, fonte: "'Fredoka', 'Outfit', sans-serif", mostrarAura: true, estiloAura: 'classica',
-        corTop1: '#fbbf24', corTop2: '#94a3b8', corTop3: '#c2652d', corNeon: '#fde047', corTexto: '#f8fafc', corValor: '#fde68a'
-      }
+      likes: { quantidade: 10, largura: 271, alturaCard: 72, espaco: 2, avatarSize: 36, nomeSize: 13, nomeOffsetY: 6, opacidade: 79, fonte: "'Fredoka', 'Outfit', sans-serif", mostrarAura: true, estiloAura: 'classica', corTop1: '#fbbf24', corTop2: '#94a3b8', corTop3: '#c2652d', corNeon: '#ff2e93', corTexto: '#f8fafc', corValor: '#ffffff' },
+      coins: { quantidade: 10, largura: 271, alturaCard: 72, espaco: 2, avatarSize: 36, nomeSize: 13, nomeOffsetY: 6, opacidade: 79, fonte: "'Fredoka', 'Outfit', sans-serif", mostrarAura: true, estiloAura: 'classica', corTop1: '#fbbf24', corTop2: '#94a3b8', corTop3: '#c2652d', corNeon: '#fde047', corTexto: '#f8fafc', corValor: '#fde68a' }
     };
-
     const PRESETS_TOPS = {
       padrao:    { ...CFG_TOPS_PADRAO.likes },
       minecraft: { quantidade: 10, largura: 296, alturaCard: 46, espaco: 6, avatarSize: 34, nomeSize: 12.5, nomeOffsetY: 0, opacidade: 92, fonte: "'Silkscreen', monospace", mostrarAura: true, estiloAura: 'pixel', corTop1: '#4ade80', corTop2: '#64748b', corTop3: '#b45309', corNeon: '#22c55e', corTexto: '#ecfdf5', corValor: '#86efac' },
@@ -1871,23 +1917,16 @@
       }
     } catch (e) {}
 
-    function salvarConfigTopsLocal() {
-      try { localStorage.setItem(CHAVE_CFG_TOPS, JSON.stringify(configTops)); } catch (e) {}
-    }
-
+    function salvarConfigTopsLocal() { try { localStorage.setItem(CHAVE_CFG_TOPS, JSON.stringify(configTops)); } catch (e) {} }
     function agendarEnvioConfigTops() {
       if (timerEnvioConfigTops) clearTimeout(timerEnvioConfigTops);
-      timerEnvioConfigTops = setTimeout(() => {
-        enviarEvento({ tipo: 'atualizar_config_tops', config: configTops });
-        timerEnvioConfigTops = null;
-      }, 60);
+      timerEnvioConfigTops = setTimeout(() => { enviarEvento({ tipo: 'atualizar_config_tops', config: configTops }); timerEnvioConfigTops = null; }, 60);
     }
 
     function preencherControlesConfigTops() {
       const c = configTops[alvoCfgTops];
       const auraAtiva = c.mostrarAura !== false;
       const estiloAura = auraAtiva ? (c.estiloAura || 'classica') : 'nenhuma';
-
       document.getElementById('top-cfg-fonte').value = c.fonte || CFG_TOPS_PADRAO.likes.fonte;
       document.getElementById('top-cfg-estilo-aura').value = estiloAura;
       document.getElementById('top-cfg-opacidade').value = c.opacidade ?? 79;
@@ -1905,7 +1944,6 @@
       document.getElementById('top-cfg-cor-neon').value = c.corNeon || '#ff2e93';
       document.getElementById('top-cfg-cor-texto').value = c.corTexto || '#f8fafc';
       document.getElementById('top-cfg-cor-valor').value = c.corValor || '#ffffff';
-
       document.getElementById('lbl-top-opacidade').textContent = `${c.opacidade ?? 79}%`;
       document.getElementById('lbl-top-qtd').textContent = `Top ${c.quantidade ?? 10}`;
       document.getElementById('lbl-top-largura').textContent = `${c.largura ?? 271}px`;
@@ -1915,8 +1953,7 @@
       document.getElementById('lbl-top-nome-tam').textContent = `${c.nomeSize ?? 13}px`;
       const nomeY = Number(c.nomeOffsetY ?? 6);
       document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}${nomeY}px`;
-      const rotuloAlvo = alvoCfgTops === 'coins' ? 'Top Coins' : 'Top Curtidas';
-      document.getElementById('aviso-cfg-tops').innerHTML = `Editando: <strong>${rotuloAlvo}</strong>`;
+      document.getElementById('aviso-cfg-tops').innerHTML = `Editando: <strong>${alvoCfgTops === 'coins' ? 'Top Coins' : 'Top Curtidas'}</strong>`;
     }
 
     function selecionarAlvoConfigTops(alvo) {
@@ -1926,25 +1963,14 @@
       preencherControlesConfigTops();
     }
 
-    function enviarConfigTopsParaPreviews() {
-      enviarConfigTopsParaFrame('likes');
-      enviarConfigTopsParaFrame('coins');
-    }
+    function enviarConfigTopsParaPreviews() { enviarConfigTopsParaFrame('likes'); enviarConfigTopsParaFrame('coins'); }
 
     function aplicarPresetTop(nome) {
       const preset = PRESETS_TOPS[nome];
       if (!preset) return;
-      const aplicarNosDois = document.getElementById('top-cfg-ambos').checked;
-      if (aplicarNosDois) {
-        configTops.likes = { ...preset };
-        configTops.coins = { ...preset };
-      } else {
-        configTops[alvoCfgTops] = { ...preset };
-      }
-      preencherControlesConfigTops();
-      salvarConfigTopsLocal();
-      enviarConfigTopsParaPreviews();
-      agendarEnvioConfigTops();
+      if (document.getElementById('top-cfg-ambos').checked) { configTops.likes = { ...preset }; configTops.coins = { ...preset }; }
+      else configTops[alvoCfgTops] = { ...preset };
+      preencherControlesConfigTops(); salvarConfigTopsLocal(); enviarConfigTopsParaPreviews(); agendarEnvioConfigTops();
     }
 
     function aoAlterarEstiloAuraTops() {
@@ -1983,37 +2009,22 @@
         corTexto: document.getElementById('top-cfg-cor-texto').value,
         corValor: document.getElementById('top-cfg-cor-valor').value
       };
-      if (document.getElementById('top-cfg-ambos').checked) {
-        configTops.likes = { ...novo };
-        configTops.coins = { ...novo };
-      } else {
-        configTops[alvoCfgTops] = { ...novo };
-      }
-
-      preencherControlesConfigTops();
-      salvarConfigTopsLocal();
-      enviarConfigTopsParaPreviews();
-      agendarEnvioConfigTops();
+      if (document.getElementById('top-cfg-ambos').checked) { configTops.likes = { ...novo }; configTops.coins = { ...novo }; }
+      else configTops[alvoCfgTops] = { ...novo };
+      preencherControlesConfigTops(); salvarConfigTopsLocal(); enviarConfigTopsParaPreviews(); agendarEnvioConfigTops();
     }
 
     function restaurarConfigTopsPadrao() {
-      const aplicarNosDois = document.getElementById('top-cfg-ambos').checked;
-      if (aplicarNosDois) configTops = JSON.parse(JSON.stringify(CFG_TOPS_PADRAO));
+      if (document.getElementById('top-cfg-ambos').checked) configTops = JSON.parse(JSON.stringify(CFG_TOPS_PADRAO));
       else configTops[alvoCfgTops] = { ...CFG_TOPS_PADRAO[alvoCfgTops] };
-      preencherControlesConfigTops();
-      salvarConfigTopsLocal();
-      enviarConfigTopsParaPreviews();
+      preencherControlesConfigTops(); salvarConfigTopsLocal(); enviarConfigTopsParaPreviews();
       enviarEvento({ tipo: 'atualizar_config_tops', config: configTops });
-      registrarLog('Configuração visual dos Tops restaurada para o padrão.');
     }
 
     function testarAmbosTops() {
       const acabouDeCarregar = !previewsTopsCarregadas;
       if (acabouDeCarregar) {
-        testePendenteTops.likes = true;
-        testePendenteTops.coins = true;
-        testePendenteTops.combo = true;
-        testePendenteTops.gift = true;
+        testePendenteTops.likes = true; testePendenteTops.coins = true; testePendenteTops.combo = true; testePendenteTops.gift = true;
       }
       garantirPreviewsTops();
       if (!acabouDeCarregar) {
@@ -2023,7 +2034,6 @@
         postarParaPreviewTop('gift', { tipo: 'testar_tops' });
       }
       enviarEvento({ tipo: 'testar_tops' });
-      registrarLog('Teste de animação disparado nos overlays (Curtidas, Coins, Combo e Top Gift).');
     }
     preencherControlesConfigTops();
 
@@ -2062,24 +2072,19 @@
       janelaOverlayRef = window.open(url, '_blank');
       try { localStorage.setItem(CHAVE_OVERLAY_ABERTO, String(Date.now())); } catch (e) {}
       setarEstadoPreview(true);
-      registrarLog('Overlay aberto: prévia interna pausada.');
     }
 
     function reativarPreviewManual() {
       try { localStorage.removeItem(CHAVE_OVERLAY_ABERTO); } catch (e) {}
       janelaOverlayRef = null;
       setarEstadoPreview(false);
-      registrarLog('Prévia interna reativada.');
     }
 
     if (previewIframe) {
       let jaEstavaAberto = false;
       try { jaEstavaAberto = Boolean(localStorage.getItem(CHAVE_OVERLAY_ABERTO)); } catch (e) {}
       if (jaEstavaAberto) setarEstadoPreview(true);
-      else {
-        setarEstadoPreview(false);
-        previewIframe.src = urlPreviewSeca;
-      }
+      else { setarEstadoPreview(false); previewIframe.src = urlPreviewSeca; }
     }
 
     setInterval(() => {
@@ -2095,15 +2100,8 @@
 
     function conectarWebSocket() {
       if (timerReconexao) { clearTimeout(timerReconexao); timerReconexao = null; }
-      if (ws) {
-        ws.onopen = null;
-        ws.onmessage = null;
-        ws.onerror = null;
-        ws.onclose = null;
-        try { ws.close(); } catch (e) {}
-      }
+      if (ws) { ws.onopen = null; ws.onmessage = null; ws.onerror = null; ws.onclose = null; try { ws.close(); } catch (e) {} }
       ws = new WebSocket(urlWs);
-
       ws.onopen = () => {
         jaLogouDesconexao = false;
         statusServidor.textContent = 'Servidor: Conectado';
@@ -2111,11 +2109,8 @@
         registrarLog('Conectado ao servidor.');
         enviarConfigSom();
         if (timerPing) clearInterval(timerPing);
-        timerPing = setInterval(() => {
-          if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' }));
-        }, 25000);
+        timerPing = setInterval(() => { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'ping' })); }, 25000);
       };
-
       ws.onclose = () => {
         if (timerPing) { clearInterval(timerPing); timerPing = null; }
         statusServidor.textContent = 'Servidor: Reconectando...';
@@ -2125,44 +2120,20 @@
         if (!jaLogouDesconexao) { registrarLog('Conexão perdida. Reconectando...'); jaLogouDesconexao = true; }
         timerReconexao = setTimeout(conectarWebSocket, 3000);
       };
-
       ws.onerror = () => { if (ws && ws.readyState === WebSocket.OPEN) ws.close(); };
-
       ws.onmessage = (evento) => {
         try {
           const dados = JSON.parse(evento.data);
           if (dados.tipo === 'pong') return;
-          if (dados.tipo === 'save_status') {
-            registrarLog(
-              dados.ok && dados.salvoEm
-                ? `Save sincronizado (${new Date(dados.salvoEm).toLocaleTimeString('pt-BR')})`
-                : (dados.erro ? `Falha no save: ${dados.erro}` : 'Aguardando primeiro save.')
-            );
-            return;
-          }
-          if (dados.tipo === 'lista_presentes') {
-            todosPresentes = Object.values(dados.presentes || {});
-            atualizarContadoresAbas();
-            renderizarPresentes();
-            popularSelectGiftsAcoes();
-          }
-          if (dados.tipo === 'lista_acoes') {
-            acoesCache = Array.isArray(dados.acoes) ? dados.acoes : [];
-            renderizarListaAcoes();
-            renderizarTelasAcoes();
-          }
-          if (dados.tipo === 'estado_telas_acoes') {
-            statusTelasAcoes = dados.telas || {};
-            renderizarTelasAcoes();
-          }
+          if (dados.tipo === 'lista_presentes') { todosPresentes = Object.values(dados.presentes || {}); atualizarContadoresAbas(); renderizarPresentes(); popularSelectGiftsAcoes(); }
+          if (dados.tipo === 'lista_acoes') { acoesCache = Array.isArray(dados.acoes) ? dados.acoes : []; renderizarListaAcoes(); renderizarTelasAcoes(); }
+          if (dados.tipo === 'estado_telas_acoes') { statusTelasAcoes = dados.telas || {}; renderizarTelasAcoes(); }
           if (dados.tipo === 'estilo_timer') aplicarEstiloNosControles(dados.estilo);
           if (dados.tipo === 'regras_tempo') aplicarRegrasNosControles(dados.regras);
           if (dados.tipo === 'config_tops' && dados.config) {
             if (dados.config.likes) configTops.likes = { ...CFG_TOPS_PADRAO.likes, ...dados.config.likes };
             if (dados.config.coins) configTops.coins = { ...CFG_TOPS_PADRAO.coins, ...dados.config.coins };
-            preencherControlesConfigTops();
-            salvarConfigTopsLocal();
-            enviarConfigTopsParaPreviews();
+            preencherControlesConfigTops(); salvarConfigTopsLocal(); enviarConfigTopsParaPreviews();
           }
           if (dados.tipo === 'estado_cronometro' && dados.cronometro) {
             if (typeof dados.cronometro.modoInfinito === 'boolean') {
@@ -2186,17 +2157,16 @@
             else chatLiveEl.textContent = 'Aguardando mensagens do chat...';
           }
           if (dados.tipo === 'chat') adicionarChat(dados.usuario, dados.comentario);
-          if (dados.tipo === 'seguidor' && !dados.simulado) registrarLog(`Seguidor: ${dados.usuario}${dados.cronometroTravado ? ' (cronômetro travado em 00:00)' : ` (+${formatarSeg(dados.segundos ?? regrasTempo.segundosPorSeguidor)})`}`);
+          if (dados.tipo === 'seguidor' && !dados.simulado) registrarLog(`Seguidor: ${dados.usuario}${dados.cronometroTravado ? ' (travado em 00:00)' : ` (+${formatarSeg(dados.segundos ?? regrasTempo.segundosPorSeguidor)})`}`);
           if (dados.tipo === 'presente') registrarLog(`Presente: ${dados.usuario} → ${dados.quantidade}x ${dados.presente}${dados.cronometroTravado ? ' (travado em 00:00)' : ` (+${formatarSeg(dados.segundos)})`}`);
-        } catch (err) {
-          console.error('Erro ao processar mensagem do servidor:', err);
-        }
+        } catch (err) { console.error('Erro ao processar mensagem do servidor:', err); }
       };
     }
 
     conectarWebSocket();
     renderizarTelasAcoes();
     renderizarListaAcoes();
+    renderizarOverlaysNovos();
 
     function atualizarContadoresAbas() {
       document.getElementById('aba-popular').textContent = `Populares (${todosPresentes.filter((p) => p.categoria === 'popular').length})`;
