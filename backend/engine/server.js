@@ -1,4 +1,4 @@
-const http = require('http');
+﻿const http = require('http');
 const WebSocket = require('ws');
 const fs = require('fs');
 const path = require('path');
@@ -52,6 +52,11 @@ const sessoes = new Map();
 const salas = new Map();
 const timersSaveSala = new Map();
 const timersBroadcastLikes = new Map();
+
+function numeroFinito(valor, fallback = 0) {
+  const n = Number(valor);
+  return Number.isFinite(n) ? n : fallback;
+}
 
 function agendarBroadcastLikes(sala, intervaloMs = 150) {
   if (timersBroadcastLikes.has(sala.id)) return;
@@ -184,7 +189,7 @@ function normalizarIconeLocal(iconeBruto) {
 function montarPayloadCronometro(sala) {
   const c = sala?.cronometro || {};
   return {
-    segundos: Number.isFinite(Number(c.segundos)) ? Math.max(0, Number(c.segundos)) : TEMPO_PADRAO_SEGUNDOS,
+    segundos: Math.max(0, numeroFinito(c.segundos, TEMPO_PADRAO_SEGUNDOS)),
     travado: Boolean(c.travado),
     modoInfinito: Boolean(c.modoInfinito),
     pausado: Boolean(c.pausado)
@@ -316,7 +321,6 @@ function normalizarAcao(raw) {
     comboFinalOnly: Boolean(a.comboFinalOnly),
     atalhoTeclado: String(a.atalhoTeclado || '').trim().toUpperCase().slice(0, 32),
 
-    // Gatilho
     gatilhoTipo,
     giftId: String(a.giftId || '').trim(),
     giftNome: String(a.giftNome || '').trim(),
@@ -325,7 +329,6 @@ function normalizarAcao(raw) {
     palavraChave: String(a.palavraChave || '').trim().slice(0, 80),
     modoPalavra: a.modoPalavra === 'exato' ? 'exato' : 'contem',
 
-    // Efeitos (sem texto na tela e sem TTS)
     tipoMidia: ['imagem', 'gif', 'video'].includes(String(a.tipoMidia || '').toLowerCase())
       ? String(a.tipoMidia).toLowerCase()
       : 'imagem',
@@ -363,7 +366,7 @@ function salvarEstadoSalaAgora(sala) {
       usuarioAtual: sala.usuarioAtual || '',
       atualizadoEm: salvoEm,
       cronometro: montarPayloadCronometro(sala),
-      acumuladorDecimal: sala.acumuladorDecimal,
+      acumuladorDecimal: numeroFinito(sala.acumuladorDecimal, 0),
       regrasTempo: sala.regrasTempo,
       estiloTimer: sala.estiloTimer,
       configTops: sala.configTops,
@@ -538,14 +541,12 @@ function obterSala(salaId) {
       statsLive: statsBase,
       chatHistorico: [],
       cronometro: {
-        segundos: Number.isFinite(Number(salvo?.cronometro?.segundos))
-          ? Math.max(0, Number(salvo.cronometro.segundos))
-          : TEMPO_PADRAO_SEGUNDOS,
+        segundos: Math.max(0, numeroFinito(salvo?.cronometro?.segundos, TEMPO_PADRAO_SEGUNDOS)),
         travado: Boolean(salvo?.cronometro?.travado),
         modoInfinito: Boolean(salvo?.cronometro?.modoInfinito),
         pausado: Boolean(salvo?.cronometro?.pausado)
       },
-      acumuladorDecimal: Number(salvo?.acumuladorDecimal) || 0,
+      acumuladorDecimal: Math.max(0, numeroFinito(salvo?.acumuladorDecimal, 0)),
       regrasTempo: { ...criarRegrasTempoPadrao(), ...(salvo?.regrasTempo || {}) },
       timerResgate: null,
       resgateAtivo: false,
@@ -642,16 +643,19 @@ function limparCacheCombos(sala) {
 }
 
 function somarSegundosComFracao(sala, valor) {
-  const num = Number(valor) || 0;
-  if (num <= 0) return 0;
+  const num = Number(valor);
+  if (!Number.isFinite(num) || num <= 0) return 0;
 
-  sala.acumuladorDecimal += num;
-  const inteiros = Math.floor(sala.acumuladorDecimal + 1e-9);
+  const baseAcum = Math.max(0, numeroFinito(sala.acumuladorDecimal, 0));
+  const totalAcum = Number((baseAcum + num).toFixed(6));
+  const inteiros = Math.floor(totalAcum + 1e-9);
   if (inteiros > 0) {
-    sala.acumuladorDecimal = Math.max(0, sala.acumuladorDecimal - inteiros);
-    sala.cronometro.segundos += inteiros;
+    sala.acumuladorDecimal = Math.max(0, Number((totalAcum - inteiros).toFixed(6)));
+    sala.cronometro.segundos = Math.max(0, numeroFinito(sala.cronometro.segundos, 0) + inteiros);
+  } else {
+    sala.acumuladorDecimal = totalAcum;
   }
-  return num;
+  return inteiros;
 }
 
 function registrarRecente(sala, tipo, texto) {
@@ -850,37 +854,50 @@ function buscarGiftLocal(nomeOuId) {
 }
 
 function aplicarComandoCronometro(sala, dados) {
-  if (dados.acao === 'pausar') {
+  const acao = String(dados?.acao || '').trim();
+
+  if (acao === 'pausar') {
     pararResgateInfinito(sala);
     sala.cronometro.pausado = true;
     enviarEstadoCronometro(sala);
-  } else if (dados.acao === 'continuar') {
+    enviarParaSala(sala, { tipo: 'comando_cronometro', acao: 'pausar' });
+  } else if (acao === 'continuar') {
     sala.cronometro.pausado = false;
     enviarEstadoCronometro(sala);
-  } else if (dados.acao === 'zerar') {
+    enviarParaSala(sala, { tipo: 'comando_cronometro', acao: 'continuar' });
+  } else if (acao === 'zerar') {
     pararResgateInfinito(sala);
     sala.cronometro.segundos = 0;
     sala.cronometro.travado = !sala.cronometro.modoInfinito;
     sala.acumuladorDecimal = 0;
     enviarEstadoCronometro(sala);
-  } else if (dados.acao === 'redefinir') {
+    enviarParaSala(sala, { tipo: 'comando_cronometro', acao: 'zerar', segundos: 0 });
+  } else if (acao === 'redefinir') {
     pararResgateInfinito(sala);
-    const novo = Math.max(0, Math.round(Number(dados.segundos) || 0));
+    const bruto = Number(dados.segundos);
+    const novo = Number.isFinite(bruto) && bruto >= 0 ? Math.round(bruto) : TEMPO_PADRAO_SEGUNDOS;
     sala.cronometro.segundos = novo;
     sala.cronometro.travado = novo === 0 && !sala.cronometro.modoInfinito;
     sala.cronometro.pausado = false;
     sala.acumuladorDecimal = 0;
     enviarEstadoCronometro(sala);
-  } else if (dados.acao === 'ajustar') {
+    enviarParaSala(sala, { tipo: 'comando_cronometro', acao: 'redefinir', segundos: novo });
+  } else if (acao === 'ajustar') {
     pararResgateInfinito(sala);
-    const delta = Math.round(Number(dados.delta) || 0);
-    sala.cronometro.segundos = Math.max(0, sala.cronometro.segundos + delta);
-    if (sala.cronometro.segundos > 0) sala.cronometro.travado = false;
-    else if (!sala.cronometro.modoInfinito) sala.cronometro.travado = true;
+    const delta = Math.round(numeroFinito(dados.delta, 0));
+    const atual = Math.max(0, numeroFinito(sala.cronometro.segundos, 0));
+    const proximo = Math.max(0, atual + delta);
+    sala.cronometro.segundos = proximo;
+    if (proximo > 0) {
+      sala.cronometro.travado = false;
+    } else if (!sala.cronometro.modoInfinito) {
+      sala.cronometro.travado = true;
+      sala.acumuladorDecimal = 0;
+    }
     enviarEstadoCronometro(sala);
+    enviarParaSala(sala, { tipo: 'comando_cronometro', acao: 'ajustar', delta, segundos: proximo });
   }
 
-  enviarParaSala(sala, { tipo: 'comando_cronometro', ...dados });
   agendarSaveSala(sala);
 }
 
@@ -943,7 +960,7 @@ function processarEventoGift(sala, data) {
   const iconeLocal = local && local.icone ? normalizarIconeLocal(local.icone) : '';
   const icone = iconeLocal || avatar;
 
-  const multMoeda = Math.max(0, Number(sala.regrasTempo.segundosPorMoeda) || 0);
+  const multMoeda = Math.max(0, numeroFinito(sala.regrasTempo.segundosPorMoeda, 1));
   const baseMoedasLocal = local ? Number(local.moedas ?? local.coins ?? local.segundos) : NaN;
   const moedasLiveValida = diamantesUnidade > 0 ? diamantesUnidade : NaN;
 
@@ -1120,7 +1137,7 @@ async function conectarLive(sala, usuarioInput) {
       enviarStats(sala);
 
       const estaTravado = sala.cronometro.travado && !sala.cronometro.modoInfinito;
-      const segsSeguidor = estaTravado ? 0 : Math.max(0, Number(sala.regrasTempo.segundosPorSeguidor) || 0);
+      const segsSeguidor = estaTravado ? 0 : Math.max(0, numeroFinito(sala.regrasTempo.segundosPorSeguidor, 1));
       if (!estaTravado && segsSeguidor > 0) {
         somarSegundosComFracao(sala, segsSeguidor);
         enviarEstadoCronometro(sala);
@@ -1539,6 +1556,7 @@ wss.on('connection', (ws, req) => {
   ws.on('message', (mensagem) => {
     try {
       const dados = JSON.parse(mensagem.toString());
+      if (!dados || typeof dados !== 'object') return;
 
       if (dados.tipo === 'ping') {
         if (ws.readyState === WebSocket.OPEN) {
@@ -1736,10 +1754,10 @@ wss.on('connection', (ws, req) => {
       if (dados.tipo === 'atualizar_regras_tempo' && dados.regras) {
         const segMoeda = Number(dados.regras.segundosPorMoeda);
         const segSeg = Number(dados.regras.segundosPorSeguidor);
-        if (!Number.isNaN(segMoeda) && segMoeda >= 0) {
+        if (Number.isFinite(segMoeda) && segMoeda >= 0) {
           sala.regrasTempo.segundosPorMoeda = Number(segMoeda.toFixed(2));
         }
-        if (!Number.isNaN(segSeg) && segSeg >= 0) {
+        if (Number.isFinite(segSeg) && segSeg >= 0) {
           sala.regrasTempo.segundosPorSeguidor = Number(segSeg.toFixed(2));
         }
         enviarRegrasTempo(sala);
@@ -1752,7 +1770,7 @@ wss.on('connection', (ws, req) => {
         if (sala.cronometro.modoInfinito) sala.cronometro.travado = false;
         else pararResgateInfinito(sala);
         enviarEstadoCronometro(sala);
-        enviarParaSala(sala, dados);
+        enviarParaSala(sala, { tipo: 'alternar_modo_infinito', ativo: sala.cronometro.modoInfinito });
         agendarSaveSala(sala);
         return;
       }
@@ -1769,6 +1787,7 @@ wss.on('connection', (ws, req) => {
           pararResgateInfinito(sala);
           sala.cronometro.segundos = 0;
           sala.cronometro.travado = true;
+          sala.acumuladorDecimal = 0;
           enviarEstadoCronometro(sala);
           agendarSaveSala(sala);
         }
@@ -1782,12 +1801,12 @@ wss.on('connection', (ws, req) => {
 
       if (dados.tipo === 'resetar_cronometro') {
         pararResgateInfinito(sala);
-        sala.cronometro.segundos = Number(dados.segundos) > 0 ? Number(dados.segundos) : TEMPO_PADRAO_SEGUNDOS;
+        const segs = Number(dados.segundos);
+        sala.cronometro.segundos = Number.isFinite(segs) && segs > 0 ? Math.round(segs) : TEMPO_PADRAO_SEGUNDOS;
         sala.cronometro.travado = false;
         sala.cronometro.pausado = false;
         sala.acumuladorDecimal = 0;
         enviarEstadoCronometro(sala);
-        enviarParaSala(sala, dados);
         agendarSaveSala(sala);
         return;
       }
@@ -1795,13 +1814,12 @@ wss.on('connection', (ws, req) => {
       if (dados.tipo === 'definir_cronometro') {
         pararResgateInfinito(sala);
         const seg = Number(dados.segundos);
-        if (!Number.isNaN(seg) && seg >= 0) {
-          sala.cronometro.segundos = seg;
-          sala.cronometro.travado = seg === 0 && !sala.cronometro.modoInfinito;
+        if (Number.isFinite(seg) && seg >= 0) {
+          sala.cronometro.segundos = Math.round(seg);
+          sala.cronometro.travado = sala.cronometro.segundos === 0 && !sala.cronometro.modoInfinito;
           sala.acumuladorDecimal = 0;
           enviarEstadoCronometro(sala);
         }
-        enviarParaSala(sala, dados);
         agendarSaveSala(sala);
         return;
       }
@@ -1811,14 +1829,20 @@ wss.on('connection', (ws, req) => {
       if (dados.tipo === 'presente') {
         if (sala.resgateAtivo) pararResgateInfinito(sala);
         const qtd = Math.max(1, Number(dados.quantidade) || 1);
-        const moedas = Math.max(0, Number(dados.moedas ?? dados.segundos) || 0);
+        const multMoeda = Math.max(0, numeroFinito(sala.regrasTempo.segundosPorMoeda, 1));
+        const moedasInformadas = Number(dados.moedas);
+        const moedas = Number.isFinite(moedasInformadas) && moedasInformadas > 0
+          ? Math.round(moedasInformadas)
+          : qtd;
+
         sala.statsLive.presentes += qtd;
         sala.statsLive.diamantes += moedas;
         registrarTopPresente(sala, dados.usuario || 'Alguém', dados.avatar || '', moedas, qtd);
+
         const moedasUnit = qtd > 0 ? moedas / qtd : moedas;
         const iconeTopGift = normalizarIconeLocal(dados.icone);
         registrarTopGift(sala, dados.usuario || 'Alguém', dados.avatar || '', dados.presente || 'Presente', iconeTopGift || '', moedasUnit);
-        dados.moedasUnit = moedasUnit;
+
         if (qtd >= 2) {
           registrarTopCombo(
             sala,
@@ -1832,19 +1856,36 @@ wss.on('connection', (ws, req) => {
             true
           );
         }
+
+        let segsEsperados = 0;
         if (estaTravado) {
-          dados.segundos = 0;
-          dados.cronometroTravado = true;
+          segsEsperados = 0;
         } else {
-          somarSegundosComFracao(sala, Number(dados.segundos) || 0);
+          segsEsperados = Math.max(0, Math.round(moedas * multMoeda));
+          if (segsEsperados > 0) somarSegundosComFracao(sala, segsEsperados);
         }
-        dados.icone = iconeTopGift || String(dados.avatar || '');
-        dados.combo = qtd;
-        dados.semIconeBase = !iconeTopGift;
+
         enviarStats(sala);
         enviarTops(sala);
         enviarEstadoCronometro(sala);
         agendarSaveSala(sala);
+
+        enviarParaSala(sala, {
+          tipo: 'presente',
+          usuario: String(dados.usuario || 'Alguém'),
+          avatar: String(dados.avatar || ''),
+          icone: iconeTopGift || String(dados.avatar || ''),
+          presente: String(dados.presente || 'Presente'),
+          quantidade: qtd,
+          combo: qtd,
+          moedas,
+          moedasUnit,
+          segundos: segsEsperados,
+          semIconeBase: !iconeTopGift,
+          prioridadeReal: true,
+          cronometroTravado: estaTravado
+        });
+
         acionarGatilhosAcoes(sala, 'gift', {
           usuario: dados.usuario || 'Alguém',
           giftId: dados.giftId || '',
@@ -1854,26 +1895,32 @@ wss.on('connection', (ws, req) => {
           moedasUnit,
           finalizado: true
         });
+        return;
       }
 
       if (dados.tipo === 'seguidor') {
         if (sala.resgateAtivo && !dados.simulado) pararResgateInfinito(sala);
+        let segs = 0;
         if (estaTravado) {
-          dados.segundos = 0;
-          dados.cronometroTravado = true;
+          segs = 0;
         } else if (!dados.simulado) {
-          const segs = Number(dados.segundos ?? sala.regrasTempo.segundosPorSeguidor) || 0;
-          dados.segundos = segs;
-          somarSegundosComFracao(sala, segs);
+          segs = Math.max(0, Math.round(numeroFinito(sala.regrasTempo.segundosPorSeguidor, 1)));
+          if (segs > 0) somarSegundosComFracao(sala, segs);
         }
         enviarEstadoCronometro(sala);
         if (!dados.simulado) {
+          enviarParaSala(sala, {
+            tipo: 'seguidor',
+            usuario: String(dados.usuario || 'Seguidor'),
+            avatar: String(dados.avatar || ''),
+            segundos: segs,
+            prioridadeReal: true,
+            cronometroTravado: estaTravado
+          });
           agendarSaveSala(sala);
           acionarGatilhosAcoes(sala, 'follow', { usuario: dados.usuario || 'Seguidor', qtd: 1 });
         }
       }
-
-      enviarParaSala(sala, dados);
     } catch (e) {
       console.error('Mensagem inválida recebida:', e.message);
     }
