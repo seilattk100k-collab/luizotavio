@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Ações — SL Infinite (1080×1920)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sl-neon: #ff2e93;
+      --sl-ouro: #fbbf24;
+      --sl-ouro-claro: #fde047;
+      --sl-texto: #f8fafc;
+      --sl-fundo: rgba(15, 17, 30, 0.84);
+      --sl-borda: rgba(255, 46, 147, 0.58);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: 'Fredoka', 'Outfit', sans-serif;
+      color: var(--sl-texto);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Palco vertical 1080×1920 que se ajusta sem cortar em qualquer janela */
+    .palco {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 1080px;
+      max-height: 1920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 48px;
+      pointer-events: none;
+    }
+
+    .acao-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 920px;
+      opacity: 0;
+      transform: scale(0.86) translateY(28px);
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .acao-box.visivel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .acao-box.saindo {
+      opacity: 0;
+      transform: scale(0.92) translateY(-18px);
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .midia-wrap {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      max-width: 900px;
+      max-height: 980px;
+      border-radius: 28px;
+      overflow: hidden;
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.65));
+    }
+
+    .midia-wrap.ativa {
+      display: flex;
+    }
+
+    .midia-wrap img,
+    .midia-wrap video {
+      max-width: 100%;
+      max-height: 980px;
+      object-fit: contain;
+      display: block;
+      border-radius: 24px;
+    }
+
+    .texto-card {
+      display: none;
+      width: fit-content;
+      max-width: 920px;
+      padding: 24px 38px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(30, 24, 42, 0.90) 0%, var(--sl-fundo) 100%);
+      border: 2px solid var(--sl-borda);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(255, 46, 147, 0.28);
+      text-align: center;
+    }
+
+    .texto-card.ativo {
+      display: block;
+    }
+
+    .texto-titulo {
+      font-family: 'Baloo 2', 'Fredoka', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 46, 147, 0.45);
+      word-break: break-word;
+    }
+
+    .texto-titulo .destaque {
+      color: var(--sl-ouro-claro);
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 16px rgba(251, 191, 36, 0.55);
+    }
+
+    /* Indicador discreto usado só no modo preview (?preview=1) */
+    .badge-preview {
+      display: none;
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(15, 17, 30, 0.85);
+      border: 1.5px solid var(--sl-ouro);
+      color: var(--sl-ouro-claro);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      z-index: 99;
+    }
+
+    body.preview .badge-preview {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="badge-preview" id="badge-preview">TELA 1 • 1080×1920</div>
+
+  <div class="palco">
+    <div class="acao-box" id="acao-box">
+      <div class="midia-wrap" id="midia-wrap"></div>
+      <div class="texto-card" id="texto-card">
+        <div class="texto-titulo" id="texto-titulo"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const salaId = params.get('sala') || 'seila-admin';
+    const telaAtual = Math.max(1, Math.min(10, Number(params.get('tela')) || 1));
+    const isPreview = params.get('preview') === '1';
+
+    if (isPreview) {
+      document.body.classList.add('preview');
+      const badge = document.getElementById('badge-preview');
+      if (badge) badge.textContent = `TELA ${telaAtual} • 1080×1920`;
+    }
+
+    const acaoBox = document.getElementById('acao-box');
+    const midiaWrap = document.getElementById('midia-wrap');
+    const textoCard = document.getElementById('texto-card');
+    const textoTitulo = document.getElementById('texto-titulo');
+
+    const PESO_PRIORIDADE = { alta: 3, normal: 2, baixa: 1 };
+    const fila = [];
+    const acoesCadastradas = new Map(); // id -> ação (para atalhos de teclado)
+    let executando = false;
+    let audioAtual = null;
+    let videoAtual = null;
+    let timerDuracao = null;
+    let timerSaida = null;
+    let resolverAcaoAtual = null;
+
+    function formatarTextoVariaveis(template, ctx = {}) {
+      return String(template || '')
+        .replace(/\{usuario\}/gi, String(ctx.usuario || 'Alguém'))
+        .replace(/\{presente\}/gi, String(ctx.presente || 'Presente'))
+        .replace(/\{qtd\}/gi, String(ctx.qtd ?? ctx.quantidade ?? 1))
+        .replace(/\{moedas\}/gi, String(ctx.moedas ?? 0))
+        .replace(/\{comentario\}/gi, String(ctx.comentario || ''));
+    }
+
+    function aplicarTextoSeguro(elemento, textoBruto, ctx = {}) {
+      elemento.textContent = '';
+      const texto = String(textoBruto || '');
+      const regex = /\{(usuario|presente|qtd|quantidade|moedas|comentario)\}/gi;
+      let ultimoIdx = 0;
+      let match;
+
+      while ((match = regex.exec(texto)) !== null) {
+        if (match.index > ultimoIdx) {
+          elemento.appendChild(document.createTextNode(texto.slice(ultimoIdx, match.index)));
+        }
+        const chave = match[1].toLowerCase();
+        const span = document.createElement('span');
+        span.className = 'destaque';
+        if (chave === 'usuario') span.textContent = String(ctx.usuario || 'Alguém');
+        else if (chave === 'presente') span.textContent = String(ctx.presente || 'Presente');
+        else if (chave === 'qtd' || chave === 'quantidade') span.textContent = String(ctx.qtd ?? ctx.quantidade ?? 1);
+        else if (chave === 'moedas') span.textContent = String(ctx.moedas ?? 0);
+        else if (chave === 'comentario') span.textContent = String(ctx.comentario || '');
+        elemento.appendChild(span);
+        ultimoIdx = regex.lastIndex;
+      }
+
+      if (ultimoIdx < texto.length) {
+        elemento.appendChild(document.createTextNode(texto.slice(ultimoIdx)));
+      }
+    }
+
+    function urlSegura(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s) || s.startsWith('/')) return s;
+      return '';
+    }
+
+    function limparMidiaAtual() {
+      if (timerDuracao) { clearTimeout(timerDuracao); timerDuracao = null; }
+      if (timerSaida) { clearTimeout(timerSaida); timerSaida = null; }
+
+      if (audioAtual) {
+        try { audioAtual.pause(); audioAtual.currentTime = 0; } catch (_) {}
+        audioAtual = null;
+      }
+
+      if (videoAtual) {
+        try { videoAtual.pause(); videoAtual.src = ''; } catch (_) {}
+        videoAtual = null;
+      }
+
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+
+      acaoBox.classList.remove('visivel', 'saindo');
+      midiaWrap.classList.remove('ativa');
+      midiaWrap.textContent = '';
+      textoCard.classList.remove('ativo');
+      textoTitulo.textContent = '';
+    }
+
+    function pararTudoELimparFila() {
+      fila.length = 0;
+      limparMidiaAtual();
+      if (resolverAcaoAtual) {
+        const res = resolverAcaoAtual;
+        resolverAcaoAtual = null;
+        res();
+      }
+      executando = false;
+    }
+
+    function enfileirarAcao(acao, contexto = {}) {
+      if (!acao || typeof acao !== 'object') return;
+      const telaAlvo = Math.max(1, Math.min(10, Number(acao.tela) || 1));
+      if (telaAlvo !== telaAtual) return;
+
+      const prio = String(acao.prioridade || 'normal').toLowerCase();
+      const item = { acao, contexto, peso: PESO_PRIORIDADE[prio] || 2 };
+
+      // Prioridade alta fura a fila na frente dos itens de menor peso
+      if (item.peso > 2) {
+        const idx = fila.findIndex((x) => x.peso < item.peso);
+        if (idx >= 0) fila.splice(idx, 0, item);
+        else fila.push(item);
+      } else {
+        fila.push(item);
+      }
+
+      // Trava anti-caos: impede a fila de crescer infinitamente
+      if (fila.length > 25) fila.length = 25;
+
+      if (!executando) processarFila();
+    }
+
+    function tocarTTS(texto, volume = 1, rate = 1) {
+      return new Promise((resolve) => {
+        if (!texto || !('speechSynthesis' in window)) return resolve();
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(texto);
+          utter.lang = 'pt-BR';
+          utter.volume = Math.max(0, Math.min(1, Number(volume) || 1));
+          utter.rate = Math.max(0.7, Math.min(1.6, Number(rate) || 1));
+          utter.onend = () => resolve();
+          utter.onerror = () => resolve();
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          resolve();
+        }
+      });
+    }
+
+    function executarAcao(acao, ctx) {
+      return new Promise((resolve) => {
+        resolverAcaoAtual = resolve;
+        limparMidiaAtual();
+
+        const duracaoSeg = Math.max(1, Math.min(60, Number(acao.duracaoSeg) || 4));
+        const midiaUrl = urlSegura(acao.midiaUrl);
+        const tipoMidia = String(acao.tipoMidia || '').toLowerCase();
+        const audioUrl = urlSegura(acao.audioUrl);
+        const volumeAudio = Math.max(0, Math.min(1, Number(acao.volumeAudio ?? 100) / 100));
+        const textoTela = String(acao.textoTela || '').trim();
+        const ttsAtivo = Boolean(acao.ttsAtivo && acao.ttsTexto);
+
+        let promessasFim = [];
+        let temVisual = false;
+
+        // Visual (imagem, gif ou vídeo)
+        if (midiaUrl) {
+          temVisual = true;
+          const ehVideo = tipoMidia === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(midiaUrl);
+          if (ehVideo) {
+            const vid = document.createElement('video');
+            vid.src = midiaUrl;
+            vid.autoplay = true;
+            vid.playsInline = true;
+            vid.volume = volumeAudio;
+            vid.muted = Boolean(audioUrl); // se tem áudio separado, silencia vídeo
+            videoAtual = vid;
+            midiaWrap.appendChild(vid);
+            midiaWrap.classList.add('ativa');
+            promessasFim.push(new Promise((resVid) => {
+              vid.onended = () => resVid();
+              vid.onerror = () => resVid();
+              vid.play().catch(() => resVid());
+            }));
+          } else {
+            const img = document.createElement('img');
+            img.src = midiaUrl;
+            img.alt = '';
+            midiaWrap.appendChild(img);
+            midiaWrap.classList.add('ativa');
+          }
+        }
+
+        // Texto na tela
+        if (textoTela) {
+          temVisual = true;
+          aplicarTextoSeguro(textoTitulo, textoTela, ctx);
+          textoCard.classList.add('ativo');
+        }
+
+        // Áudio separado (MP3/WAV)
+        if (audioUrl) {
+          const aud = new Audio(audioUrl);
+          aud.volume = volumeAudio;
+          audioAtual = aud;
+          promessasFim.push(new Promise((resAud) => {
+            aud.onended = () => resAud();
+            aud.onerror = () => resAud();
+            aud.play().catch(() => resAud());
+          }));
+        }
+
+        // Voz (TTS)
+        if (ttsAtivo) {
+          const frase = formatarTextoVariaveis(acao.ttsTexto, ctx);
+          promessasFim.push(tocarTTS(frase, acao.ttsVolume ?? 1, acao.ttsVelocidade ?? 1));
+        }
+
+        if (temVisual) {
+          requestAnimationFrame(() => acaoBox.classList.add('visivel'));
+        }
+
+        // Garante duração mínima/máxima configurada
+        const promessaTempo = new Promise((resT) => {
+          timerDuracao = setTimeout(resT, duracaoSeg * 1000);
+        });
+        promessasFim.push(promessaTempo);
+
+        Promise.all(promessasFim).then(() => {
+          if (resolverAcaoAtual !== resolve) return;
+          if (temVisual) {
+            acaoBox.classList.remove('visivel');
+            acaoBox.classList.add('saindo');
+            timerSaida = setTimeout(() => {
+              limparMidiaAtual();
+              resolverAcaoAtual = null;
+              resolve();
+            }, 280);
+          } else {
+            limparMidiaAtual();
+            resolverAcaoAtual = null;
+            resolve();
+          }
+        });
+      });
+    }
+
+    async function processarFila() {
+      if (executando) return;
+      executando = true;
+      while (fila.length > 0) {
+        const proximo = fila.shift();
+        await executarAcao(proximo.acao, proximo.contexto);
+      }
+      executando = false;
+    }
+
+    // Normaliza combinação de teclado (ex: "Ctrl+Shift+1", "F2", "A")
+    function normalizarAtalhoEvento(ev) {
+      const partes = [];
+      if (ev.ctrlKey) partes.push('CTRL');
+      if (ev.altKey) partes.push('ALT');
+      if (ev.shiftKey) partes.push('SHIFT');
+
+      let tecla = String(ev.key || '').toUpperCase();
+      if (tecla === ' ') tecla = 'SPACE';
+      if (['CONTROL', 'ALT', 'SHIFT', 'META'].includes(tecla)) return '';
+      partes.push(tecla);
+      return partes.join('+');
+    }
+
+    function normalizarAtalhoSalvo(atalho) {
+      return String(atalho || '')
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, '');
+    }
+
+    // Disparo por teclado (quando a janela/fonte estiver em foco)
+    window.addEventListener('keydown', (ev) => {
+      if (ev.repeat) return;
+      const combo = normalizarAtalhoEvento(ev);
+      if (!combo) return;
+
+      for (const acao of acoesCadastradas.values()) {
+        if (acao.ativa === false) continue;
+        const salvo = normalizarAtalhoSalvo(acao.atalhoTeclado);
+        if (salvo && salvo === combo) {
+          ev.preventDefault();
+          enfileirarAcao(acao, { usuario: 'Teclado', presente: acao.nome || 'Atalho', qtd: 1 });
+          break;
+        }
+      }
+    });
+
+    function atualizarListaAcoes(lista) {
+      acoesCadastradas.clear();
+      if (!Array.isArray(lista)) return;
+      lista.forEach((a) => {
+        if (a && a.id) acoesCadastradas.set(String(a.id), a);
+      });
+    }
+
+    // Conexão WebSocket com o server.js
+    const isFile = window.location.protocol === 'file:';
+    const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
+    const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
+
+    let ws = null, timerPing = null, timerReconexao = null;
+
+    function conectarWebSocket() {
+      if (timerReconexao) clearTimeout(timerReconexao);
+      if (timerPing) clearInterval(timerPing);
+
+      try {
+        ws = new WebSocket(urlWs);
+      } catch (_) {
+        timerReconexao = setTimeout(conectarWebSocket, 3000);
+        return;
+      }
+
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ tipo: 'tela_acoes_status', tela: telaAtual, online: true }));
+        timerPing = setInterval(() => {
+          if (ws && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ tipo: 'ping' }));
+          }
+        }, 25000);
+      };
+
+      ws.onclose = () => {
+        clearInterval(timerPing);
+        timerReconexao = setTimeout(conectarWebSocket, 3000);
+      };
+
+      ws.onerror = () => {
+        try { ws.close(); } catch (_) {}
+      };
+
+      ws.onmessage = (ev) => {
+        try {
+          const d = JSON.parse(ev.data);
+          if (!d || d.tipo === 'pong') return;
+
+          if (d.tipo === 'lista_acoes' && Array.isArray(d.acoes)) {
+            atualizarListaAcoes(d.acoes);
+            return;
+          }
+
+          if (d.tipo === 'disparar_acao' && d.acao) {
+            enfileirarAcao(d.acao, d.contexto || {});
+            return;
+          }
+
+          if (d.tipo === 'limpar_fila_acoes') {
+            if (!d.tela || Number(d.tela) === telaAtual) {
+              pararTudoELimparFila();
+            }
+          }
+        } catch (err) {
+          console.error('Erro WebSocket Ações:', err);
+        }
+      };
+    }
+
+    // Suporte a teste direto via iframe/postMessage no painel
+    window.addEventListener('message', (ev) => {
+      const d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.tipo === 'disparar_acao' && d.acao) {
+        enfileirarAcao(d.acao, d.contexto || {});
+      } else if (d.tipo === 'limpar_fila_acoes') {
+        pararTudoELimparFila();
+      } else if (d.tipo === 'lista_acoes' && Array.isArray(d.acoes)) {
+        atualizarListaAcoes(d.acoes);
+      }
+    });
+
+    if (isPreview) {
+      enfileirarAcao({
+        tela: telaAtual,
+        duracaoSeg: 4,
+        textoTela: '{usuario} mandou {presente} ({qtd}x)!',
+        prioridade: 'normal'
+      }, { usuario: 'Luiz', presente: 'Rosa', qtd: 5 });
+    }
+
+    conectarWebSocket();
+  </script>
+</body>
+</html>
