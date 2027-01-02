@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 8080;
 
 const pastaRaiz = path.join(__dirname, '..', '..');
+const pastaAssetsAcoes = path.join(pastaRaiz, 'app', 'assets', 'acoes');
 const pastaStorageExterna = process.resourcesPath
   ? path.join(process.resourcesPath, 'storage')
   : path.resolve(pastaRaiz).includes('app.asar')
@@ -324,19 +325,14 @@ function normalizarAcao(raw) {
     palavraChave: String(a.palavraChave || '').trim().slice(0, 80),
     modoPalavra: a.modoPalavra === 'exato' ? 'exato' : 'contem',
 
-    // Efeitos
+    // Efeitos (sem texto na tela e sem TTS)
     tipoMidia: ['imagem', 'gif', 'video'].includes(String(a.tipoMidia || '').toLowerCase())
       ? String(a.tipoMidia).toLowerCase()
       : 'imagem',
     midiaUrl: String(a.midiaUrl || '').trim(),
     audioUrl: String(a.audioUrl || '').trim(),
     volumeAudio: Math.max(0, Math.min(100, Number(a.volumeAudio ?? 100) || 100)),
-    textoTela: String(a.textoTela || '').slice(0, 220),
-    duracaoSeg: Math.max(1, Math.min(60, Number(a.duracaoSeg) || 4)),
-    ttsAtivo: Boolean(a.ttsAtivo),
-    ttsTexto: String(a.ttsTexto || '').slice(0, 260),
-    ttsVolume: Math.max(0, Math.min(1, Number(a.ttsVolume ?? 1) || 1)),
-    ttsVelocidade: Math.max(0.7, Math.min(1.6, Number(a.ttsVelocidade ?? 1) || 1))
+    duracaoSeg: Math.max(1, Math.min(60, Number(a.duracaoSeg) || 4))
   };
 }
 
@@ -586,7 +582,7 @@ function dispararAcaoParaSala(sala, acao, contexto = {}, forcarTeste = false) {
   sala.cooldownsAcoes.set(acao.id, agora);
   enviarParaSala(sala, {
     tipo: 'disparar_acao',
-    acao,
+    acao: normalizarAcao(acao),
     contexto: {
       usuario: contexto.usuario || 'Alguém',
       presente: contexto.presente || '',
@@ -1204,7 +1200,7 @@ function servirArquivoHtml(res, caminho) {
   });
 }
 
-function lerCorpoJson(req) {
+function lerCorpoJson(req, limiteBytes = 1e6) {
   return new Promise((resolve, reject) => {
     let corpo = '';
     let encerrado = false;
@@ -1212,7 +1208,7 @@ function lerCorpoJson(req) {
     req.on('data', (chunk) => {
       if (encerrado) return;
       corpo += chunk.toString();
-      if (corpo.length > 1e6) {
+      if (Buffer.byteLength(corpo, 'utf8') > limiteBytes) {
         encerrado = true;
         reject(new Error('Corpo da requisição muito grande.'));
         req.destroy();
@@ -1233,6 +1229,19 @@ function lerCorpoJson(req) {
     });
   });
 }
+
+const EXTENSOES_UPLOAD_ACAO = {
+  '.png': 'imagem',
+  '.jpg': 'imagem',
+  '.jpeg': 'imagem',
+  '.webp': 'imagem',
+  '.gif': 'gif',
+  '.mp4': 'video',
+  '.webm': 'video',
+  '.mp3': 'audio',
+  '.wav': 'audio',
+  '.ogg': 'audio'
+};
 
 const server = http.createServer(async (req, res) => {
   let url;
@@ -1266,6 +1275,40 @@ const server = http.createServer(async (req, res) => {
       acoes: sala.acoes,
       telasAcoes: obterStatusTelasAcoes(sala)
     });
+  }
+
+  if (req.method === 'POST' && rota === '/api/upload-acao') {
+    try {
+      const body = await lerCorpoJson(req, 35 * 1024 * 1024);
+      const nomeOriginal = String(body.nome || 'arquivo').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const extUpload = path.extname(nomeOriginal).toLowerCase();
+      if (!EXTENSOES_UPLOAD_ACAO[extUpload]) {
+        return responderJson(res, 400, { ok: false, erro: 'Formato não suportado.' });
+      }
+
+      let base64 = String(body.base64 || '');
+      const idxVirgula = base64.indexOf(',');
+      if (idxVirgula >= 0) base64 = base64.slice(idxVirgula + 1);
+      if (!base64) return responderJson(res, 400, { ok: false, erro: 'Arquivo vazio.' });
+
+      const buffer = Buffer.from(base64, 'base64');
+      if (!buffer.length || buffer.length > 30 * 1024 * 1024) {
+        return responderJson(res, 400, { ok: false, erro: 'Arquivo excede 30 MB.' });
+      }
+
+      fs.mkdirSync(pastaAssetsAcoes, { recursive: true });
+      const baseLimpo = path.basename(nomeOriginal, extUpload).slice(0, 40) || 'midia';
+      const nomeFinal = `${Date.now()}-${gerarIdCurto()}-${baseLimpo}${extUpload}`;
+      fs.writeFileSync(path.join(pastaAssetsAcoes, nomeFinal), buffer);
+
+      return responderJson(res, 200, {
+        ok: true,
+        url: `/assets/acoes/${nomeFinal}`,
+        categoria: EXTENSOES_UPLOAD_ACAO[extUpload]
+      });
+    } catch (erro) {
+      return responderJson(res, 400, { ok: false, erro: erro.message || 'Falha no upload.' });
+    }
   }
 
   if (req.method === 'GET' && (rota === '/' || rota === '/login')) return servirArquivoHtml(res, caminhoLogin);
@@ -1384,6 +1427,7 @@ const server = http.createServer(async (req, res) => {
     '.json': 'application/json; charset=utf-8',
     '.mp3': 'audio/mpeg',
     '.wav': 'audio/wav',
+    '.ogg': 'audio/ogg',
     '.mp4': 'video/mp4',
     '.webm': 'video/webm'
   };

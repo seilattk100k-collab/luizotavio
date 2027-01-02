@@ -4,17 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
   <title>Ações — SL Infinite (1080×1920)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sl-neon: #ff2e93;
       --sl-ouro: #fbbf24;
       --sl-ouro-claro: #fde047;
       --sl-texto: #f8fafc;
-      --sl-fundo: rgba(15, 17, 30, 0.84);
-      --sl-borda: rgba(255, 46, 147, 0.58);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +18,7 @@
       height: 100%;
       background: transparent !important;
       overflow: hidden;
-      font-family: 'Fredoka', 'Outfit', sans-serif;
+      font-family: 'Segoe UI', Arial, sans-serif;
       color: var(--sl-texto);
       -webkit-font-smoothing: antialiased;
     }
@@ -50,7 +44,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 28px;
       width: 100%;
       max-width: 920px;
       opacity: 0;
@@ -75,7 +68,7 @@
       align-items: center;
       justify-content: center;
       max-width: 900px;
-      max-height: 980px;
+      max-height: 1480px;
       border-radius: 28px;
       overflow: hidden;
       filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.65));
@@ -88,43 +81,10 @@
     .midia-wrap img,
     .midia-wrap video {
       max-width: 100%;
-      max-height: 980px;
+      max-height: 1480px;
       object-fit: contain;
       display: block;
       border-radius: 24px;
-    }
-
-    .texto-card {
-      display: none;
-      width: fit-content;
-      max-width: 920px;
-      padding: 24px 38px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, rgba(30, 24, 42, 0.90) 0%, var(--sl-fundo) 100%);
-      border: 2px solid var(--sl-borda);
-      box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(255, 46, 147, 0.28);
-      text-align: center;
-    }
-
-    .texto-card.ativo {
-      display: block;
-    }
-
-    .texto-titulo {
-      font-family: 'Baloo 2', 'Fredoka', sans-serif;
-      font-size: 52px;
-      font-weight: 800;
-      line-height: 1.12;
-      color: #ffffff;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 46, 147, 0.45);
-      word-break: break-word;
-    }
-
-    .texto-titulo .destaque {
-      color: var(--sl-ouro-claro);
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 16px rgba(251, 191, 36, 0.55);
     }
 
     /* Indicador discreto usado só no modo preview (?preview=1) */
@@ -156,9 +116,6 @@
   <div class="palco">
     <div class="acao-box" id="acao-box">
       <div class="midia-wrap" id="midia-wrap"></div>
-      <div class="texto-card" id="texto-card">
-        <div class="texto-titulo" id="texto-titulo"></div>
-      </div>
     </div>
   </div>
 
@@ -176,55 +133,16 @@
 
     const acaoBox = document.getElementById('acao-box');
     const midiaWrap = document.getElementById('midia-wrap');
-    const textoCard = document.getElementById('texto-card');
-    const textoTitulo = document.getElementById('texto-titulo');
 
     const PESO_PRIORIDADE = { alta: 3, normal: 2, baixa: 1 };
     const fila = [];
-    const acoesCadastradas = new Map(); // id -> ação (para atalhos de teclado)
+    const acoesCadastradas = new Map();
     let executando = false;
     let audioAtual = null;
     let videoAtual = null;
     let timerDuracao = null;
     let timerSaida = null;
     let resolverAcaoAtual = null;
-
-    function formatarTextoVariaveis(template, ctx = {}) {
-      return String(template || '')
-        .replace(/\{usuario\}/gi, String(ctx.usuario || 'Alguém'))
-        .replace(/\{presente\}/gi, String(ctx.presente || 'Presente'))
-        .replace(/\{qtd\}/gi, String(ctx.qtd ?? ctx.quantidade ?? 1))
-        .replace(/\{moedas\}/gi, String(ctx.moedas ?? 0))
-        .replace(/\{comentario\}/gi, String(ctx.comentario || ''));
-    }
-
-    function aplicarTextoSeguro(elemento, textoBruto, ctx = {}) {
-      elemento.textContent = '';
-      const texto = String(textoBruto || '');
-      const regex = /\{(usuario|presente|qtd|quantidade|moedas|comentario)\}/gi;
-      let ultimoIdx = 0;
-      let match;
-
-      while ((match = regex.exec(texto)) !== null) {
-        if (match.index > ultimoIdx) {
-          elemento.appendChild(document.createTextNode(texto.slice(ultimoIdx, match.index)));
-        }
-        const chave = match[1].toLowerCase();
-        const span = document.createElement('span');
-        span.className = 'destaque';
-        if (chave === 'usuario') span.textContent = String(ctx.usuario || 'Alguém');
-        else if (chave === 'presente') span.textContent = String(ctx.presente || 'Presente');
-        else if (chave === 'qtd' || chave === 'quantidade') span.textContent = String(ctx.qtd ?? ctx.quantidade ?? 1);
-        else if (chave === 'moedas') span.textContent = String(ctx.moedas ?? 0);
-        else if (chave === 'comentario') span.textContent = String(ctx.comentario || '');
-        elemento.appendChild(span);
-        ultimoIdx = regex.lastIndex;
-      }
-
-      if (ultimoIdx < texto.length) {
-        elemento.appendChild(document.createTextNode(texto.slice(ultimoIdx)));
-      }
-    }
 
     function urlSegura(url) {
       const s = String(url || '').trim();
@@ -247,15 +165,9 @@
         videoAtual = null;
       }
 
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (_) {}
-
       acaoBox.classList.remove('visivel', 'saindo');
       midiaWrap.classList.remove('ativa');
       midiaWrap.textContent = '';
-      textoCard.classList.remove('ativo');
-      textoTitulo.textContent = '';
     }
 
     function pararTudoELimparFila() {
@@ -277,7 +189,6 @@
       const prio = String(acao.prioridade || 'normal').toLowerCase();
       const item = { acao, contexto, peso: PESO_PRIORIDADE[prio] || 2 };
 
-      // Prioridade alta fura a fila na frente dos itens de menor peso
       if (item.peso > 2) {
         const idx = fila.findIndex((x) => x.peso < item.peso);
         if (idx >= 0) fila.splice(idx, 0, item);
@@ -286,31 +197,12 @@
         fila.push(item);
       }
 
-      // Trava anti-caos: impede a fila de crescer infinitamente
       if (fila.length > 25) fila.length = 25;
 
       if (!executando) processarFila();
     }
 
-    function tocarTTS(texto, volume = 1, rate = 1) {
-      return new Promise((resolve) => {
-        if (!texto || !('speechSynthesis' in window)) return resolve();
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(texto);
-          utter.lang = 'pt-BR';
-          utter.volume = Math.max(0, Math.min(1, Number(volume) || 1));
-          utter.rate = Math.max(0.7, Math.min(1.6, Number(rate) || 1));
-          utter.onend = () => resolve();
-          utter.onerror = () => resolve();
-          window.speechSynthesis.speak(utter);
-        } catch (_) {
-          resolve();
-        }
-      });
-    }
-
-    function executarAcao(acao, ctx) {
+    function executarAcao(acao) {
       return new Promise((resolve) => {
         resolverAcaoAtual = resolve;
         limparMidiaAtual();
@@ -320,13 +212,10 @@
         const tipoMidia = String(acao.tipoMidia || '').toLowerCase();
         const audioUrl = urlSegura(acao.audioUrl);
         const volumeAudio = Math.max(0, Math.min(1, Number(acao.volumeAudio ?? 100) / 100));
-        const textoTela = String(acao.textoTela || '').trim();
-        const ttsAtivo = Boolean(acao.ttsAtivo && acao.ttsTexto);
 
-        let promessasFim = [];
+        const promessasFim = [];
         let temVisual = false;
 
-        // Visual (imagem, gif ou vídeo)
         if (midiaUrl) {
           temVisual = true;
           const ehVideo = tipoMidia === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(midiaUrl);
@@ -336,7 +225,7 @@
             vid.autoplay = true;
             vid.playsInline = true;
             vid.volume = volumeAudio;
-            vid.muted = Boolean(audioUrl); // se tem áudio separado, silencia vídeo
+            vid.muted = Boolean(audioUrl);
             videoAtual = vid;
             midiaWrap.appendChild(vid);
             midiaWrap.classList.add('ativa');
@@ -354,14 +243,6 @@
           }
         }
 
-        // Texto na tela
-        if (textoTela) {
-          temVisual = true;
-          aplicarTextoSeguro(textoTitulo, textoTela, ctx);
-          textoCard.classList.add('ativo');
-        }
-
-        // Áudio separado (MP3/WAV)
         if (audioUrl) {
           const aud = new Audio(audioUrl);
           aud.volume = volumeAudio;
@@ -373,21 +254,13 @@
           }));
         }
 
-        // Voz (TTS)
-        if (ttsAtivo) {
-          const frase = formatarTextoVariaveis(acao.ttsTexto, ctx);
-          promessasFim.push(tocarTTS(frase, acao.ttsVolume ?? 1, acao.ttsVelocidade ?? 1));
-        }
-
         if (temVisual) {
           requestAnimationFrame(() => acaoBox.classList.add('visivel'));
         }
 
-        // Garante duração mínima/máxima configurada
-        const promessaTempo = new Promise((resT) => {
+        promessasFim.push(new Promise((resT) => {
           timerDuracao = setTimeout(resT, duracaoSeg * 1000);
-        });
-        promessasFim.push(promessaTempo);
+        }));
 
         Promise.all(promessasFim).then(() => {
           if (resolverAcaoAtual !== resolve) return;
@@ -418,7 +291,6 @@
       executando = false;
     }
 
-    // Normaliza combinação de teclado (ex: "Ctrl+Shift+1", "F2", "A")
     function normalizarAtalhoEvento(ev) {
       const partes = [];
       if (ev.ctrlKey) partes.push('CTRL');
@@ -439,7 +311,6 @@
         .replace(/\s+/g, '');
     }
 
-    // Disparo por teclado (quando a janela/fonte estiver em foco)
     window.addEventListener('keydown', (ev) => {
       if (ev.repeat) return;
       const combo = normalizarAtalhoEvento(ev);
@@ -464,7 +335,6 @@
       });
     }
 
-    // Conexão WebSocket com o server.js
     const isFile = window.location.protocol === 'file:';
     const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
@@ -527,7 +397,6 @@
       };
     }
 
-    // Suporte a teste direto via iframe/postMessage no painel
     window.addEventListener('message', (ev) => {
       const d = ev && ev.data;
       if (!d || typeof d !== 'object') return;
@@ -539,15 +408,6 @@
         atualizarListaAcoes(d.acoes);
       }
     });
-
-    if (isPreview) {
-      enfileirarAcao({
-        tela: telaAtual,
-        duracaoSeg: 4,
-        textoTela: '{usuario} mandou {presente} ({qtd}x)!',
-        prioridade: 'normal'
-      }, { usuario: 'Luiz', presente: 'Rosa', qtd: 5 });
-    }
 
     conectarWebSocket();
   </script>

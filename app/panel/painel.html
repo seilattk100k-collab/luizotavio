@@ -126,12 +126,9 @@
     .acoes-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
     .acoes-campo { display: flex; flex-direction: column; gap: 5px; }
     .acoes-campo label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
-    .acoes-campo textarea {
-      width: 100%; min-height: 62px; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.22); background: var(--bg-input); color: var(--text-main);
-      font-family: inherit; font-size: 13px; resize: vertical; outline: none;
-    }
-    .acoes-campo textarea:focus { border-color: var(--accent); }
+    .acoes-upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .acoes-upload-row input[type="file"] { display: none; }
+    .acoes-arquivo-nome { font-size: 12px; color: var(--text-muted); word-break: break-all; }
     .acoes-checks { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
     .acoes-lista { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .acao-item {
@@ -554,6 +551,8 @@
               <button type="button" class="acao cinza" id="btn-cancelar-edicao-acao" style="display:none;" onclick="resetarFormAcao()">Cancelar edição</button>
             </div>
             <input type="hidden" id="acao-id" />
+            <input type="hidden" id="acao-midia-url" />
+            <input type="hidden" id="acao-audio-url" />
 
             <div class="acoes-form-grid">
               <div class="acoes-campo">
@@ -628,12 +627,20 @@
                 </select>
               </div>
               <div class="acoes-campo">
-                <label for="acao-midia-url">URL da mídia</label>
-                <input id="acao-midia-url" type="text" placeholder="/assets/... ou https://..." />
+                <label>Mídia do PC (PNG/JPG/WEBP/GIF/MP4/WEBM)</label>
+                <div class="acoes-upload-row">
+                  <input type="file" id="acao-midia-file" accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.webm" onchange="enviarArquivoAcao('midia')" />
+                  <button type="button" class="acao cinza" onclick="document.getElementById('acao-midia-file').click()">Escolher PC</button>
+                  <span class="acoes-arquivo-nome" id="acao-midia-nome">Nenhum arquivo</span>
+                </div>
               </div>
               <div class="acoes-campo">
-                <label for="acao-audio-url">URL do áudio (MP3/WAV)</label>
-                <input id="acao-audio-url" type="text" placeholder="/assets/... ou https://..." />
+                <label>Áudio do PC (MP3/WAV/OGG)</label>
+                <div class="acoes-upload-row">
+                  <input type="file" id="acao-audio-file" accept=".mp3,.wav,.ogg" onchange="enviarArquivoAcao('audio')" />
+                  <button type="button" class="acao cinza" onclick="document.getElementById('acao-audio-file').click()">Escolher PC</button>
+                  <span class="acoes-arquivo-nome" id="acao-audio-nome">Nenhum arquivo</span>
+                </div>
               </div>
               <div class="acoes-campo">
                 <label for="acao-volume-audio">Volume áudio (%)</label>
@@ -645,25 +652,15 @@
               </div>
             </div>
 
-            <div class="acoes-form-grid">
-              <div class="acoes-campo" style="grid-column: 1 / -1;">
-                <label for="acao-texto-tela">Texto na tela ({usuario}, {presente}, {qtd}, {moedas}, {comentario})</label>
-                <input id="acao-texto-tela" type="text" placeholder="{usuario} mandou {presente} ({qtd}x)!" />
-              </div>
-              <div class="acoes-campo" style="grid-column: 1 / -1;">
-                <label for="acao-tts-texto">Fala TTS (pt-BR)</label>
-                <textarea id="acao-tts-texto" placeholder="Valeu {usuario} pelo {presente}!"></textarea>
-              </div>
-            </div>
-
             <div class="acoes-checks">
               <label class="check-estilo"><input type="checkbox" id="acao-ativa" checked /> Ativa</label>
               <label class="check-estilo"><input type="checkbox" id="acao-combo-final" /> Só no fim do combo</label>
-              <label class="check-estilo"><input type="checkbox" id="acao-tts-ativo" /> Ativar TTS</label>
             </div>
 
             <div class="linha" style="margin-top: 14px;">
               <button type="submit" class="acao verde">Salvar Ação</button>
+              <button type="button" class="acao cinza" onclick="limparMidiaAcao()">Limpar mídia</button>
+              <button type="button" class="acao cinza" onclick="limparAudioAcao()">Limpar áudio</button>
               <button type="button" class="acao cinza" onclick="limparAtalhoAcao()">Limpar atalho</button>
               <span id="aviso-acao" style="font-size:13px; color:#4ade80; font-weight:700;"></span>
             </div>
@@ -1445,7 +1442,7 @@
     const urlOverlayInput = document.getElementById('url-overlay');
     if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
 
-    // --- Ações 1080×1920 ---
+    // --- Ações 1080×1920 (100% upload do PC) ---
     let telaAcoesAtual = 1;
     let acoesCache = [];
     let statusTelasAcoes = {};
@@ -1538,13 +1535,87 @@
       if (atual) sel.value = atual;
     }
 
+    function atualizarLabelsArquivosAcao() {
+      const midiaUrl = document.getElementById('acao-midia-url').value.trim();
+      const audioUrl = document.getElementById('acao-audio-url').value.trim();
+      const mNome = document.getElementById('acao-midia-nome');
+      const aNome = document.getElementById('acao-audio-nome');
+      if (mNome) mNome.textContent = midiaUrl ? midiaUrl.split('/').pop() : 'Nenhum arquivo';
+      if (aNome) aNome.textContent = audioUrl ? audioUrl.split('/').pop() : 'Nenhum arquivo';
+    }
+
+    function limparMidiaAcao() {
+      document.getElementById('acao-midia-url').value = '';
+      document.getElementById('acao-midia-file').value = '';
+      atualizarLabelsArquivosAcao();
+    }
+
+    function limparAudioAcao() {
+      document.getElementById('acao-audio-url').value = '';
+      document.getElementById('acao-audio-file').value = '';
+      atualizarLabelsArquivosAcao();
+    }
+
+    function lerArquivoBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo do PC.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function enviarArquivoAcao(tipo) {
+      const input = document.getElementById(tipo === 'audio' ? 'acao-audio-file' : 'acao-midia-file');
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+
+      if (file.size > 30 * 1024 * 1024) {
+        mostrarAvisoTemporario('aviso-acao', 'Arquivo maior que 30 MB.', 3000);
+        input.value = '';
+        return;
+      }
+
+      mostrarAvisoTemporario('aviso-acao', `Enviando ${file.name}...`, 10000);
+      try {
+        const base64 = await lerArquivoBase64(file);
+        const resp = await fetch(`${baseHttpOrigem}/api/upload-acao`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome: file.name, base64 })
+        });
+        const dados = await resp.json();
+        if (!resp.ok || !dados.ok || !dados.url) {
+          throw new Error(dados.erro || 'Erro no upload.');
+        }
+
+        if (tipo === 'audio') {
+          document.getElementById('acao-audio-url').value = dados.url;
+        } else {
+          document.getElementById('acao-midia-url').value = dados.url;
+          if (dados.categoria === 'gif' || dados.categoria === 'video' || dados.categoria === 'imagem') {
+            document.getElementById('acao-tipo-midia').value = dados.categoria;
+          }
+        }
+        atualizarLabelsArquivosAcao();
+        mostrarAvisoTemporario('aviso-acao', `${file.name} enviado!`, 2500);
+      } catch (err) {
+        mostrarAvisoTemporario('aviso-acao', err.message || 'Falha no upload.', 3500);
+      } finally {
+        input.value = '';
+      }
+    }
+
     function resetarFormAcao() {
       document.getElementById('acao-id').value = '';
       document.getElementById('acao-form-titulo').textContent = 'Nova Ação';
       document.getElementById('btn-cancelar-edicao-acao').style.display = 'none';
       document.getElementById('form-acao').reset();
+      document.getElementById('acao-midia-url').value = '';
+      document.getElementById('acao-audio-url').value = '';
       selectAcaoTela.value = String(telaAcoesAtual);
       document.getElementById('acao-ativa').checked = true;
+      atualizarLabelsArquivosAcao();
       atualizarCamposGatilhoAcao();
     }
 
@@ -1568,11 +1639,9 @@
       document.getElementById('acao-audio-url').value = acao.audioUrl || '';
       document.getElementById('acao-volume-audio').value = acao.volumeAudio ?? 100;
       document.getElementById('acao-duracao').value = acao.duracaoSeg ?? 4;
-      document.getElementById('acao-texto-tela').value = acao.textoTela || '';
-      document.getElementById('acao-tts-texto').value = acao.ttsTexto || '';
       document.getElementById('acao-ativa').checked = acao.ativa !== false;
       document.getElementById('acao-combo-final').checked = Boolean(acao.comboFinalOnly);
-      document.getElementById('acao-tts-ativo').checked = Boolean(acao.ttsAtivo);
+      atualizarLabelsArquivosAcao();
       atualizarCamposGatilhoAcao();
     }
 
@@ -1600,11 +1669,8 @@
         audioUrl: document.getElementById('acao-audio-url').value.trim(),
         volumeAudio: Number(document.getElementById('acao-volume-audio').value) ?? 100,
         duracaoSeg: Number(document.getElementById('acao-duracao').value) || 4,
-        textoTela: document.getElementById('acao-texto-tela').value,
-        ttsTexto: document.getElementById('acao-tts-texto').value,
         ativa: document.getElementById('acao-ativa').checked,
-        comboFinalOnly: document.getElementById('acao-combo-final').checked,
-        ttsAtivo: document.getElementById('acao-tts-ativo').checked
+        comboFinalOnly: document.getElementById('acao-combo-final').checked
       };
       enviarEvento({ tipo: 'salvar_acao', acao });
       mostrarAvisoTemporario('aviso-acao', 'Ação salva!', 2000);
@@ -1631,7 +1697,8 @@
               <span class="acao-tag">prio: ${acao.prioridade}</span>
               ${acao.cooldownSeg ? `<span class="acao-tag">cd: ${acao.cooldownSeg}s</span>` : ''}
               ${acao.atalhoTeclado ? `<span class="acao-tag ouro">⌨ ${acao.atalhoTeclado}</span>` : ''}
-              ${acao.ttsAtivo ? `<span class="acao-tag">TTS</span>` : ''}
+              ${acao.midiaUrl ? `<span class="acao-tag">${acao.tipoMidia}</span>` : ''}
+              ${acao.audioUrl ? `<span class="acao-tag">áudio</span>` : ''}
             </div>
           </div>
           <div class="linha">
