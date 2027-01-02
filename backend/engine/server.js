@@ -186,6 +186,28 @@ function normalizarIconeLocal(iconeBruto) {
   return `/assets/icons/${s}`;
 }
 
+function obterMoedasPresente(item) {
+  return Number(item?.moedas ?? item?.segundos ?? 1) || 1;
+}
+
+function classificarCategoria(item) {
+  const cat = (item?.categoria || '').toLowerCase();
+  if (cat === 'popular' || cat === 'epico' || cat === 'avancado') return cat;
+  const moedas = obterMoedasPresente(item);
+  if (moedas <= 10) return 'popular';
+  if (moedas <= 299) return 'epico';
+  return 'avancado';
+}
+
+function normalizarPresenteParaPainel(item) {
+  const cat = classificarCategoria(item);
+  return {
+    ...item,
+    categoria: cat,
+    moedas: obterMoedasPresente(item)
+  };
+}
+
 function montarPayloadCronometro(sala) {
   const c = sala?.cronometro || {};
   return {
@@ -1535,7 +1557,10 @@ wss.on('connection', (ws, req) => {
   sala.clientes.add(ws);
 
   giftsCache = carregarGifts();
-  ws.send(JSON.stringify({ tipo: 'lista_presentes', presentes: giftsCache }));
+  const presentesNormalizados = Object.fromEntries(
+    Object.entries(giftsCache).map(([k, v]) => [k, normalizarPresenteParaPainel(v)])
+  );
+  ws.send(JSON.stringify({ tipo: 'lista_presentes', presentes: presentesNormalizados }));
   ws.send(JSON.stringify({
     tipo: 'status_live',
     conectado: Boolean(sala.conexaoTikTok),

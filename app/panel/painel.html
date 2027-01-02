@@ -576,6 +576,7 @@
           <div class="abas">
             <button class="aba ativa" id="aba-popular" onclick="trocarAba('popular')">Populares (0)</button>
             <button class="aba" id="aba-epico" onclick="trocarAba('epico')">Épicos (0)</button>
+            <button class="aba" id="aba-avancado" onclick="trocarAba('avancado')">Avançados (0)</button>
           </div>
           <input type="text" id="busca-presente" placeholder="Buscar presente pelo nome..." oninput="renderizarPresentes()" />
           <div id="botoes-presentes" class="grade-botoes"><span>Aguardando lista do servidor...</span></div>
@@ -2212,9 +2213,23 @@
     renderizarListaAcoes();
     renderizarOverlaysNovos();
 
+    function obterMoedasPresente(item) {
+      return Number(item?.moedas ?? item?.segundos ?? 1) || 1;
+    }
+
+    function classificarCategoria(item) {
+      const cat = (item?.categoria || '').toLowerCase();
+      if (cat === 'popular' || cat === 'epico' || cat === 'avancado') return cat;
+      const moedas = obterMoedasPresente(item);
+      if (moedas <= 10) return 'popular';
+      if (moedas <= 299) return 'epico';
+      return 'avancado';
+    }
+
     function atualizarContadoresAbas() {
-      document.getElementById('aba-popular').textContent = `Populares (${todosPresentes.filter((p) => p.categoria === 'popular').length})`;
-      document.getElementById('aba-epico').textContent = `Épicos (${todosPresentes.filter((p) => p.categoria === 'epico').length})`;
+      document.getElementById('aba-popular').textContent = `Populares (${todosPresentes.filter((p) => classificarCategoria(p) === 'popular').length})`;
+      document.getElementById('aba-epico').textContent = `Épicos (${todosPresentes.filter((p) => classificarCategoria(p) === 'epico').length})`;
+      document.getElementById('aba-avancado').textContent = `Avançados (${todosPresentes.filter((p) => classificarCategoria(p) === 'avancado').length})`;
     }
 
     function trocarAba(categoria) {
@@ -2228,11 +2243,17 @@
     function renderizarPresentes() {
       const termo = buscaInput.value.toLowerCase().trim();
       containerPresentes.innerHTML = '';
-      const filtrados = todosPresentes.filter((item) => termo ? String(item.nome || '').toLowerCase().includes(termo) : item.categoria === abaAtual);
+      const filtrados = todosPresentes.filter((item) => termo ? String(item.nome || '').toLowerCase().includes(termo) : classificarCategoria(item) === abaAtual);
       if (filtrados.length === 0) { containerPresentes.textContent = 'Nenhum presente encontrado.'; return; }
+      const ordenados = [...filtrados].sort((a, b) => {
+        const moedasA = obterMoedasPresente(a);
+        const moedasB = obterMoedasPresente(b);
+        if (moedasA !== moedasB) return moedasA - moedasB;
+        return String(a?.nome || '').localeCompare(String(b?.nome || ''), 'pt-BR');
+      });
       const frag = document.createDocumentFragment();
-      filtrados.forEach((item) => {
-        const baseMoedas = Number(item.moedas ?? item.segundos ?? 1);
+      ordenados.forEach((item) => {
+        const baseMoedas = obterMoedasPresente(item);
         const segsCalculado = Number((baseMoedas * regrasTempo.segundosPorMoeda).toFixed(2));
         const btn = document.createElement('button');
         btn.type = 'button';
