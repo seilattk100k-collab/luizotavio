@@ -948,7 +948,7 @@ async function conectarLive(sala, usuarioInput) {
   try {
     const { TikTokLiveConnection, WebcastEvent, RoomIdRouteConfig } = await import('tiktok-live-connector');
     if (RoomIdRouteConfig) {
-      RoomIdRouteConfig.skipFetchRoomIdFromEulerRoute = true;
+      RoomIdRouteConfig.skipFetchRoomIdFromEulerRoute = false;
     }
 console.log(
   'EulerStream API Key carregada:',
