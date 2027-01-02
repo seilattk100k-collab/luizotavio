@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@500;700&family=VT323&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --top-largura: 280px;
-      --top-altura: 44px;
-      --top-altura-top1: 50px;
-      --top-espaco: 6px;
-      --top-avatar: 34px;
-      --top-avatar-top1: 38px;
-      --top-nome-size: 13.5px;
-      --top-nome-size-top1: 14.5px;
-      --top-nome-y: 0px;
-      --top-opacidade: 0.86;
+      --top-largura: 271px;
+      --top-altura: 72px;
+      --top-altura-top1: 78px;
+      --top-espaco: 2px;
+      --top-avatar: 36px;
+      --top-avatar-top1: 40px;
+      --top-nome-size: 13px;
+      --top-nome-size-top1: 14px;
+      --top-nome-y: 6px;
+      --top-opacidade: 0.79;
       --top-fonte: 'Fredoka', 'Outfit', sans-serif;
       --top-cor-top1: #fbbf24;
       --top-cor-top2: #94a3b8;
@@ -71,6 +71,7 @@
       border: 1px solid rgba(244, 114, 182, 0.24);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
       overflow: visible;
+      will-change: transform;
     }
 
     .card-bg-glow {
@@ -475,11 +476,7 @@
       filter: drop-shadow(0 0 5px rgba(255, 23, 68, 0.75));
     }
 
-    .item.top1 .coracao-icone {
-      width: 20px;
-      height: 20px;
-    }
-
+    .item.top1 .coracao-icone { width: 20px; height: 20px; }
     .coracao-icone svg { width: 100%; height: 100%; display: block; }
 
     .item.pulso-unico .coracao-icone,
@@ -504,10 +501,7 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
 
-    .item.top1 .valor-num {
-      font-size: 15px;
-      color: #ffffff;
-    }
+    .item.top1 .valor-num { font-size: 15px; color: #ffffff; }
 
     .item.pulso-unico .valor-num,
     .item.pup-unico .valor-num {
@@ -583,13 +577,14 @@
     const rankingLikes = new Map();
     const posicoesAnteriores = new Map();
     const neonSubidaAte = new Map();
+    const cardsDom = new Map(); // Reuso de nós DOM para zero lag
 
     let limiteQuantidade = 10;
     let mostrarAura = true;
     let estiloAura = 'classica';
     let usandoDemo = false;
-    let ultimoAtualizadoKey = '';
-    let ultimoDelta = 0;
+    let deltasPendentes = new Map();
+    let rafAgendado = false;
 
     let top1AtualKey = '';
     let auraTop1Ate = 0;
@@ -607,21 +602,21 @@
       if (!cfg || typeof cfg !== 'object') return;
       const root = document.documentElement.style;
       const qtd = Math.max(3, Math.min(10, Number(cfg.quantidade ?? 10)));
-      const largura = Math.max(200, Math.min(440, Number(cfg.largura ?? 280)));
-      const altura = Math.max(34, Math.min(72, Number(cfg.alturaCard ?? 44)));
-      const espaco = Math.max(2, Math.min(16, Number(cfg.espaco ?? 6)));
-      const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize ?? 34)));
-      const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize ?? 13.5)));
-      const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY ?? 0)));
+      const largura = Math.max(200, Math.min(440, Number(cfg.largura ?? 271)));
+      const altura = Math.max(34, Math.min(72, Number(cfg.alturaCard ?? 72)));
+      const espaco = Math.max(2, Math.min(16, Number(cfg.espaco ?? 2)));
+      const avatar = Math.max(24, Math.min(54, Number(cfg.avatarSize ?? 36)));
+      const nomeSize = Math.max(10, Math.min(22, Number(cfg.nomeSize ?? 13)));
+      const nomeY = Math.max(-10, Math.min(10, Number(cfg.nomeOffsetY ?? 6)));
 
       const opacidadeRaw = cfg.opacidade ?? cfg.opacidadeFundo;
       if (opacidadeRaw !== undefined) {
         const numOp = Number(opacidadeRaw);
         const opNorm = numOp > 1 ? numOp / 100 : numOp;
-        const opClamped = Math.max(0.1, Math.min(1, Number.isFinite(opNorm) ? opNorm : 0.86));
+        const opClamped = Math.max(0.1, Math.min(1, Number.isFinite(opNorm) ? opNorm : 0.79));
         root.setProperty('--top-opacidade', String(opClamped));
       } else {
-        root.setProperty('--top-opacidade', '0.86');
+        root.setProperty('--top-opacidade', '0.79');
       }
 
       if (cfg.fonte) root.setProperty('--top-fonte', normalizarFonte(cfg.fonte));
@@ -641,12 +636,12 @@
       }
 
       limiteQuantidade = Number.isFinite(qtd) ? qtd : 10;
-      const w = Number.isFinite(largura) ? largura : 280;
-      const h = Number.isFinite(altura) ? altura : 44;
-      const sp = Number.isFinite(espaco) ? espaco : 6;
-      const av = Number.isFinite(avatar) ? avatar : 34;
-      const ns = Number.isFinite(nomeSize) ? nomeSize : 13.5;
-      const ny = Number.isFinite(nomeY) ? nomeY : 0;
+      const w = Number.isFinite(largura) ? largura : 271;
+      const h = Number.isFinite(altura) ? altura : 72;
+      const sp = Number.isFinite(espaco) ? espaco : 2;
+      const av = Number.isFinite(avatar) ? avatar : 36;
+      const ns = Number.isFinite(nomeSize) ? nomeSize : 13;
+      const ny = Number.isFinite(nomeY) ? nomeY : 6;
 
       root.setProperty('--top-largura', `${w}px`);
       root.setProperty('--top-altura', `${h}px`);
@@ -665,7 +660,16 @@
       if (cfg.corTexto) root.setProperty('--top-cor-texto', String(cfg.corTexto));
       if (cfg.corValor) root.setProperty('--top-cor-valor', String(cfg.corValor));
 
-      renderizar();
+      agendarRender();
+    }
+
+    function agendarRender() {
+      if (rafAgendado) return;
+      rafAgendado = true;
+      requestAnimationFrame(() => {
+        rafAgendado = false;
+        renderizar();
+      });
     }
 
     function executarAnimacaoTeste() {
@@ -678,11 +682,11 @@
         const primeiro = lista[0];
         const segundo = lista[1];
         const salto = Math.max(120, (primeiro.total - segundo.total) + 150);
-        registrarLikesTeste(segundo.usuario, salto, segundo.avatar || '');
+        registrarLikeDelta(segundo.usuario, salto, segundo.avatar || '');
       }
     }
 
-    function registrarLikesTeste(usuarioRaw, likesRaw, avatarRaw = '') {
+    function registrarLikeDelta(usuarioRaw, likesRaw, avatarRaw = '') {
       const usuario = String(usuarioRaw || 'Espectador').trim();
       const valor = Math.max(0, Number(likesRaw) || 0);
       if (!valor) return;
@@ -694,9 +698,8 @@
       const av = urlAvatarSegura(avatarRaw);
       if (av) atual.avatar = av;
       rankingLikes.set(chave, atual);
-      ultimoAtualizadoKey = chave;
-      ultimoDelta = valor;
-      renderizar();
+      deltasPendentes.set(chave, (deltasPendentes.get(chave) || 0) + valor);
+      agendarRender();
     }
 
     window.addEventListener('message', (ev) => {
@@ -734,14 +737,13 @@
       timerFimAura = setTimeout(() => {
         timerFimAura = null;
         const ativo = listaEl.querySelector('.avatar-wrap.aura-ativa');
-        if (ativo) ativo.classList.remove('aura-ativa');
+        if (ativo) ativo.classList.remove('aura-ativa', 'aura-classica', 'aura-suave', 'aura-anel', 'aura-pixel');
       }, DURACAO_AURA_TOP1_MS);
     }
 
     function criarIconeCoroa(entrando) {
       const wrap = document.createElement('div');
       wrap.className = 'coroa-pos';
-
       const svgNS = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(svgNS, 'svg');
       svg.setAttribute('class', entrando ? 'coroa-svg coroa-entrando' : 'coroa-svg');
@@ -756,38 +758,26 @@
       corpo.setAttribute('stroke-linejoin', 'round');
 
       const faixa = document.createElementNS(svgNS, 'rect');
-      faixa.setAttribute('x', '3.5');
-      faixa.setAttribute('y', '14.5');
-      faixa.setAttribute('width', '21');
-      faixa.setAttribute('height', '3.2');
-      faixa.setAttribute('rx', '1.6');
-      faixa.setAttribute('fill', '#D97706');
-      faixa.setAttribute('stroke', '#FEF08A');
-      faixa.setAttribute('stroke-width', '0.8');
+      faixa.setAttribute('x', '3.5'); faixa.setAttribute('y', '14.5');
+      faixa.setAttribute('width', '21'); faixa.setAttribute('height', '3.2');
+      faixa.setAttribute('rx', '1.6'); faixa.setAttribute('fill', '#D97706');
+      faixa.setAttribute('stroke', '#FEF08A'); faixa.setAttribute('stroke-width', '0.8');
 
       const joiaC = document.createElementNS(svgNS, 'circle');
-      joiaC.setAttribute('cx', '14');
-      joiaC.setAttribute('cy', '11.5');
-      joiaC.setAttribute('r', '1.5');
-      joiaC.setAttribute('fill', '#FF1744');
+      joiaC.setAttribute('cx', '14'); joiaC.setAttribute('cy', '11.5');
+      joiaC.setAttribute('r', '1.5'); joiaC.setAttribute('fill', '#FF1744');
 
       const pontaE = document.createElementNS(svgNS, 'circle');
-      pontaE.setAttribute('cx', '2');
-      pontaE.setAttribute('cy', '6');
-      pontaE.setAttribute('r', '1.5');
-      pontaE.setAttribute('fill', '#FEF08A');
+      pontaE.setAttribute('cx', '2'); pontaE.setAttribute('cy', '6');
+      pontaE.setAttribute('r', '1.5'); pontaE.setAttribute('fill', '#FEF08A');
 
       const pontaC = document.createElementNS(svgNS, 'circle');
-      pontaC.setAttribute('cx', '14');
-      pontaC.setAttribute('cy', '3');
-      pontaC.setAttribute('r', '1.7');
-      pontaC.setAttribute('fill', '#FEF08A');
+      pontaC.setAttribute('cx', '14'); pontaC.setAttribute('cy', '3');
+      pontaC.setAttribute('r', '1.7'); pontaC.setAttribute('fill', '#FEF08A');
 
       const pontaD = document.createElementNS(svgNS, 'circle');
-      pontaD.setAttribute('cx', '26');
-      pontaD.setAttribute('cy', '6');
-      pontaD.setAttribute('r', '1.5');
-      pontaD.setAttribute('fill', '#FEF08A');
+      pontaD.setAttribute('cx', '26'); pontaD.setAttribute('cy', '6');
+      pontaD.setAttribute('r', '1.5'); pontaD.setAttribute('fill', '#FEF08A');
 
       svg.append(corpo, faixa, joiaC, pontaE, pontaC, pontaD);
       wrap.appendChild(svg);
@@ -802,35 +792,19 @@
       svg.setAttribute('fill', 'none');
 
       const fitaE = document.createElementNS(svgNS, 'path');
-      fitaE.setAttribute('d', 'M5 1L8.5 9H5.5L3 1H5Z');
-      fitaE.setAttribute('fill', '#FF1744');
-
+      fitaE.setAttribute('d', 'M5 1L8.5 9H5.5L3 1H5Z'); fitaE.setAttribute('fill', '#FF1744');
       const fitaD = document.createElementNS(svgNS, 'path');
-      fitaD.setAttribute('d', 'M15 1L11.5 9H14.5L17 1H15Z');
-      fitaD.setAttribute('fill', '#BE123C');
-
+      fitaD.setAttribute('d', 'M15 1L11.5 9H14.5L17 1H15Z'); fitaD.setAttribute('fill', '#BE123C');
       const disco = document.createElementNS(svgNS, 'circle');
-      disco.setAttribute('cx', '10');
-      disco.setAttribute('cy', '14');
-      disco.setAttribute('r', '6.8');
-      disco.setAttribute('fill', '#FBBF24');
-      disco.setAttribute('stroke', '#FEF08A');
-      disco.setAttribute('stroke-width', '1.4');
-
+      disco.setAttribute('cx', '10'); disco.setAttribute('cy', '14'); disco.setAttribute('r', '6.8');
+      disco.setAttribute('fill', '#FBBF24'); disco.setAttribute('stroke', '#FEF08A'); disco.setAttribute('stroke-width', '1.4');
       const miolo = document.createElementNS(svgNS, 'circle');
-      miolo.setAttribute('cx', '10');
-      miolo.setAttribute('cy', '14');
-      miolo.setAttribute('r', '4.7');
+      miolo.setAttribute('cx', '10'); miolo.setAttribute('cy', '14'); miolo.setAttribute('r', '4.7');
       miolo.setAttribute('fill', '#D97706');
-
       const txt = document.createElementNS(svgNS, 'text');
-      txt.setAttribute('x', '10');
-      txt.setAttribute('y', '16.9');
-      txt.setAttribute('text-anchor', 'middle');
-      txt.setAttribute('font-family', 'Outfit, Arial, sans-serif');
-      txt.setAttribute('font-size', '8');
-      txt.setAttribute('font-weight', '800');
-      txt.setAttribute('fill', '#FEF9C3');
+      txt.setAttribute('x', '10'); txt.setAttribute('y', '16.9'); txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-family', 'Outfit, Arial, sans-serif'); txt.setAttribute('font-size', '8');
+      txt.setAttribute('font-weight', '800'); txt.setAttribute('fill', '#FEF9C3');
       txt.textContent = '1';
 
       svg.append(fitaE, fitaD, disco, miolo, txt);
@@ -851,6 +825,74 @@
       return span;
     }
 
+    function criarCardDom(u) {
+      const item = document.createElement('div');
+      item.className = 'item';
+
+      const bgGlow = document.createElement('div');
+      bgGlow.className = 'card-bg-glow';
+      item.appendChild(bgGlow);
+
+      const pos = document.createElement('div');
+      pos.className = 'pos';
+
+      const avatarWrap = document.createElement('div');
+      avatarWrap.className = 'avatar-wrap';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatarWrap.appendChild(avatar);
+
+      const nome = document.createElement('div');
+      nome.className = 'nome';
+      nome.textContent = u.usuario;
+
+      const valorWrap = document.createElement('div');
+      valorWrap.className = 'valor-wrap';
+      valorWrap.appendChild(criarIconeCoracao());
+
+      const num = document.createElement('span');
+      num.className = 'valor-num';
+      valorWrap.appendChild(num);
+
+      item.append(pos, avatarWrap, nome, valorWrap);
+
+      return {
+        item, bgGlow, pos, avatarWrap, avatar, nome, valorWrap, num,
+        avatarUrlAtual: '',
+        coroaEl: null,
+        medalhaEl: null,
+        neonEl: null,
+        timerNeon: null
+      };
+    }
+
+    function atualizarAvatar(card, usuario, urlNova) {
+      const urlSegura = urlAvatarSegura(urlNova);
+      const inicial = (usuario || '?').charAt(0).toUpperCase();
+      if (urlSegura && card.avatarUrlAtual !== urlSegura) {
+        card.avatarUrlAtual = urlSegura;
+        card.avatar.textContent = '';
+        const img = document.createElement('img');
+        img.src = urlSegura;
+        img.alt = '';
+        img.decoding = 'async';
+        img.onerror = () => {
+          card.avatarUrlAtual = '';
+          card.avatar.textContent = inicial;
+        };
+        card.avatar.appendChild(img);
+      } else if (!urlSegura && card.avatarUrlAtual === '' && card.avatar.textContent !== inicial) {
+        card.avatar.textContent = inicial;
+      }
+    }
+
+    function dispararClasseAnim(el, classe) {
+      el.classList.remove(classe);
+      void el.offsetWidth;
+      el.classList.add(classe);
+    }
+
     function renderizar() {
       const agora = Date.now();
       const top = [...rankingLikes.entries()]
@@ -858,12 +900,14 @@
         .sort((a, b) => b.total - a.total)
         .slice(0, limiteQuantidade);
 
-      listaEl.textContent = '';
-
       if (!top.length) {
         top1AtualKey = '';
         posicoesAnteriores.clear();
         neonSubidaAte.clear();
+        cardsDom.forEach((c) => { if (c.timerNeon) clearTimeout(c.timerNeon); });
+        cardsDom.clear();
+        deltasPendentes.clear();
+        listaEl.textContent = '';
         const vazio = document.createElement('div');
         vazio.className = 'vazio';
         vazio.textContent = 'Aguardando curtidas...';
@@ -871,11 +915,16 @@
         return;
       }
 
+      const vazioEl = listaEl.querySelector('.vazio');
+      if (vazioEl) vazioEl.remove();
+
       const novasPosicoes = new Map();
       const subiramAgora = new Set();
+      const chavesAtivas = new Set();
 
       top.forEach((u, idx) => {
         const rankNovo = idx + 1;
+        chavesAtivas.add(u.chave);
         novasPosicoes.set(u.chave, rankNovo);
         if (!noAnim && posicoesAnteriores.size > 0) {
           const rankAntigo = posicoesAnteriores.get(u.chave);
@@ -890,6 +939,15 @@
       for (const [k, r] of novasPosicoes.entries()) posicoesAnteriores.set(k, r);
       for (const [k, fim] of neonSubidaAte.entries()) if (fim <= agora) neonSubidaAte.delete(k);
 
+      // Remove apenas cards que saíram do Top N
+      for (const [k, card] of cardsDom.entries()) {
+        if (!chavesAtivas.has(k)) {
+          if (card.timerNeon) clearTimeout(card.timerNeon);
+          card.item.remove();
+          cardsDom.delete(k);
+        }
+      }
+
       const novoTop1Key = top[0].chave;
       if (novoTop1Key && novoTop1Key !== top1AtualKey) {
         const tinhaTop1Antes = Boolean(top1AtualKey);
@@ -902,95 +960,97 @@
       const animarCoroaAgora = coroaPousarPendente && !noAnim;
       coroaPousarPendente = false;
 
-      const frag = document.createDocumentFragment();
-
       top.forEach((u, idx) => {
         const rank = idx + 1;
-        const item = document.createElement('div');
-        item.className = 'item';
-        if (rank <= 3) item.classList.add(`top${rank}`);
-
-        const bgGlow = document.createElement('div');
-        bgGlow.className = 'card-bg-glow';
-        item.appendChild(bgGlow);
-
-        const ganhouAgora = !noAnim && u.chave === ultimoAtualizadoKey && ultimoDelta > 0;
-        const subiuPosicaoAgora = subiramAgora.has(u.chave);
-
-        if (subiuPosicaoAgora || (ganhouAgora && ultimoDelta >= 100)) {
-          item.classList.add('pup-unico');
-        } else if (ganhouAgora) {
-          item.classList.add('pulso-unico');
+        let card = cardsDom.get(u.chave);
+        if (!card) {
+          card = criarCardDom(u);
+          cardsDom.set(u.chave, card);
         }
 
+        // Atualiza posição e classes sem destruir o card
+        card.pos.textContent = `#${rank}`;
+        card.nome.textContent = u.usuario;
+        card.num.textContent = formatarNumero(u.total);
+        atualizarAvatar(card, u.usuario, u.avatar);
+
+        card.item.classList.toggle('top1', rank === 1);
+        card.item.classList.toggle('top2', rank === 2);
+        card.item.classList.toggle('top3', rank === 3);
+
+        // Coroa e medalha exclusivas do Top 1
+        if (rank === 1) {
+          if (!card.coroaEl) {
+            card.coroaEl = criarIconeCoroa(animarCoroaAgora);
+            card.avatarWrap.insertBefore(card.coroaEl, card.avatar);
+          } else if (animarCoroaAgora) {
+            const svg = card.coroaEl.querySelector('.coroa-svg');
+            if (svg) dispararClasseAnim(svg, 'coroa-entrando');
+          }
+          if (!card.medalhaEl) {
+            card.medalhaEl = criarMedalhaTop1();
+            card.avatarWrap.appendChild(card.medalhaEl);
+          }
+          if (auraAtivaAgora) {
+            card.avatarWrap.classList.add('aura-ativa', `aura-${estiloAura}`);
+          } else {
+            card.avatarWrap.classList.remove('aura-ativa', 'aura-classica', 'aura-suave', 'aura-anel', 'aura-pixel');
+          }
+        } else {
+          if (card.coroaEl) { card.coroaEl.remove(); card.coroaEl = null; }
+          if (card.medalhaEl) { card.medalhaEl.remove(); card.medalhaEl = null; }
+          card.avatarWrap.classList.remove('aura-ativa', 'aura-classica', 'aura-suave', 'aura-anel', 'aura-pixel');
+        }
+
+        // Pulso e delta de curtidas
+        const delta = deltasPendentes.get(u.chave) || 0;
+        const subiuPosicaoAgora = subiramAgora.has(u.chave);
+
+        if (!noAnim && (subiuPosicaoAgora || delta > 0)) {
+          if (subiuPosicaoAgora || delta >= 100) {
+            dispararClasseAnim(card.item, 'pup-unico');
+          } else {
+            dispararClasseAnim(card.item, 'pulso-unico');
+          }
+        }
+
+        if (!noAnim && delta > 0) {
+          const antigoPop = card.valorWrap.querySelector('.delta-pop');
+          if (antigoPop) antigoPop.remove();
+          const pop = document.createElement('span');
+          pop.className = 'delta-pop';
+          pop.textContent = `+${delta}`;
+          card.valorWrap.appendChild(pop);
+          setTimeout(() => { if (pop.parentNode) pop.remove(); }, 860);
+          if (delta >= 50) dispararClasseAnim(card.bgGlow, 'sweep');
+        }
+
+        // Borda neon de subida
         const fimNeon = neonSubidaAte.get(u.chave) || 0;
         if (!noAnim && fimNeon > agora) {
-          item.classList.add('neon-ativo');
-          const bordaNeon = document.createElement('div');
-          bordaNeon.className = 'neon-borda';
-          item.appendChild(bordaNeon);
-          setTimeout(() => {
-            if (bordaNeon.parentNode) bordaNeon.remove();
-            item.classList.remove('neon-ativo');
+          card.item.classList.add('neon-ativo');
+          if (!card.neonEl) {
+            card.neonEl = document.createElement('div');
+            card.neonEl.className = 'neon-borda';
+            card.item.appendChild(card.neonEl);
+          }
+          if (card.timerNeon) clearTimeout(card.timerNeon);
+          card.timerNeon = setTimeout(() => {
+            if (card.neonEl && card.neonEl.parentNode) card.neonEl.remove();
+            card.neonEl = null;
+            card.item.classList.remove('neon-ativo');
+            card.timerNeon = null;
           }, Math.max(50, fimNeon - agora));
         }
 
-        const pos = document.createElement('div');
-        pos.className = 'pos';
-        pos.textContent = `#${rank}`;
-
-        const avatarWrap = document.createElement('div');
-        avatarWrap.className = 'avatar-wrap';
-        if (rank === 1) {
-          if (auraAtivaAgora) avatarWrap.classList.add('aura-ativa', `aura-${estiloAura}`);
-          avatarWrap.appendChild(criarIconeCoroa(animarCoroaAgora));
+        // Só move o nó no DOM se a ordem realmente mudou
+        const noAtualNaPosicao = listaEl.children[idx];
+        if (noAtualNaPosicao !== card.item) {
+          listaEl.insertBefore(card.item, noAtualNaPosicao || null);
         }
-
-        const avatar = document.createElement('div');
-        avatar.className = 'avatar';
-        const inicial = (u.usuario || '?').charAt(0).toUpperCase();
-        const urlSegura = urlAvatarSegura(u.avatar);
-        if (urlSegura) {
-          const img = document.createElement('img');
-          img.src = urlSegura;
-          img.alt = '';
-          img.onerror = () => { avatar.textContent = inicial; };
-          avatar.appendChild(img);
-        } else {
-          avatar.textContent = inicial;
-        }
-        avatarWrap.appendChild(avatar);
-
-        if (rank === 1) avatarWrap.appendChild(criarMedalhaTop1());
-
-        const nome = document.createElement('div');
-        nome.className = 'nome';
-        nome.textContent = u.usuario;
-
-        const valorWrap = document.createElement('div');
-        valorWrap.className = 'valor-wrap';
-        valorWrap.appendChild(criarIconeCoracao());
-
-        const num = document.createElement('span');
-        num.className = 'valor-num';
-        num.textContent = formatarNumero(u.total);
-        valorWrap.appendChild(num);
-
-        if (ganhouAgora) {
-          const pop = document.createElement('span');
-          pop.className = 'delta-pop';
-          pop.textContent = `+${ultimoDelta}`;
-          valorWrap.appendChild(pop);
-          if (ultimoDelta >= 50) bgGlow.classList.add('sweep');
-        }
-
-        item.append(pos, avatarWrap, nome, valorWrap);
-        frag.appendChild(item);
       });
 
-      listaEl.appendChild(frag);
-      ultimoAtualizadoKey = '';
-      ultimoDelta = 0;
+      deltasPendentes.clear();
     }
 
     function limparDemoSeAtivo() {
@@ -998,6 +1058,7 @@
         rankingLikes.clear();
         posicoesAnteriores.clear();
         neonSubidaAte.clear();
+        deltasPendentes.clear();
         usandoDemo = false;
       }
     }
@@ -1007,10 +1068,11 @@
       rankingLikes.clear();
       posicoesAnteriores.clear();
       neonSubidaAte.clear();
+      deltasPendentes.clear();
       top1AtualKey = '';
       auraTop1Ate = 0;
       coroaPousarPendente = false;
-      renderizar();
+      agendarRender();
     }
 
     function aplicarListaSincronizada(lista) {
@@ -1021,9 +1083,6 @@
       limparDemoSeAtivo();
       rankingLikes.clear();
 
-      let maiorDelta = 0;
-      let chaveMaiorDelta = '';
-
       lista.forEach((entry, i) => {
         if (!entry) return;
         const usuario = String(entry.usuario || entry.nickname || entry.uniqueId || `Top ${i + 1}`).trim();
@@ -1033,9 +1092,8 @@
         const chave = chaveUsuario(usuario);
         const antes = anteriores.get(chave) || 0;
         const diff = Math.max(0, total - antes);
-        if (anteriores.size > 0 && diff > maiorDelta) {
-          maiorDelta = diff;
-          chaveMaiorDelta = chave;
+        if (anteriores.size > 0 && diff > 0) {
+          deltasPendentes.set(chave, (deltasPendentes.get(chave) || 0) + diff);
         }
 
         rankingLikes.set(chave, {
@@ -1045,12 +1103,7 @@
         });
       });
 
-      if (chaveMaiorDelta) {
-        ultimoAtualizadoKey = chaveMaiorDelta;
-        ultimoDelta = maiorDelta;
-      }
-
-      renderizar();
+      agendarRender();
     }
 
     function carregarDemoPreview() {
@@ -1062,7 +1115,7 @@
       demo.forEach(([usuario, total]) => {
         rankingLikes.set(chaveUsuario(usuario), { usuario, total, avatar: '' });
       });
-      renderizar();
+      agendarRender();
     }
 
     const isFile = window.location.protocol === 'file:';
@@ -1129,7 +1182,7 @@
     }
 
     if (isPreview) carregarDemoPreview();
-    else renderizar();
+    else agendarRender();
     conectarWebSocket();
   </script>
 </body>
