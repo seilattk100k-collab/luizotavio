@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -538,8 +538,8 @@
 
             <div class="regras-tempo-grid">
               <div class="regra-item">
-                <label for="input-seg-moeda">Segundos por moeda</label>
-                <input type="number" id="input-seg-moeda" value="1" min="0" step="0.1" oninput="atualizarRegrasTempo()" />
+               <input type="number" id="input-seg-moeda" value="1" min="0" step="1" onchange="atualizarRegrasTempo()" />
+<input type="number" id="input-seg-seguidor" value="1" min="0" step="1" onchange="atualizarRegrasTempo()" />
               </div>
               <div class="regra-item">
                 <label for="input-seg-seguidor">Segundos por seguidor</label>

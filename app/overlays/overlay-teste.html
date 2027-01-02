@@ -838,7 +838,6 @@
       animarTempoSubindo(formatarTempoGanho(s));
     }
 
-    // Contagem visual local apenas entre ticks do servidor (fonte única: estado_cronometro)
     function cicloCronometro() {
       try {
         garantirTempoValido();
@@ -1197,20 +1196,17 @@
             if (dados.acao === 'zerar') travarNoZero();
             if (dados.acao === 'ajustar') {
               const delta = numeroSeguro(dados.delta, 0);
-              if (delta > 0) cancelarSubidaFake('ajuste_manual');
-              tempoRestante = Math.max(modoInfinito ? 1 : 0, Number((tempoRestante + delta).toFixed(2)));
-              cronometroTravado = !modoInfinito && tempoRestante === 0;
-              if (tempoRestante > 0) pausadoPorZero = false;
-              atualizarCronometro();
-              if (delta > 0) pulsarTempoVisual(delta);
+              if (delta > 0) {
+                cancelarSubidaFake('ajuste_manual');
+                pulsarTempoVisual(delta);
+              }
+              return;
             }
             if (dados.acao === 'redefinir') {
               cancelarSubidaFake('redefinir');
-              tempoRestante = Math.max(modoInfinito ? 1 : 0, numeroSeguro(dados.segundos, 0));
-              cronometroTravado = !modoInfinito && tempoRestante === 0;
-              pausadoManual = false; pausadoPorZero = false;
-              atualizarCronometro();
-              if (modoInfinito && tempoRestante <= 1) iniciarResgateLiveInfinita();
+              pausadoManual = false;
+              pausadoPorZero = false;
+              return;
             }
             return;
           }
