@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -8,11 +8,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@500;700&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #090a10; --bg-surface: rgba(20, 22, 34, 0.84); --bg-input: #0b0d15;
-      --border-subtle: rgba(148, 163, 184, 0.14); --text-main: #f1f5f9; --text-muted: #94a3b8;
+      --bg-base: #090a10; --bg-surface: rgba(20, 22, 34, 0.72); --bg-input: #0b0d15;
+      --border-subtle: rgba(148, 163, 184, 0.16); --text-main: #f1f5f9; --text-muted: #94a3b8;
       --accent: #3b82f6; --accent-2: #6366f1; --glow-opacity: 0.22; --radius-card: 16px;
       --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
-      --scroll-blur: 0px; --scroll-dim: 0.34;
+      --scroll-blur: 0px; --scroll-dim: 0.18;
+      --ls-logo-scale: 1.45; --ls-logo-pos: 50% 45%;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -33,24 +34,32 @@
     .ripple-onda { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255, 255, 255, 0.45); pointer-events: none; animation: rippleAnim 0.55s ease-out forwards; }
     @keyframes rippleAnim { to { transform: scale(3.2); opacity: 0; } }
     .sidebar {
-      position: relative; z-index: 2; width: 102px; background: rgba(12, 14, 22, 0.88); backdrop-filter: blur(14px);
+      position: relative; z-index: 2; width: 106px; background: rgba(12, 14, 22, 0.88); backdrop-filter: blur(14px);
       border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center;
       padding: 16px 8px; gap: 10px; flex-shrink: 0; box-shadow: 4px 0 30px rgba(0, 0, 0, 0.35);
     }
-    .brand-box { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 10px; }
-    .brand-ls-mark {
-      width: 64px; height: 34px; border-radius: 10px; object-fit: cover; object-position: 10% center;
-      border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); display: block;
+    .brand-box { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .brand-ls-frame {
+      width: 78px; height: 44px; border-radius: 12px; overflow: hidden; position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(7, 9, 16, 0.92);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 14px rgba(59, 130, 246, 0.22);
     }
+    .brand-ls-mark {
+      width: 100%; height: 100%; object-fit: cover; object-position: var(--ls-logo-pos);
+      transform: scale(var(--ls-logo-scale)); transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      display: block;
+    }
+    .brand-box:hover .brand-ls-mark { transform: scale(calc(var(--ls-logo-scale) + 0.18)); filter: brightness(1.12); }
     .logo {
-      font-size: 11px; font-weight: 900; letter-spacing: 0.9px; line-height: 1.15;
+      font-size: 11px; font-weight: 900; letter-spacing: 1.1px; line-height: 1.15;
       background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text;
       color: transparent; text-align: center; filter: drop-shadow(0 0 12px var(--accent));
       animation: logoBrilho 3.5s ease-in-out infinite alternate;
     }
     @keyframes logoBrilho { 0% { filter: drop-shadow(0 0 6px var(--accent)); } 100% { filter: drop-shadow(0 0 16px var(--accent-2)); } }
     .nav-btn {
-      position: relative; overflow: hidden; width: 84px; padding: 10px 6px; border-radius: 14px; border: 1px solid transparent;
+      position: relative; overflow: hidden; width: 88px; padding: 10px 6px; border-radius: 14px; border: 1px solid transparent;
       background: transparent; color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center;
       gap: 5px; font-family: inherit; font-size: 11px; font-weight: 700; text-align: center;
       transition: transform 0.18s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
@@ -62,15 +71,17 @@
     .nav-btn.ativa { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #ffffff; border-color: rgba(255, 255, 255, 0.4); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 18px var(--accent); }
     .nav-spacer { flex: 1; }
 
-    /* Área principal com fundo LS Infinity e desfoque progressivo no scroll */
+    /* Área principal com fundo LS Infinity quase completo e desfoque progressivo no scroll */
     .conteudo { position: relative; z-index: 1; flex: 1; overflow-y: auto; padding: 24px 30px 40px; }
     .conteudo::before {
-      content: ''; position: fixed; inset: 0 0 0 102px;
-      background: url('/assets/brands/ls-infinity-banner.png') center / cover no-repeat;
-      opacity: 0.42; pointer-events: none; z-index: 0;
+      content: ''; position: fixed; inset: 0 0 0 106px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(9, 10, 16, 0) 46%, rgba(7, 8, 15, 0.78) 100%),
+        var(--ls-banner-url, url('/assets/brands/ls-infinity-banner.png')) center center / min(94%, 1320px) auto no-repeat;
+      opacity: 0.68; pointer-events: none; z-index: 0;
     }
     .conteudo::after {
-      content: ''; position: fixed; inset: 0 0 0 102px;
+      content: ''; position: fixed; inset: 0 0 0 106px;
       background: rgba(7, 8, 15, var(--scroll-dim));
       backdrop-filter: blur(var(--scroll-blur)); -webkit-backdrop-filter: blur(var(--scroll-blur));
       pointer-events: none; z-index: 1;
@@ -80,7 +91,7 @@
     .brand-banner-wrap { display: none; }
 
     .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .header h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; color: var(--text-main); }
+    .header h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; color: var(--text-main); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75); }
     .topo-status { display: flex; gap: 10px; flex-wrap: wrap; }
     .status {
       display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 12px;
@@ -316,13 +327,15 @@
 
   <aside class="sidebar">
     <div class="brand-box">
-      <img
-        id="brand-logo-img"
-        class="brand-ls-mark"
-        src="/assets/brands/ls-infinity-banner.png"
-        alt="Marca LS Infinity"
-        onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='../assets/brands/ls-infinity-banner.png'; } else { this.style.display='none'; }"
-      />
+      <div class="brand-ls-frame" title="LS Infinity">
+        <img
+          id="brand-logo-img"
+          class="brand-ls-mark"
+          src="/assets/brands/ls-infinity-banner.png"
+          alt="Marca LS Infinity"
+          onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='../../assets/brands/ls-infinity-banner.png'; } else { this.parentElement.style.display='none'; }"
+        />
+      </div>
       <div class="logo">INFINITY</div>
     </div>
 
@@ -354,7 +367,7 @@
     <div class="nav-spacer"></div>
 
     <button class="nav-btn" data-pagina="config" onclick="abrirPagina('config', this)" title="Personalizar aparência e áudio do painel">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
       Config
     </button>
   </aside>
@@ -365,7 +378,7 @@
         src="/assets/brands/ls-infinity-banner.png"
         alt="LS Infinity"
         class="brand-banner-img"
-        onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='../assets/brands/ls-infinity-banner.png'; } else { this.style.display='none'; }"
+        onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='../../assets/brands/ls-infinity-banner.png'; } else { this.style.display='none'; }"
       />
     </div>
     <div class="header">
@@ -994,11 +1007,14 @@
 
   <script>
     const areaConteudoBlur = document.querySelector('.conteudo');
+    const isFile = window.location.protocol === 'file:';
+    const bannerSrc = isFile ? '../../assets/brands/ls-infinity-banner.png' : '/assets/brands/ls-infinity-banner.png';
     if (areaConteudoBlur) {
+      areaConteudoBlur.style.setProperty('--ls-banner-url', `url('${bannerSrc}')`);
       const atualizarScrollBlur = () => {
         const progresso = Math.min(areaConteudoBlur.scrollTop / 420, 1);
-        const blurPx = (progresso * 18).toFixed(1);
-        const dimVal = (0.34 + progresso * 0.42).toFixed(2);
+        const blurPx = (progresso * 16).toFixed(1);
+        const dimVal = (0.18 + progresso * 0.56).toFixed(2);
         areaConteudoBlur.style.setProperty('--scroll-blur', `${blurPx}px`);
         areaConteudoBlur.style.setProperty('--scroll-dim', dimVal);
       };
@@ -1065,7 +1081,7 @@
       root.style.setProperty('--accent', tema.accent);
       root.style.setProperty('--accent-2', tema.accent2);
       root.style.setProperty('--bg-base', tema.bg);
-      root.style.setProperty('--bg-surface', hexToRgba(tema.surface, 0.78));
+      root.style.setProperty('--bg-surface', hexToRgba(tema.surface, 0.72));
       root.style.setProperty('--text-main', tema.text);
       root.style.setProperty('--glow-opacity', (Number(tema.glow) / 100).toFixed(2));
       root.style.setProperty('--radius-card', `${tema.radius}px`);
@@ -1490,7 +1506,6 @@
 
     const paramsUrl = new URLSearchParams(window.location.search);
     const salaId = paramsUrl.get('sala') || 'seila-admin';
-    const isFile = window.location.protocol === 'file:';
     const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
     const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
@@ -1856,10 +1871,10 @@
 
     document.getElementById('badge-id-top-likes').textContent = `ID: ${widgetIdTopLikes}`;
     document.getElementById('badge-id-top-coins').textContent = `ID: ${widgetIdTopCoins}`;
-    document.getElementById('badge-id-top-combo').textContent = `ID: ${widgetIdTopCombo}`;
     document.getElementById('url-top-likes').value = urlTopLikes;
     document.getElementById('url-top-coins').value = urlTopCoins;
     document.getElementById('url-top-combo').value = urlTopCombo;
+    document.getElementById('badge-id-top-combo').textContent = `ID: ${widgetIdTopCombo}`;
     document.getElementById('badge-id-top-gift').textContent = `ID: ${widgetIdTopGift}`;
     document.getElementById('url-top-gift').value = urlTopGift;
 
