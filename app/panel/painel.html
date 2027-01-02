@@ -72,7 +72,7 @@
     .pagina { display: none; max-width: 1160px; }
     .pagina.ativa { display: block; animation: entrarPagina 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes entrarPagina { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    #pagina-tops { max-width: 100%; }
+    #pagina-tops, #pagina-acoes { max-width: 100%; }
     .tops-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .tops-toolbar h3 { margin-bottom: 4px; }
     .tops-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -108,6 +108,47 @@
     .top-link-bloco { padding-top: 10px; border-top: 1px solid var(--border-subtle); }
     .top-link-bloco .dica { margin-top: 0; margin-bottom: 6px; font-size: 12px; }
     @media (max-width: 1040px) { .tops-grid { grid-template-columns: 1fr; } }
+
+    /* Aba Ações (1080×1920) */
+    .acoes-telas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 8px; margin-top: 12px; }
+    .acao-tela-card {
+      background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 12px;
+      cursor: pointer; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .acao-tela-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .acao-tela-card.ativa { border-color: #fbbf24; box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.06); }
+    .acao-tela-topo { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
+    .acao-pill { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+    .acao-pill.on { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .acao-pill.off { background: rgba(148, 163, 184, 0.14); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .acoes-split { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+    @media (max-width: 1080px) { .acoes-split { grid-template-columns: 1fr; } }
+    .acoes-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
+    .acoes-campo { display: flex; flex-direction: column; gap: 5px; }
+    .acoes-campo label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .acoes-campo textarea {
+      width: 100%; min-height: 62px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.22); background: var(--bg-input); color: var(--text-main);
+      font-family: inherit; font-size: 13px; resize: vertical; outline: none;
+    }
+    .acoes-campo textarea:focus { border-color: var(--accent); }
+    .acoes-checks { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+    .acoes-lista { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .acao-item {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 12px; background: var(--bg-input); border: 1px solid var(--border-subtle);
+    }
+    .acao-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .acao-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255, 46, 147, 0.16); color: #f9a8d4; }
+    .acao-tag.ouro { background: rgba(251, 191, 36, 0.16); color: #fde047; }
+    .acao-preview-card { position: sticky; top: 0; }
+    .acao-preview-box {
+      width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: repeating-conic-gradient(#141726 0% 25%, #090b12 0% 50%) 50% / 24px 24px;
+    }
+    .acao-preview-iframe { width: 100%; height: 100%; border: none; background: transparent; }
+
     #pagina-painel { max-width: 100%; }
     .painel-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 18px; align-items: start; }
     .painel-coluna-esquerda { display: flex; flex-direction: column; }
@@ -246,6 +287,11 @@
     <button class="nav-btn" data-pagina="cronometro" onclick="abrirPagina('cronometro', this)">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M9 2h6" /></svg>
       Cronômetro
+    </button>
+
+    <button class="nav-btn" data-pagina="acoes" onclick="abrirPagina('acoes', this)" title="Ações interativas em 10 telas 1080×1920">
+      <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+      Ações
     </button>
 
     <button class="nav-btn" data-pagina="tops" onclick="abrirPagina('tops', this)" title="Tops da live">
@@ -479,6 +525,161 @@
           </div>
           <input type="text" id="busca-presente" placeholder="Buscar presente pelo nome..." oninput="renderizarPresentes()" />
           <div id="botoes-presentes" class="grade-botoes"><span>Aguardando lista do servidor...</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pagina-acoes" class="pagina">
+      <div class="card">
+        <div class="tops-toolbar">
+          <div>
+            <h3>Telas de Ações (1080×1920) &amp; Fila Anti-Caos</h3>
+            <p class="dica" style="margin-top:0;" id="acoes-link-atual">Tela ativa: /overlay-acoes?sala=seila-admin&amp;tela=1</p>
+          </div>
+          <div class="linha">
+            <button type="button" class="acao" onclick="copiarUrlTelaAcoes()">Copiar link da tela</button>
+            <button type="button" class="acao cinza" onclick="abrirTelaAcoes()">Abrir 1080×1920</button>
+            <button type="button" class="acao amarelo" onclick="limparFilaAcoes(telaAcoesAtual)">Limpar fila da tela</button>
+            <button type="button" class="acao vermelho" onclick="limparFilaAcoes(null)">Parar todas</button>
+          </div>
+        </div>
+        <div class="acoes-telas-grid" id="acoes-telas-grid"></div>
+      </div>
+
+      <div class="acoes-split">
+        <div>
+          <form class="card" id="form-acao" onsubmit="salvarAcaoForm(event)">
+            <div class="tops-toolbar" style="margin-bottom:8px;">
+              <h3 id="acao-form-titulo" style="margin-bottom:0;">Nova Ação</h3>
+              <button type="button" class="acao cinza" id="btn-cancelar-edicao-acao" style="display:none;" onclick="resetarFormAcao()">Cancelar edição</button>
+            </div>
+            <input type="hidden" id="acao-id" />
+
+            <div class="acoes-form-grid">
+              <div class="acoes-campo">
+                <label for="acao-nome">Nome da ação</label>
+                <input id="acao-nome" type="text" placeholder="Ex: Dino / Grito" required />
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-tela">Tela (1 a 10)</label>
+                <select id="acao-tela"></select>
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-prioridade">Prioridade na fila</label>
+                <select id="acao-prioridade">
+                  <option value="baixa">Baixa</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="alta">Alta (fura fila)</option>
+                </select>
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-cooldown">Cooldown (seg)</label>
+                <input id="acao-cooldown" type="number" min="0" max="3600" value="3" />
+              </div>
+            </div>
+
+            <div class="acoes-form-grid">
+              <div class="acoes-campo">
+                <label for="acao-gatilho">Gatilho</label>
+                <select id="acao-gatilho" onchange="atualizarCamposGatilhoAcao()">
+                  <option value="gift">Presente</option>
+                  <option value="follow">Novo seguidor</option>
+                  <option value="like">Meta de curtidas</option>
+                  <option value="chat">Palavra no chat</option>
+                  <option value="manual">Manual / Atalho</option>
+                </select>
+              </div>
+              <div class="acoes-campo" data-gatilho="gift">
+                <label for="acao-gift-select">Presente (gifts.json)</label>
+                <select id="acao-gift-select"><option value="">Qualquer / manual</option></select>
+              </div>
+              <div class="acoes-campo" data-gatilho="gift">
+                <label for="acao-moedas-min">Moedas mínimas</label>
+                <input id="acao-moedas-min" type="number" min="0" value="0" />
+              </div>
+              <div class="acoes-campo" data-gatilho="like" style="display:none;">
+                <label for="acao-meta-likes">A cada N curtidas</label>
+                <input id="acao-meta-likes" type="number" min="1" value="500" />
+              </div>
+              <div class="acoes-campo" data-gatilho="chat" style="display:none;">
+                <label for="acao-palavra">Palavra-chave</label>
+                <input id="acao-palavra" type="text" placeholder="Ex: salve" />
+              </div>
+              <div class="acoes-campo" data-gatilho="chat" style="display:none;">
+                <label for="acao-modo-palavra">Modo</label>
+                <select id="acao-modo-palavra">
+                  <option value="contem">Contém</option>
+                  <option value="exato">Exato</option>
+                </select>
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-atalho">Atalho de teclado</label>
+                <input id="acao-atalho" type="text" readonly placeholder="Clique e aperte (ex: F1)" onclick="iniciarGravacaoAtalhoAcao()" />
+              </div>
+            </div>
+
+            <div class="acoes-form-grid">
+              <div class="acoes-campo">
+                <label for="acao-tipo-midia">Tipo de mídia</label>
+                <select id="acao-tipo-midia">
+                  <option value="imagem">Imagem</option>
+                  <option value="gif">GIF</option>
+                  <option value="video">Vídeo (MP4/WebM)</option>
+                </select>
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-midia-url">URL da mídia</label>
+                <input id="acao-midia-url" type="text" placeholder="/assets/... ou https://..." />
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-audio-url">URL do áudio (MP3/WAV)</label>
+                <input id="acao-audio-url" type="text" placeholder="/assets/... ou https://..." />
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-volume-audio">Volume áudio (%)</label>
+                <input id="acao-volume-audio" type="number" min="0" max="100" value="100" />
+              </div>
+              <div class="acoes-campo">
+                <label for="acao-duracao">Duração (seg)</label>
+                <input id="acao-duracao" type="number" min="1" max="60" value="4" />
+              </div>
+            </div>
+
+            <div class="acoes-form-grid">
+              <div class="acoes-campo" style="grid-column: 1 / -1;">
+                <label for="acao-texto-tela">Texto na tela ({usuario}, {presente}, {qtd}, {moedas}, {comentario})</label>
+                <input id="acao-texto-tela" type="text" placeholder="{usuario} mandou {presente} ({qtd}x)!" />
+              </div>
+              <div class="acoes-campo" style="grid-column: 1 / -1;">
+                <label for="acao-tts-texto">Fala TTS (pt-BR)</label>
+                <textarea id="acao-tts-texto" placeholder="Valeu {usuario} pelo {presente}!"></textarea>
+              </div>
+            </div>
+
+            <div class="acoes-checks">
+              <label class="check-estilo"><input type="checkbox" id="acao-ativa" checked /> Ativa</label>
+              <label class="check-estilo"><input type="checkbox" id="acao-combo-final" /> Só no fim do combo</label>
+              <label class="check-estilo"><input type="checkbox" id="acao-tts-ativo" /> Ativar TTS</label>
+            </div>
+
+            <div class="linha" style="margin-top: 14px;">
+              <button type="submit" class="acao verde">Salvar Ação</button>
+              <button type="button" class="acao cinza" onclick="limparAtalhoAcao()">Limpar atalho</button>
+              <span id="aviso-acao" style="font-size:13px; color:#4ade80; font-weight:700;"></span>
+            </div>
+          </form>
+
+          <div class="card">
+            <h3>Ações cadastradas</h3>
+            <div class="acoes-lista" id="acoes-lista">Nenhuma ação cadastrada ainda.</div>
+          </div>
+        </div>
+
+        <div class="card acao-preview-card">
+          <h3>Preview 1080×1920</h3>
+          <div class="acao-preview-box">
+            <iframe id="acoes-preview-iframe" class="acao-preview-iframe" src="about:blank" title="Preview Ações"></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -869,6 +1070,7 @@
     const ACOES_ATALHOS = ['pausar', 'zerar', 'mais30', 'menos30', 'redefinir1'];
     let atalhos = { pausar: '', zerar: '', mais30: '', menos30: '', redefinir1: '' };
     let gravandoAtalho = null;
+    let gravandoAtalhoAcao = false;
 
     try {
       const salvoAtalhos = JSON.parse(localStorage.getItem(CHAVE_ATALHOS) || 'null');
@@ -892,6 +1094,19 @@
       return partes.join('+');
     }
 
+    function formatarAtalhoAcaoEvento(e) {
+      const partes = [];
+      if (e.ctrlKey) partes.push('CTRL');
+      if (e.altKey) partes.push('ALT');
+      if (e.shiftKey) partes.push('SHIFT');
+      const ehModificador = ['ControlLeft','ControlRight','AltLeft','AltRight','ShiftLeft','ShiftRight','MetaLeft','MetaRight'].includes(e.code);
+      if (ehModificador) return null;
+      let tecla = String(e.key || '').toUpperCase();
+      if (tecla === ' ') tecla = 'SPACE';
+      partes.push(tecla);
+      return partes.join('+');
+    }
+
     function renderizarAtalhos() {
       ACOES_ATALHOS.forEach((acao) => {
         const btn = document.getElementById(`atalho-${acao}`);
@@ -901,8 +1116,22 @@
       });
     }
 
-    function iniciarGravacaoAtalho(acao) { gravandoAtalho = gravandoAtalho === acao ? null : acao; renderizarAtalhos(); }
+    function iniciarGravacaoAtalho(acao) { gravandoAtalhoAcao = false; gravandoAtalho = gravandoAtalho === acao ? null : acao; renderizarAtalhos(); }
     function limparAtalho(acao) { atalhos[acao] = ''; if (gravandoAtalho === acao) gravandoAtalho = null; salvarAtalhos(); renderizarAtalhos(); }
+
+    function iniciarGravacaoAtalhoAcao() {
+      gravandoAtalho = null;
+      renderizarAtalhos();
+      gravandoAtalhoAcao = true;
+      const inp = document.getElementById('acao-atalho');
+      if (inp) inp.value = 'Pressione a tecla...';
+    }
+
+    function limparAtalhoAcao() {
+      gravandoAtalhoAcao = false;
+      const inp = document.getElementById('acao-atalho');
+      if (inp) inp.value = '';
+    }
 
     function executarAcaoAtalho(acao) {
       if (acao === 'pausar') alternarPausa();
@@ -917,6 +1146,16 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      if (gravandoAtalhoAcao) {
+        e.preventDefault();
+        if (e.key === 'Escape') { gravandoAtalhoAcao = false; return; }
+        const combo = formatarAtalhoAcaoEvento(e);
+        if (!combo) return;
+        const inp = document.getElementById('acao-atalho');
+        if (inp) inp.value = combo;
+        gravandoAtalhoAcao = false;
+        return;
+      }
       if (gravandoAtalho) {
         e.preventDefault();
         if (e.code === 'Escape' || e.key === 'Escape') { gravandoAtalho = null; renderizarAtalhos(); return; }
@@ -934,7 +1173,16 @@
       const combo = formatarCombinacaoTecla(e);
       if (!combo) return;
       const acaoEncontrada = ACOES_ATALHOS.find((a) => atalhos[a] && atalhos[a] === combo);
-      if (acaoEncontrada) { e.preventDefault(); executarAcaoAtalho(acaoEncontrada); }
+      if (acaoEncontrada) { e.preventDefault(); executarAcaoAtalho(acaoEncontrada); return; }
+
+      const comboAcao = formatarAtalhoAcaoEvento(e);
+      if (comboAcao && Array.isArray(acoesCache)) {
+        const matchAcao = acoesCache.find((a) => a.ativa !== false && String(a.atalhoTeclado || '').trim().toUpperCase().replace(/\s+/g, '') === comboAcao);
+        if (matchAcao) {
+          e.preventDefault();
+          enviarEvento({ tipo: 'disparar_acao', id: matchAcao.id, contexto: { usuario: 'Teclado', presente: matchAcao.nome, qtd: 1 } });
+        }
+      }
     });
     renderizarAtalhos();
 
@@ -971,7 +1219,7 @@
       dourado:   { fonte: "'Fredoka', 'Segoe UI', sans-serif", tamanho: 48, corTexto: '#fefce8', corFundo: '#713f12', corBorda: '#facc15', opacidadeFundo: 92, bordaArredondada: 18, mostrarFundo: true },
       minimal:   { fonte: "'Outfit', 'Segoe UI', sans-serif", tamanho: 56, corTexto: '#ffffff', corFundo: '#000000', corBorda: '#ffffff', opacidadeFundo: 0, bordaArredondada: 0, mostrarFundo: false }
     };
-    const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', tops: 'Tops', config: 'Configurações do Painel' };
+    const titulos = { painel: 'Painel de Controle', cronometro: 'Cronômetro', acoes: 'Ações (1080×1920)', tops: 'Tops', config: 'Configurações do Painel' };
 
     function formatarSeg(val) {
       const n = Number(val) || 0;
@@ -1016,6 +1264,7 @@
       if (botao) botao.classList.add('ativa');
       tituloPagina.textContent = titulos[nome] || 'SL Infinite';
       if (nome === 'tops') garantirPreviewsTops();
+      if (nome === 'acoes') atualizarPreviewAcoes();
     }
 
     function alternarLiveInfinita() {
@@ -1183,6 +1432,7 @@
     const protoWs = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const hostWs = isFile ? 'localhost:8080' : (window.location.host || 'localhost:8080');
     const urlWs = `${protoWs}//${hostWs}?sala=${encodeURIComponent(salaId)}`;
+    const baseHttpOrigem = isFile ? 'http://localhost:8080' : window.location.origin;
 
     const urlOverlayDinamica = isFile
       ? `http://localhost:8080/overlay?sala=${encodeURIComponent(salaId)}`
@@ -1195,17 +1445,219 @@
     const urlOverlayInput = document.getElementById('url-overlay');
     if (urlOverlayInput) urlOverlayInput.value = urlOverlayDinamica;
 
+    // --- Ações 1080×1920 ---
+    let telaAcoesAtual = 1;
+    let acoesCache = [];
+    let statusTelasAcoes = {};
+
+    const selectAcaoTela = document.getElementById('acao-tela');
+    for (let i = 1; i <= 10; i++) {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = `Tela ${i}`;
+      selectAcaoTela.appendChild(opt);
+    }
+
+    function urlOverlayAcoes(tela) {
+      return `${baseHttpOrigem}/overlay-acoes?sala=${encodeURIComponent(salaId)}&tela=${tela}`;
+    }
+
+    function atualizarPreviewAcoes() {
+      const url = urlOverlayAcoes(telaAcoesAtual);
+      const lbl = document.getElementById('acoes-link-atual');
+      if (lbl) lbl.textContent = `Tela ativa: ${url}`;
+      if (selectAcaoTela && !document.getElementById('acao-id').value) {
+        selectAcaoTela.value = String(telaAcoesAtual);
+      }
+      const frame = document.getElementById('acoes-preview-iframe');
+      if (frame) {
+        const alvo = `${url}&preview=1`;
+        if (frame.src !== alvo) frame.src = alvo;
+      }
+      renderizarTelasAcoes();
+    }
+
+    function renderizarTelasAcoes() {
+      const grid = document.getElementById('acoes-telas-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const online = Boolean(statusTelasAcoes[i]);
+        const qtd = acoesCache.filter((a) => Number(a.tela) === i).length;
+        const card = document.createElement('div');
+        card.className = `acao-tela-card ${i === telaAcoesAtual ? 'ativa' : ''}`;
+        card.innerHTML = `
+          <div class="acao-tela-topo">
+            <span>Tela ${i}</span>
+            <span class="acao-pill ${online ? 'on' : 'off'}">${online ? 'Online' : 'Offline'}</span>
+          </div>
+          <span style="font-size:11px; color:var(--text-muted);">${qtd} ação(ões)</span>
+        `;
+        card.onclick = () => { telaAcoesAtual = i; atualizarPreviewAcoes(); };
+        grid.appendChild(card);
+      }
+    }
+
+    function copiarUrlTelaAcoes() {
+      const url = urlOverlayAcoes(telaAcoesAtual);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      mostrarAvisoTemporario('aviso-acao', `Link da Tela ${telaAcoesAtual} copiado!`, 2000);
+    }
+
+    function abrirTelaAcoes() {
+      window.open(urlOverlayAcoes(telaAcoesAtual), '_blank');
+    }
+
+    function limparFilaAcoes(tela) {
+      enviarEvento({ tipo: 'limpar_fila_acoes', tela: tela ? Number(tela) : null });
+      registrarLog(tela ? `Fila da Tela ${tela} limpa.` : 'Filas de todas as telas interrompidas.');
+    }
+
+    function atualizarCamposGatilhoAcao() {
+      const tipo = document.getElementById('acao-gatilho').value;
+      document.querySelectorAll('#pagina-acoes [data-gatilho]').forEach((el) => {
+        const lista = el.getAttribute('data-gatilho').split(',');
+        el.style.display = lista.includes(tipo) ? '' : 'none';
+      });
+    }
+
+    function popularSelectGiftsAcoes() {
+      const sel = document.getElementById('acao-gift-select');
+      if (!sel) return;
+      const atual = sel.value;
+      sel.innerHTML = '<option value="">Qualquer / manual</option>';
+      todosPresentes.slice(0, 500).forEach((item, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(item.id ?? idx);
+        opt.dataset.nome = item.nome || '';
+        opt.textContent = `${item.nome || opt.value} (${item.moedas ?? 1}m)`;
+        sel.appendChild(opt);
+      });
+      if (atual) sel.value = atual;
+    }
+
+    function resetarFormAcao() {
+      document.getElementById('acao-id').value = '';
+      document.getElementById('acao-form-titulo').textContent = 'Nova Ação';
+      document.getElementById('btn-cancelar-edicao-acao').style.display = 'none';
+      document.getElementById('form-acao').reset();
+      selectAcaoTela.value = String(telaAcoesAtual);
+      document.getElementById('acao-ativa').checked = true;
+      atualizarCamposGatilhoAcao();
+    }
+
+    function editarAcao(acao) {
+      document.getElementById('acao-id').value = acao.id;
+      document.getElementById('acao-form-titulo').textContent = `Editando: ${acao.nome}`;
+      document.getElementById('btn-cancelar-edicao-acao').style.display = '';
+      document.getElementById('acao-nome').value = acao.nome || '';
+      selectAcaoTela.value = String(acao.tela || 1);
+      document.getElementById('acao-prioridade').value = acao.prioridade || 'normal';
+      document.getElementById('acao-cooldown').value = acao.cooldownSeg ?? 0;
+      document.getElementById('acao-gatilho').value = acao.gatilhoTipo || 'gift';
+      document.getElementById('acao-gift-select').value = acao.giftId || '';
+      document.getElementById('acao-moedas-min').value = acao.moedasMin ?? 0;
+      document.getElementById('acao-meta-likes').value = acao.metaLikes ?? 100;
+      document.getElementById('acao-palavra').value = acao.palavraChave || '';
+      document.getElementById('acao-modo-palavra').value = acao.modoPalavra || 'contem';
+      document.getElementById('acao-atalho').value = acao.atalhoTeclado || '';
+      document.getElementById('acao-tipo-midia').value = acao.tipoMidia || 'imagem';
+      document.getElementById('acao-midia-url').value = acao.midiaUrl || '';
+      document.getElementById('acao-audio-url').value = acao.audioUrl || '';
+      document.getElementById('acao-volume-audio').value = acao.volumeAudio ?? 100;
+      document.getElementById('acao-duracao').value = acao.duracaoSeg ?? 4;
+      document.getElementById('acao-texto-tela').value = acao.textoTela || '';
+      document.getElementById('acao-tts-texto').value = acao.ttsTexto || '';
+      document.getElementById('acao-ativa').checked = acao.ativa !== false;
+      document.getElementById('acao-combo-final').checked = Boolean(acao.comboFinalOnly);
+      document.getElementById('acao-tts-ativo').checked = Boolean(acao.ttsAtivo);
+      atualizarCamposGatilhoAcao();
+    }
+
+    function salvarAcaoForm(ev) {
+      ev.preventDefault();
+      const selGift = document.getElementById('acao-gift-select');
+      const optGift = selGift.selectedOptions[0];
+      const atalhoVal = document.getElementById('acao-atalho').value.trim();
+      const acao = {
+        id: document.getElementById('acao-id').value || undefined,
+        nome: document.getElementById('acao-nome').value.trim(),
+        tela: Number(selectAcaoTela.value) || 1,
+        prioridade: document.getElementById('acao-prioridade').value,
+        cooldownSeg: Number(document.getElementById('acao-cooldown').value) || 0,
+        gatilhoTipo: document.getElementById('acao-gatilho').value,
+        giftId: selGift.value,
+        giftNome: optGift?.dataset?.nome || '',
+        moedasMin: Number(document.getElementById('acao-moedas-min').value) || 0,
+        metaLikes: Number(document.getElementById('acao-meta-likes').value) || 100,
+        palavraChave: document.getElementById('acao-palavra').value.trim(),
+        modoPalavra: document.getElementById('acao-modo-palavra').value,
+        atalhoTeclado: atalhoVal.startsWith('Pressione') ? '' : atalhoVal,
+        tipoMidia: document.getElementById('acao-tipo-midia').value,
+        midiaUrl: document.getElementById('acao-midia-url').value.trim(),
+        audioUrl: document.getElementById('acao-audio-url').value.trim(),
+        volumeAudio: Number(document.getElementById('acao-volume-audio').value) ?? 100,
+        duracaoSeg: Number(document.getElementById('acao-duracao').value) || 4,
+        textoTela: document.getElementById('acao-texto-tela').value,
+        ttsTexto: document.getElementById('acao-tts-texto').value,
+        ativa: document.getElementById('acao-ativa').checked,
+        comboFinalOnly: document.getElementById('acao-combo-final').checked,
+        ttsAtivo: document.getElementById('acao-tts-ativo').checked
+      };
+      enviarEvento({ tipo: 'salvar_acao', acao });
+      mostrarAvisoTemporario('aviso-acao', 'Ação salva!', 2000);
+      resetarFormAcao();
+    }
+
+    function renderizarListaAcoes() {
+      const box = document.getElementById('acoes-lista');
+      if (!box) return;
+      if (!acoesCache.length) {
+        box.textContent = 'Nenhuma ação cadastrada ainda.';
+        return;
+      }
+      box.innerHTML = '';
+      acoesCache.forEach((acao) => {
+        const div = document.createElement('div');
+        div.className = 'acao-item';
+        div.innerHTML = `
+          <div>
+            <strong>${acao.nome}</strong>
+            <div class="acao-tags">
+              <span class="acao-tag ouro">Tela ${acao.tela}</span>
+              <span class="acao-tag">${acao.gatilhoTipo}</span>
+              <span class="acao-tag">prio: ${acao.prioridade}</span>
+              ${acao.cooldownSeg ? `<span class="acao-tag">cd: ${acao.cooldownSeg}s</span>` : ''}
+              ${acao.atalhoTeclado ? `<span class="acao-tag ouro">⌨ ${acao.atalhoTeclado}</span>` : ''}
+              ${acao.ttsAtivo ? `<span class="acao-tag">TTS</span>` : ''}
+            </div>
+          </div>
+          <div class="linha">
+            <button type="button" class="acao" data-act="testar">Testar</button>
+            <button type="button" class="acao cinza" data-act="toggle">${acao.ativa !== false ? 'Desligar' : 'Ligar'}</button>
+            <button type="button" class="acao cinza" data-act="editar">Editar</button>
+            <button type="button" class="acao vermelho" data-act="excluir">Excluir</button>
+          </div>
+        `;
+        div.querySelector('[data-act="testar"]').onclick = () => enviarEvento({ tipo: 'testar_acao', id: acao.id });
+        div.querySelector('[data-act="toggle"]').onclick = () => enviarEvento({ tipo: 'toggle_acao', id: acao.id, ativa: acao.ativa === false });
+        div.querySelector('[data-act="editar"]').onclick = () => editarAcao(acao);
+        div.querySelector('[data-act="excluir"]').onclick = () => enviarEvento({ tipo: 'excluir_acao', id: acao.id });
+        box.appendChild(div);
+      });
+    }
+
     const widgetIdTopLikes = `top-likes-${salaId}`;
     const widgetIdTopCoins = `top-coins-${salaId}`;
     const widgetIdTopCombo = `top-combo-${salaId}`;
     const widgetIdTopGift = `top-gift-${salaId}`;
-    const baseHttpOrigem = isFile ? 'http://localhost:8080' : window.location.origin;
 
     const urlTopLikes = `${baseHttpOrigem}/overlay-top-likes?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}`;
     const urlTopCoins = `${baseHttpOrigem}/overlay-top-coins?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCoins)}`;
     const urlTopCombo = `${baseHttpOrigem}/overlay-top-combo?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCombo)}`;
     const urlTopGift = `${baseHttpOrigem}/overlay-top-gift?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopGift)}`;
-  
 
     const urlPreviewTopLikes = isFile
       ? `../overlays/top-likes.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopLikes)}&preview=1`
@@ -1218,10 +1670,11 @@
     const urlPreviewTopCombo = isFile
       ? `../overlays/top-combo.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopCombo)}&preview=1`
       : `${urlTopCombo}&preview=1`;
-      const urlPreviewTopGift = isFile
+
+    const urlPreviewTopGift = isFile
       ? `../overlays/top-gift.html?sala=${encodeURIComponent(salaId)}&widget=${encodeURIComponent(widgetIdTopGift)}&preview=1`
       : `${urlTopGift}&preview=1`;
-    
+
     document.getElementById('badge-id-top-likes').textContent = `ID: ${widgetIdTopLikes}`;
     document.getElementById('badge-id-top-coins').textContent = `ID: ${widgetIdTopCoins}`;
     document.getElementById('badge-id-top-combo').textContent = `ID: ${widgetIdTopCombo}`;
@@ -1233,7 +1686,7 @@
 
     let previewsTopsCarregadas = false;
 
-  function obterIframeTop(tipo) {
+    function obterIframeTop(tipo) {
       if (tipo === 'coins') return document.getElementById('preview-top-coins');
       if (tipo === 'combo') return document.getElementById('preview-top-combo');
       if (tipo === 'gift') return document.getElementById('preview-top-gift');
@@ -1311,11 +1764,13 @@
       postarParaPreviewTop('combo', { tipo: 'reset_top_combo' });
       registrarLog('Comando enviado: Zerar Top Combo.');
     }
-function resetarTopGift() {
+
+    function resetarTopGift() {
       enviarEvento({ tipo: 'reset_top_gift' });
       postarParaPreviewTop('gift', { tipo: 'reset_top_gift' });
       registrarLog('Comando enviado: Zerar Top Gift.');
     }
+
     const CHAVE_CFG_TOPS = `sl_infinite_cfg_tops_${salaId}`;
     const CFG_TOPS_PADRAO = {
       likes: {
@@ -1384,15 +1839,15 @@ function resetarTopGift() {
       document.getElementById('top-cfg-cor-texto').value = c.corTexto || '#f8fafc';
       document.getElementById('top-cfg-cor-valor').value = c.corValor || '#ffffff';
 
-     document.getElementById('lbl-top-opacidade').textContent = `${c.opacidade ?? 79}%`;
-document.getElementById('lbl-top-qtd').textContent = `Top ${c.quantidade ?? 10}`;
-document.getElementById('lbl-top-largura').textContent = `${c.largura ?? 271}px`;
-document.getElementById('lbl-top-altura').textContent = `${c.alturaCard ?? 72}px`;
-document.getElementById('lbl-top-espaco').textContent = `${c.espaco ?? 2}px`;
-document.getElementById('lbl-top-avatar').textContent = `${c.avatarSize ?? 36}px`;
-document.getElementById('lbl-top-nome-tam').textContent = `${c.nomeSize ?? 13}px`;
-const nomeY = Number(c.nomeOffsetY ?? 6);
-document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}${nomeY}px`;
+      document.getElementById('lbl-top-opacidade').textContent = `${c.opacidade ?? 79}%`;
+      document.getElementById('lbl-top-qtd').textContent = `Top ${c.quantidade ?? 10}`;
+      document.getElementById('lbl-top-largura').textContent = `${c.largura ?? 271}px`;
+      document.getElementById('lbl-top-altura').textContent = `${c.alturaCard ?? 72}px`;
+      document.getElementById('lbl-top-espaco').textContent = `${c.espaco ?? 2}px`;
+      document.getElementById('lbl-top-avatar').textContent = `${c.avatarSize ?? 36}px`;
+      document.getElementById('lbl-top-nome-tam').textContent = `${c.nomeSize ?? 13}px`;
+      const nomeY = Number(c.nomeOffsetY ?? 6);
+      document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}${nomeY}px`;
       const rotuloAlvo = alvoCfgTops === 'coins' ? 'Top Coins' : 'Top Curtidas';
       document.getElementById('aviso-cfg-tops').innerHTML = `Editando: <strong>${rotuloAlvo}</strong>`;
     }
@@ -1485,7 +1940,7 @@ document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}
       registrarLog('Configuração visual dos Tops restaurada para o padrão.');
     }
 
-   function testarAmbosTops() {
+    function testarAmbosTops() {
       const acabouDeCarregar = !previewsTopsCarregadas;
       if (acabouDeCarregar) {
         testePendenteTops.likes = true;
@@ -1618,7 +2073,21 @@ document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}
             );
             return;
           }
-          if (dados.tipo === 'lista_presentes') { todosPresentes = Object.values(dados.presentes || {}); atualizarContadoresAbas(); renderizarPresentes(); }
+          if (dados.tipo === 'lista_presentes') {
+            todosPresentes = Object.values(dados.presentes || {});
+            atualizarContadoresAbas();
+            renderizarPresentes();
+            popularSelectGiftsAcoes();
+          }
+          if (dados.tipo === 'lista_acoes') {
+            acoesCache = Array.isArray(dados.acoes) ? dados.acoes : [];
+            renderizarListaAcoes();
+            renderizarTelasAcoes();
+          }
+          if (dados.tipo === 'estado_telas_acoes') {
+            statusTelasAcoes = dados.telas || {};
+            renderizarTelasAcoes();
+          }
           if (dados.tipo === 'estilo_timer') aplicarEstiloNosControles(dados.estilo);
           if (dados.tipo === 'regras_tempo') aplicarRegrasNosControles(dados.regras);
           if (dados.tipo === 'config_tops' && dados.config) {
@@ -1659,6 +2128,8 @@ document.getElementById('lbl-top-nome-y').textContent = `${nomeY > 0 ? '+' : ''}
     }
 
     conectarWebSocket();
+    renderizarTelasAcoes();
+    renderizarListaAcoes();
 
     function atualizarContadoresAbas() {
       document.getElementById('aba-popular').textContent = `Populares (${todosPresentes.filter((p) => p.categoria === 'popular').length})`;
