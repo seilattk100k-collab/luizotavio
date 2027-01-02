@@ -2508,6 +2508,23 @@ Refining the visual styling adjustments for the control panel interface
       enviarEvento(payload);
     }
   </script>
+<style id="fix-banner-overlay">
+  .conteudo { position: relative; z-index: 1; overflow-y: auto; }
+  .conteudo::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    background-image: var(--ls-banner-url) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    opacity: 0.08 !important;
+    filter: blur(calc(var(--scroll-blur, 0px) + 6px)) !important;
+  }
+  .conteudo > * { position: relative; z-index: 2; }
+</style>
 </body>
 </html>
+
 
