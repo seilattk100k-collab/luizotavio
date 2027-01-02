@@ -1545,7 +1545,13 @@
       const grid = document.getElementById('overlays-novos-grid');
       if (!grid) return;
       if (!overlaysNovos.length) {
-        grid.innerHTML = '<div class="overlay-novo-vazio">Nenhum overlay novo cadastrado ainda.<br>Adicione a rota do seu próximo overlay 1080×1920 acima.</div>';
+        const vazio = document.createElement('div');
+        vazio.className = 'overlay-novo-vazio';
+        const br1 = document.createElement('br');
+        vazio.appendChild(document.createTextNode('Nenhum overlay novo cadastrado ainda.'));
+        vazio.appendChild(br1);
+        vazio.appendChild(document.createTextNode('Adicione a rota do seu próximo overlay 1080×1920 acima.'));
+        grid.replaceChildren(vazio);
         return;
       }
       grid.innerHTML = '';
@@ -2252,7 +2258,7 @@
           const qtd = Math.max(1, Number(document.getElementById('input-qtd-simulador')?.value) || 1);
           const segsTotal = Number((segsCalculado * qtd).toFixed(2));
           const moedasTotal = baseMoedas * qtd;
-          enviarPresente(item.nome, qtd, segsTotal, 'Alex_MC', '', item.icone || '', moedasTotal);
+          enviarPresente(item.nome, qtd, segsTotal, 'Alex_MC', '', item.icone || '', moedasTotal, item.id);
         };
         frag.appendChild(btn);
       });
