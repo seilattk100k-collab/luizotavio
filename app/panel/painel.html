@@ -1,4 +1,4 @@
-
+﻿
 Conversa com o Gemini
 banana — Projeto SLInfinityServer (painel.html).
 
@@ -143,7 +143,26 @@ Saiu de min(94%, 1320px) auto (que encostava/cortava nas bordas) para camadas se
 
 
 painel.html
-Tamanho verificado: 142.081 → 142.650 bytes, com todo o bloco após </style> byte a byte idêntico ao original.   
+Tamanho verificado: 142.081 → 142.650 bytes, com todo o bloco após .marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.95;
+  gap: 2px;
+}
+.marca-ls {
+  font-size: var(--ls-logo-width, 32px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  margin-left: var(--ls-logo-left, 0px);
+  margin-top: var(--ls-logo-top, 0px);
+}
+.marca-sub {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  opacity: 0.78;
+}
+  </style> byte a byte idêntico ao original.   
 painel.html
 
 Para usar no projeto, baixe painel-corrigido.html, renomeie para painel.html e substitua em C:\SeiLa\SLInfinityServer\app\panel\painel.html. Se quiser o banner de fundo ainda mais afastado ou menor na tela, é só aumentar os valores do padding em .conteudo::before (por exemplo, clamp(48px, 10vh, 120px) clamp(48px, 12vw, 220px)).
@@ -166,6 +185,9 @@ Refining the visual styling adjustments for the control panel interface
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@500;700&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --ls-logo-width: 32px;
+      --ls-logo-left: 0px;
+      --ls-logo-top: 0px;
       --bg-base: #090a10; --bg-surface: rgba(20, 22, 34, 0.72); --bg-input: #0b0d15;
       --border-subtle: rgba(148, 163, 184, 0.16); --text-main: #f1f5f9; --text-muted: #94a3b8;
       --accent: #3b82f6; --accent-2: #6366f1; --glow-opacity: 0.22; --radius-card: 16px;
@@ -492,6 +514,25 @@ Refining the visual styling adjustments for the control panel interface
     .info-presente { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
     .box-url { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
     .dica { font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+  .marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.95;
+  gap: 2px;
+}
+.marca-ls {
+  font-size: var(--ls-logo-width, 32px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  margin-left: var(--ls-logo-left, 0px);
+  margin-top: var(--ls-logo-top, 0px);
+}
+.marca-sub {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  opacity: 0.78;
+}
   </style>
 </head>
 <body>
@@ -2469,3 +2510,4 @@ Refining the visual styling adjustments for the control panel interface
   </script>
 </body>
 </html>
+
